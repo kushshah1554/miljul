@@ -31,7 +31,7 @@ export function AuthInitializer({ children }: AuthInitializerProps) {
 
   if (!isReady) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="min-h-svh flex items-center justify-center bg-background">
         <span className="spinner" style={{ width: "2rem", height: "2rem" }} />
       </div>
     );

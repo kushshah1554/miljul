@@ -11,8 +11,6 @@
 /* Soft "smart home" look: grey page, white rounded frame, grey cards, navy accents */
 :root {
   color-scheme: light;
-  --page-from:           oklch(0.94 0.002 270);   /* page behind the frame */
-  --page-to:             oklch(0.82 0.003 270);
   --glow-from:           oklch(0.91 0.022 275);   /* lavender → cream highlight card */
   --glow-to:             oklch(0.95 0.028 85);
 
@@ -63,8 +61,6 @@
   /* Makes native controls dark too: date/time picker icons and popups, scrollbars */
   color-scheme: dark;
   /* Same layout, charcoal instead of white; primary flips to near-white */
-  --page-from:           oklch(0.16 0.005 270);
-  --page-to:             oklch(0.1 0.005 270);
   --glow-from:           oklch(0.32 0.03 275);
   --glow-to:             oklch(0.3 0.025 70);
 
@@ -174,10 +170,10 @@
     scroll-behavior: smooth;
   }
   body {
-    background: linear-gradient(180deg, var(--page-from), var(--page-to)) fixed;
+    /* same color as the app shell, so any gap below it (mobile URL bar) never shows a different color */
+    background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
