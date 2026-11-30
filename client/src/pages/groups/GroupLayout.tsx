@@ -1,6 +1,7 @@
 import { Outlet, useOutletContext, useParams } from "react-router-dom";
 import { Archive } from "lucide-react";
 
+import { Skeleton } from "@/components/ui/skeleton";
 import { useGroup } from "@/features/group/useGroups";
 import type { Group } from "@/lib/types";
 
@@ -11,7 +12,19 @@ export default function GroupLayout() {
 
   return (
     <div className="w-full max-w-3xl mx-auto px-4 py-6 md:px-6 md:py-10 space-y-5">
-      {isPending && <p className="text-muted-foreground">Loading group…</p>}
+      {isPending && (
+        <div className="space-y-5" aria-busy="true" aria-label="Loading group">
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-9 w-48 rounded-xl" />
+            <Skeleton className="h-6 w-16 rounded-full" />
+          </div>
+          <Skeleton className="h-36 w-full rounded-[1.75rem]" />
+          <div className="grid gap-4 md:grid-cols-2">
+            <Skeleton className="h-56 w-full rounded-[1.75rem]" />
+            <Skeleton className="h-56 w-full rounded-[1.75rem]" />
+          </div>
+        </div>
+      )}
       {isError && <p className="text-destructive">{error.message}</p>}
 
       {group && (

@@ -7,6 +7,7 @@ import { Archive, Plus, Users, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsPanels } from "@/components/ui/tabs";
 
 import {
@@ -44,7 +45,17 @@ export default function GroupsPage() {
 
             <TabsPanels className="space-y-4">
               {isPending && (
-                <p className="text-muted-foreground">Loading groups…</p>
+                <ul className="space-y-3" aria-busy="true" aria-label="Loading groups">
+                  {[0, 1, 2].map((i) => (
+                    <li key={i} className="surface flex items-start justify-between gap-4">
+                      <div className="flex-1 space-y-2">
+                        <Skeleton className="h-6 w-2/5 bg-background" />
+                        <Skeleton className="h-4 w-3/4 bg-background" />
+                      </div>
+                      <Skeleton className="h-6 w-16 rounded-full bg-background" />
+                    </li>
+                  ))}
+                </ul>
               )}
               {isError && <p className="text-destructive">{error.message}</p>}
               {groups?.length === 0 && (
