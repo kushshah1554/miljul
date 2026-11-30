@@ -13,8 +13,24 @@
           document.documentElement.classList.add("dark");
       } catch (e) {}
     </script>
+    <style>
+      /* splash: visible from first paint until AuthInitializer removes it */
+      #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        background: oklch(1 0 0); color: oklch(0.22 0.04 265); font-family: system-ui, sans-serif; }
+      .dark #splash { background: oklch(0.21 0.006 270); color: oklch(0.95 0.004 270); }
+      #splash div { display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 700;
+        letter-spacing: -0.025em; animation: splash-pulse 1.4s ease-in-out infinite; }
+      @keyframes splash-pulse { 50% { opacity: 0.4; transform: scale(0.96); } }
+      @media (prefers-reduced-motion: reduce) { #splash div { animation: none; } }
+    </style>
   </head>
   <body>
+    <div id="splash" role="status" aria-label="Loading Miljul">
+      <div>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg>
+        Miljul
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

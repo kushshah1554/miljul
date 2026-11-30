@@ -9,7 +9,7 @@ interface AuthInitializerProps {
 /**
  * AuthInitializer — on mount, attempts to silently restore the session using
  * the HttpOnly refresh-token cookie. If successful, the Zustand auth store is
- * populated. The app renders a loading state while this runs so route guards
+ * populated. The index.html splash stays up while this runs so route guards
  * don't flash the wrong page.
  */
 export function AuthInitializer({ children }: AuthInitializerProps) {
@@ -26,16 +26,12 @@ export function AuthInitializer({ children }: AuthInitializerProps) {
       })
       .finally(() => {
         setIsReady(true);
+        document.getElementById("splash")?.remove(); // splash lives in index.html
       });
   }, [setAuth]);
 
-  if (!isReady) {
-    return (
-      <div className="min-h-svh flex items-center justify-center bg-background">
-        <span className="spinner" style={{ width: "2rem", height: "2rem" }} />
-      </div>
-    );
-  }
+  // index.html's #splash covers the screen until the session check finishes
+  if (!isReady) return null;
 
   return <>{children}</>;
 }
