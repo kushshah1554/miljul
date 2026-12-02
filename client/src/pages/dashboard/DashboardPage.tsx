@@ -52,7 +52,7 @@ export default function DashboardPage() {
 
       {data && (
         <>
-          <div className="flex flex-wrap items-center justify-end gap-4">
+          <div className="flex flex-row items-center justify-end gap-3 sm:gap-4">
             <YearSelect
               year={year ?? data.year}
               years={data.years}

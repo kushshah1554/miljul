@@ -18,10 +18,11 @@ export function YearSelect({
   onYearChange: (year: number) => void;
 }) {
   return (
-    <div className="flex items-center justify-end gap-3">
-      <Label htmlFor="dashboard-year">Year</Label>
+    // Mobile: shares the row evenly with its sibling; sm+: fixed width
+    <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
+      <Label htmlFor="dashboard-year" className="shrink-0 whitespace-nowrap">Year</Label>
       <Select value={String(year)} onValueChange={(v) => onYearChange(Number(v))}>
-        <SelectTrigger id="dashboard-year" className="w-44">
+        <SelectTrigger id="dashboard-year" className="min-w-0 flex-1 sm:w-44 sm:flex-none">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -47,13 +48,14 @@ export function MonthSelect({
   onMonthChange: (month?: number) => void;
 }) {
   return (
-    <div className="flex items-center justify-end gap-3">
-      <Label htmlFor="dashboard-month">Month</Label>
+    // Mobile: shares the row evenly with its sibling; sm+: fixed width
+    <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
+      <Label htmlFor="dashboard-month" className="shrink-0 whitespace-nowrap">Month</Label>
       <Select
         value={month ? String(month) : "all"}
         onValueChange={(v) => onMonthChange(v === "all" ? undefined : Number(v))}
       >
-        <SelectTrigger id="dashboard-month" className="w-44">
+        <SelectTrigger id="dashboard-month" className="min-w-0 flex-1 sm:w-44 sm:flex-none">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

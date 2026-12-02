@@ -57,7 +57,7 @@ export default function GroupOverviewPage() {
         <Tabs items={TABS} value={tab} onValueChange={setTab} className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <TabsList label="Whose totals" className="w-full sm:w-fit" />
-            <div className="flex flex-wrap items-center justify-end gap-4">
+            <div className="flex w-full flex-row items-center justify-end gap-3 sm:w-auto sm:gap-4">
               <YearSelect
                 year={year ?? data.year}
                 years={data.years}
