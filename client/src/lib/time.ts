@@ -74,3 +74,7 @@ export function dateToInput(date: Date) {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
+
+/** 3 → "March" in the browser's language */
+export const monthName = (month: number) =>
+  new Date(2000, month - 1).toLocaleString(undefined, { month: "long" });

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CalendarDays, Trophy, User, Users } from "lucide-react";
-import { StatCards, YearSelect } from "@/components/dashboard/DashboardStats";
+import { MonthSelect, StatCards, YearSelect } from "@/components/dashboard/DashboardStats";
 import { Leaderboard } from "@/components/group/Leaderboard";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -21,7 +21,7 @@ export default function GroupOverviewPage() {
   const [year, setYear] = useState<number>(); // undefined = current year
   const [month, setMonth] = useState<number>(); // undefined = whole year
   const [tab, setTab] = useState<Tab>("mine");
-  const overview = useGroupOverview(group.id, year);
+  const overview = useGroupOverview(group.id, year, month);
   const { data } = overview;
 
   return (
@@ -57,20 +57,23 @@ export default function GroupOverviewPage() {
         <Tabs items={TABS} value={tab} onValueChange={setTab} className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <TabsList label="Whose totals" className="w-full sm:w-fit" />
-            <YearSelect
-              year={year ?? data.year}
-              years={data.years}
-              onYearChange={(y) => {
-                setYear(y);
-                setMonth(undefined); // the picked month may not exist in the new year yet
-              }}
-            />
+            <div className="flex flex-wrap items-center justify-end gap-4">
+              <YearSelect
+                year={year ?? data.year}
+                years={data.years}
+                onYearChange={(y) => {
+                  setYear(y);
+                  setMonth(undefined); // the picked month may not exist in the new year yet
+                }}
+              />
+              <MonthSelect month={month} months={data.months} onMonthChange={setMonth} />
+            </div>
           </div>
 
           {(["mine", "group"] as const).map((tab) => (
             <TabsContent key={tab} value={tab}>
               <StatCards
-                data={{ year: data.year, ...data[tab] }}
+                data={{ year: data.year, month: data.month, ...data[tab] }}
                 isLoading={overview.isPlaceholderData}
               />
             </TabsContent>
@@ -80,7 +83,6 @@ export default function GroupOverviewPage() {
               groupId={group.id}
               year={year ?? data.year}
               month={month}
-              onMonthChange={setMonth}
             />
           </TabsContent>
         </Tabs>
@@ -94,12 +96,10 @@ function LeaderboardTab({
   groupId,
   year,
   month,
-  onMonthChange,
 }: {
   groupId: string;
   year: number;
   month?: number;
-  onMonthChange: (month?: number) => void;
 }) {
   const { data, isPending, isError, error, refetch, isPlaceholderData } = useGroupLeaderboard(
     groupId,
@@ -112,12 +112,7 @@ function LeaderboardTab({
       {isPending && <Skeleton className="h-72 w-full" />}
       {isError && <LoadError error={error} onRetry={() => refetch()} />}
       {data && (
-        <Leaderboard
-          data={data}
-          isLoading={isPlaceholderData}
-          month={month}
-          onMonthChange={onMonthChange}
-        />
+<Leaderboard data={data} isLoading={isPlaceholderData} />
       )}
     </div>
   );

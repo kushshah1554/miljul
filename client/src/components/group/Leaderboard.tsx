@@ -6,6 +6,7 @@ import { UserAvatar } from "@/components/ui/user-avatar";
 import { useAuthStore } from "@/features/auth/authStore";
 import type { LeaderboardPayload } from "@/features/group-overview/group-overview.api";
 import { rupees } from "@/lib/money";
+import { monthName } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 const BOARDS = {
@@ -17,20 +18,14 @@ const BOARDS = {
 };
 type Board = keyof typeof BOARDS;
 
-const monthName = (month: number) =>
-  new Date(2000, month - 1).toLocaleString(undefined, { month: "long" });
 
 /** Members ranked by one measure, picked from the dropdown. Equal values share a rank. */
 export function Leaderboard({
   data,
   isLoading,
-  month,
-  onMonthChange,
 }: {
   data: LeaderboardPayload;
   isLoading: boolean; // data still belongs to the previously picked period
-  month?: number; // 1-12; undefined = the whole year
-  onMonthChange: (month?: number) => void;
 }) {
   const myUserId = useAuthStore((s) => s.user?.id);
   const [board, setBoard] = useState<Board>("spent");
@@ -64,25 +59,6 @@ export function Leaderboard({
               {Object.entries(BOARDS).map(([value, b]) => (
                 <SelectItem key={value} value={value}>
                   {b.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Label htmlFor="leaderboard-month" className="sr-only">
-            Leaderboard month
-          </Label>
-          <Select
-            value={month ? String(month) : "year"}
-            onValueChange={(v) => onMonthChange(v === "year" ? undefined : Number(v))}
-          >
-            <SelectTrigger id="leaderboard-month" className="w-full sm:w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="year">Whole year</SelectItem>
-              {data.months.map((m) => (
-                <SelectItem key={m} value={String(m)}>
-                  {monthName(m)}
                 </SelectItem>
               ))}
             </SelectContent>

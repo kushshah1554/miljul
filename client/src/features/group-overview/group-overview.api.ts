@@ -7,6 +7,8 @@ type GroupTotals = Pick<DashboardPayload, "spent" | "fines" | "chores">;
 export interface GroupOverviewPayload {
   year: number;
   years: number[]; // newest first; years[0] is the current year
+  month: number | null; // 1-12; null = the whole year
+  months: number[]; // months of `year` that have started
   mine: GroupTotals;
   group: GroupTotals;
 }
@@ -30,8 +32,8 @@ export interface LeaderboardPayload {
 // ─── API functions ────────────────────────────────────────────────────────────
 
 /** GET /api/groups/:groupId/overview — my totals and the whole group's */
-export function getGroupOverview(groupId: string, year?: number) {
-  return apiGet<GroupOverviewPayload>(`/api/groups/${groupId}/overview`, { params: { year } });
+export function getGroupOverview(groupId: string, year?: number, month?: number) {
+  return apiGet<GroupOverviewPayload>(`/api/groups/${groupId}/overview`, { params: { year, month } });
 }
 
 /** GET /api/groups/:groupId/leaderboard — per-member totals of a year or month */

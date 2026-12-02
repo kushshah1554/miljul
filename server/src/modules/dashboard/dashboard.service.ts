@@ -172,7 +172,7 @@ async function findMemberGroup(userId: string, groupId: string) {
 export async function getGroupOverview(
   userId: string,
   groupId: string,
-  { year: requestedYear }: OverviewQuery,
+  { year: requestedYear, month }: OverviewQuery,
   now = new Date(),
 ) {
   const { createdAt, timezone } = await findMemberGroup(userId, groupId);
@@ -180,10 +180,17 @@ export async function getGroupOverview(
   const year = requestedYear ?? currentYear;
 
   const [mine, group] = await Promise.all([
-    getTotals({ userId, groupId }, year, timezone, now),
-    getTotals({ groupId }, year, timezone, now),
+    getTotals({ userId, groupId }, year, timezone, now, month),
+    getTotals({ groupId }, year, timezone, now, month),
   ]);
-  return { year, years: yearsSince(createdAt, currentYear, timezone), mine, group };
+  return {
+    year,
+    years: yearsSince(createdAt, currentYear, timezone),
+    month: month ?? null,
+    months: monthsOf(year, now, timezone),
+    mine,
+    group,
+  };
 }
 
 /**

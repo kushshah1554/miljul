@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { DashboardPayload, DashboardTotals } from "@/features/dashboard/dashboard.api";
 import { rupees } from "@/lib/money";
+import { monthName } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 /** Year dropdown shared by the dashboard and a group's overview. */
@@ -34,9 +35,6 @@ export function YearSelect({
     </div>
   );
 }
-
-const monthName = (month: number) =>
-  new Date(2000, month - 1).toLocaleString(undefined, { month: "long" });
 
 /** Month dropdown; undefined = the whole year. */
 export function MonthSelect({
@@ -76,15 +74,10 @@ export function StatCards({
   data,
   isLoading = false,
 }: {
-  data: Pick<DashboardPayload, "year" | "spent" | "fines" | "chores"> & { month?: number | null };
-  isLoading?: boolean; // data still belongs to the previously picked year
+  data: Pick<DashboardPayload, "year" | "month" | "spent" | "fines" | "chores">;
+  isLoading?: boolean; // data still belongs to the previously picked period
 }) {
   const period = data.month ? `${monthName(data.month)} ${data.year}` : String(data.year);
-  // Only the dashboard sends `month` (null = all months); the group overview keeps the today/month/year layout.
-  const filter = (totals: DashboardTotals) =>
-    data.month === undefined
-      ? {}
-      : { period, total: data.month ? totals.month : totals.year, today: data.month ? totals.today : null };
   return (
     <div
       className={cn("transition-opacity", isLoading && "opacity-60")}
@@ -99,17 +92,17 @@ export function StatCards({
           <MoneyCard
             title="Money spent"
             icon={Receipt}
-            year={data.year}
+            period={period}
+            month={data.month}
             totals={data.spent}
-            {...filter(data.spent)}
           />
           <MoneyCard
             title="Fines"
             icon={TriangleAlert}
             iconClass="text-destructive"
-            year={data.year}
+            period={period}
+            month={data.month}
             totals={data.fines}
-            {...filter(data.fines)}
           />
         </div>
 
@@ -147,43 +140,19 @@ function MoneyCard({
   title,
   icon: Icon,
   iconClass,
-  year,
-  totals,
   period,
-  total,
-  today,
+  month,
+  totals,
 }: {
   title: string;
   icon: LucideIcon;
   iconClass?: string;
-  year: number;
+  period: string; // "2026" or "March 2026"
+  month: number | null; // null = the whole year
   totals: DashboardTotals;
-  period?: string; // set on the dashboard: "2026" or "March 2026"
-  total?: string | null;
-  today?: string | null; // only when the current month is picked
 }) {
-  if (period) {
-    return (
-      <section className="surface space-y-4">
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <Icon className={cn("size-5", iconClass)} aria-hidden /> {title}
-        </h2>
-        <dl className="space-y-4">
-          <div>
-            <dt className="text-sm text-muted-foreground">Total in {period}</dt>
-            <dd className="font-mono text-3xl font-bold wrap-anywhere">{rupees(total)}</dd>
-          </div>
-          {today != null && (
-            <div className="rounded-2xl bg-background p-4">
-              <dt className="text-sm text-muted-foreground">Today</dt>
-              <dd className="font-mono text-lg font-semibold wrap-anywhere">{rupees(today)}</dd>
-            </div>
-          )}
-        </dl>
-      </section>
-    );
-  }
-
+  // today is only set by the server when the picked month is the current one
+  const today = month ? totals.today : null;
   return (
     <section className="surface space-y-4">
       <h2 className="flex items-center gap-2 text-lg font-semibold">
@@ -191,19 +160,13 @@ function MoneyCard({
       </h2>
       <dl className="space-y-4">
         <div>
-          <dt className="text-sm text-muted-foreground">{totals.today !== null ? "Today" : `Total in ${year}`}</dt>
-          <dd className="font-mono text-3xl font-bold wrap-anywhere">{rupees(totals.today ?? totals.year)}</dd>
+          <dt className="text-sm text-muted-foreground">Total in {period}</dt>
+          <dd className="font-mono text-3xl font-bold wrap-anywhere">{rupees(month ? totals.month : totals.year)}</dd>
         </div>
-        {totals.month !== null && (
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-background p-4">
-              <dt className="text-sm text-muted-foreground">This month</dt>
-              <dd className="font-mono text-lg font-semibold wrap-anywhere">{rupees(totals.month)}</dd>
-            </div>
-            <div className="rounded-2xl bg-background p-4">
-              <dt className="text-sm text-muted-foreground">This year</dt>
-              <dd className="font-mono text-lg font-semibold wrap-anywhere">{rupees(totals.year)}</dd>
-            </div>
+        {today !== null && (
+          <div className="rounded-2xl bg-background p-4">
+            <dt className="text-sm text-muted-foreground">Today</dt>
+            <dd className="font-mono text-lg font-semibold wrap-anywhere">{rupees(today)}</dd>
           </div>
         )}
       </dl>

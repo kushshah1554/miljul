@@ -111,6 +111,15 @@ describe("group overview and leaderboard", () => {
     }
   });
 
+  it("totals one month of the overview for me and for everyone", async () => {
+    const result = await getGroupOverview("u1", "g1", { year: 2025, month: 12 }, NOW);
+
+    expect(result).toMatchObject({ month: 12, months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] });
+    const december = { gte: new Date("2025-11-30T18:15:00Z"), lt: new Date("2025-12-31T18:15:00Z") };
+    const chores = prismaMock.choreAssignment.count.mock.calls.map(([a]) => a.where);
+    expect(chores.filter((w) => w.status === "REJECTED").map((w) => w.firstSubmittedAt)).toEqual([december, december]);
+  });
+
   it("merges the totals per member for one month", async () => {
     prismaMock.expense.groupBy.mockResolvedValue([{ paidById: "a", _sum: { amount: D("10") } }]);
     prismaMock.choreFineShare.findMany.mockResolvedValue([

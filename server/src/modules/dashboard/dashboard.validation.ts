@@ -11,8 +11,8 @@ export const dashboardQuerySchema = z.object({
   timezone: z.string().refine(isValidTimezone, "Invalid timezone"),
 });
 
-// Both default to the current year in the group's timezone
-export const overviewQuerySchema = z.object({ year: yearSchema });
+// Defaults to the current year in the group's timezone
+export const overviewQuerySchema = z.object({ year: yearSchema, month: monthSchema });
 
 export const leaderboardQuerySchema = z.object({
   year: yearSchema,
