@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/sheet";
 
 import { useDeleteExpense, useExpense } from "@/features/expense/useExpenses";
+import { rupees } from "@/lib/money";
 import type { ExpenseDetail } from "@/lib/types";
 
 /** Read-only view of one expense; owners of an active group also get Edit / Delete. */
@@ -99,7 +100,7 @@ function ExpenseDetailBody({
 
         {expense && (
           <>
-            <p className="font-mono text-3xl font-bold">{expense.amount}</p>
+            <p className="font-mono text-3xl font-bold">{rupees(expense.amount)}</p>
             <div className="space-y-2">
               <h3 className="text-sm font-medium">
                 Split between {expense.splits.length}{" "}
@@ -112,7 +113,7 @@ function ExpenseDetailBody({
                       <UserAvatar user={split.user} className="size-8" fallbackClassName="bg-card" />
                       <span className="truncate text-sm">{split.user.name}</span>
                     </span>
-                    <span className="font-mono text-sm">{split.amount}</span>
+                    <span className="font-mono text-sm">{rupees(split.amount)}</span>
                   </li>
                 ))}
               </ul>

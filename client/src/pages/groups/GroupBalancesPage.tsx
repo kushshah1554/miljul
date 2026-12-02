@@ -4,6 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { useAuthStore } from "@/features/auth/authStore";
 import { useGroupBalances, useMyBalance } from "@/features/balance/useBalances";
+import { rupees } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
@@ -31,11 +32,11 @@ export default function GroupBalancesPage() {
         {mine.data && (
           <>
             <p className={cn("font-mono text-3xl font-bold", balanceTone(mine.data.netBalance))}>
-              {mine.data.netBalance}
+              {rupees(mine.data.netBalance)}
             </p>
             <p className="text-sm text-muted-foreground">
               {net > 0 ? "You are owed money." : net < 0 ? "You owe money." : "You are settled up."}{" "}
-              Paid {mine.data.totalPaid} · your share {mine.data.totalShares}
+              Paid {rupees(mine.data.totalPaid)} · your share {rupees(mine.data.totalShares)}
             </p>
           </>
         )}
@@ -66,7 +67,7 @@ export default function GroupBalancesPage() {
               <span className="min-w-0 flex-1 truncate font-medium">
                 {s.toUserId === myUserId ? "You" : s.toName}
               </span>
-              <span className="shrink-0 font-mono">{s.amount}</span>
+              <span className="shrink-0 font-mono">{rupees(s.amount)}</span>
             </li>
           ))}
         </ul>
@@ -85,11 +86,11 @@ export default function GroupBalancesPage() {
                   {b.userId === myUserId && <span className="text-muted-foreground"> (you)</span>}
                 </p>
                 <p className="truncate text-xs text-muted-foreground">
-                  Paid {b.totalPaid} · share {b.totalShares}
+                  Paid {rupees(b.totalPaid)} · share {rupees(b.totalShares)}
                 </p>
               </div>
               <span className={cn("shrink-0 font-mono text-sm font-medium", balanceTone(b.netBalance))}>
-                {b.netBalance}
+                {rupees(b.netBalance)}
               </span>
             </li>
           ))}

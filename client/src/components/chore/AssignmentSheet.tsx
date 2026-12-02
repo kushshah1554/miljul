@@ -31,6 +31,7 @@ import { useChore } from "@/features/chore/useChores";
 import { useMembers } from "@/features/member/useMembers";
 import { canReviewChore, isOwner } from "@/lib/roles";
 import { formatDateTime, fromNow, localInputToIso } from "@/lib/time";
+import { rupees } from "@/lib/money";
 import type { ChoreChecklistItem, ChoreReviewDecision, ChoreSkipMode, Group } from "@/lib/types";
 
 export type AssignmentRef = { choreId: string; assignmentId: string };
@@ -200,11 +201,11 @@ function FineBlock({ fine }: { fine: AssignmentDetailPayload["fine"] }) {
         </Pill>
       </div>
       <p className={fine.status === "ACTIVE" ? "font-mono text-xl font-bold" : "font-mono text-xl font-bold line-through opacity-60"}>
-        {fine.totalAmount}
+        {rupees(fine.totalAmount)}
       </p>
       <p className="text-xs text-muted-foreground">
         {fine.shares.length} member{fine.shares.length === 1 ? "" : "s"} receive{" "}
-        {fine.shares[0]?.amount ?? "0.00"} each
+        {rupees(fine.shares[0]?.amount)} each
         {fine.voidReason && ` · voided: ${fine.voidReason}`}
       </p>
     </div>

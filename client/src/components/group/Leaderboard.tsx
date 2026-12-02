@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { useAuthStore } from "@/features/auth/authStore";
 import type { LeaderboardPayload } from "@/features/group-overview/group-overview.api";
+import { rupees } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 const BOARDS = {
@@ -118,7 +119,7 @@ export function Leaderboard({
                     {m.user.id === myUserId && <span className="text-muted-foreground"> (you)</span>}
                   </p>
                   <p className="shrink-0 font-mono text-sm font-semibold">
-                    {m.value} {unit}
+                    {typeof m.value === "string" ? rupees(m.value) : m.value} {unit}
                   </p>
                 </div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>

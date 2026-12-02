@@ -15,6 +15,7 @@ import type { ListExpensesQuery } from "@/features/expense/expense.api";
 import { useExpenses, useMyExpenses } from "@/features/expense/useExpenses";
 import { isOwner } from "@/lib/roles";
 import type { ExpenseDetail } from "@/lib/types";
+import { rupees } from "@/lib/money";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
 type Scope = "all" | "mine";
@@ -188,7 +189,7 @@ function ExpenseList({
                   {expense.splits.length} way{expense.splits.length === 1 ? "" : "s"}
                 </p>
               </div>
-              <span className="shrink-0 font-mono text-sm font-semibold">{expense.amount}</span>
+              <span className="shrink-0 font-mono text-sm font-semibold">{rupees(expense.amount)}</span>
             </button>
           </li>
         ))}

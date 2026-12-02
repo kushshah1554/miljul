@@ -78,25 +78,43 @@ function yearsSince(since: Date, currentYear: number, timezone: string) {
 
 const localYear = (now: Date, timezone: string) => Number(localDateString(now, timezone).slice(0, 4));
 
-/** Money, fine and chore totals of one year. */
-async function getTotals(scope: Scope, year: number, timezone: string, now: Date) {
+/** Months of `year` that have started: 1-12, or up to this month in the current year. */
+function monthsOf(year: number, now: Date, timezone: string) {
+  const count = year === localYear(now, timezone) ? Number(localDateString(now, timezone).slice(5, 7)) : 12;
+  return Array.from({ length: count }, (_, i) => i + 1);
+}
+
+function monthPeriod(year: number, month: number, timezone: string) {
+  return {
+    gte: localMidnight(`${year}-${month}-1`, timezone),
+    lt: localMidnight(`${year}-${month + 1}-1`, timezone), // month 13 rolls over to January
+  };
+}
+
+/**
+ * Money, fine and chore totals of one year, or of one of its months when
+ * `month` is given (chores then count that month only).
+ */
+async function getTotals(scope: Scope, year: number, timezone: string, now: Date, month?: number) {
   const today = localDateString(now, timezone);
   const isCurrent = year === localYear(now, timezone);
+  const currentMonth = Number(today.slice(5, 7));
   const inYear = yearPeriod(year, timezone);
-  const inMonth = { gte: localMidnight(`${today.slice(0, 7)}-01`, timezone) };
+  const inMonth = month ? monthPeriod(year, month, timezone) : isCurrent ? monthPeriod(year, currentMonth, timezone) : null;
   const inToday = { gte: localMidnight(today, timezone) };
+  // Today only exists in the current month.
+  const hasToday = isCurrent && (month === undefined || month === currentMonth);
 
-  // Today and this month only exist in the current year.
   const totals = async (sum: typeof sumSpent) => {
-    const [todayTotal, month, yearTotal] = await Promise.all([
-      isCurrent ? sum(scope, inToday) : null,
-      isCurrent ? sum(scope, inMonth) : null,
+    const [todayTotal, monthTotal, yearTotal] = await Promise.all([
+      hasToday ? sum(scope, inToday) : null,
+      inMonth ? sum(scope, inMonth) : null,
       sum(scope, inYear),
     ]);
-    return { today: todayTotal, month, year: yearTotal };
+    return { today: todayTotal, month: monthTotal, year: yearTotal };
   };
 
-  const chores = choreWheres(scope, inYear);
+  const chores = choreWheres(scope, month && inMonth ? inMonth : inYear);
   const [spent, fines, late, rejected, approved] = await Promise.all([
     totals(sumSpent),
     totals(sumFines),
@@ -114,7 +132,7 @@ async function getTotals(scope: Scope, year: number, timezone: string, now: Date
  */
 export async function getDashboard(
   userId: string,
-  { year: requestedYear, timezone }: DashboardQuery,
+  { year: requestedYear, month, timezone }: DashboardQuery,
   now = new Date(),
 ) {
   const user = requireFound(
@@ -126,9 +144,16 @@ export async function getDashboard(
 
   const [groupsJoined, totals] = await Promise.all([
     prisma.groupMember.count({ where: { userId } }),
-    getTotals({ userId }, year, timezone, now),
+    getTotals({ userId }, year, timezone, now, month),
   ]);
-  return { year, years: yearsSince(user.createdAt, currentYear, timezone), groupsJoined, ...totals };
+  return {
+    year,
+    years: yearsSince(user.createdAt, currentYear, timezone),
+    month: month ?? null,
+    months: monthsOf(year, now, timezone),
+    groupsJoined,
+    ...totals,
+  };
 }
 
 /** Members only; archived groups stay readable. */
@@ -175,13 +200,7 @@ export async function getGroupLeaderboard(
   const { timezone } = await findMemberGroup(userId, groupId);
   const currentYear = localYear(now, timezone);
   const year = requestedYear ?? currentYear;
-  const monthCount = year === currentYear ? Number(localDateString(now, timezone).slice(5, 7)) : 12;
-  const period = month
-    ? {
-        gte: localMidnight(`${year}-${month}-1`, timezone),
-        lt: localMidnight(`${year}-${month + 1}-1`, timezone), // month 13 rolls over to January
-      }
-    : yearPeriod(year, timezone);
+  const period = month ? monthPeriod(year, month, timezone) : yearPeriod(year, timezone);
 
   const scope = { groupId };
   const chores = choreWheres(scope, period);
@@ -219,7 +238,7 @@ export async function getGroupLeaderboard(
   return {
     year,
     month: month ?? null,
-    months: Array.from({ length: monthCount }, (_, i) => i + 1),
+    months: monthsOf(year, now, timezone),
     members: users.map((user) => ({
       user,
       spent: toAmount(spent.get(user.id)),

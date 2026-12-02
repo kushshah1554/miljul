@@ -15,6 +15,7 @@ import { useFines, useFineSummary, useVoidFine } from "@/features/chore-fine/use
 import { isOwner } from "@/lib/roles";
 import { formatDateTime } from "@/lib/time";
 import type { ChoreFine, Group } from "@/lib/types";
+import { rupees } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
@@ -58,10 +59,10 @@ export default function GroupChoreFinesPage() {
         {summary.data && (
           <>
             <p className={cn("font-mono text-3xl font-bold", netTone(me?.net ?? "0"))}>
-              {me?.net ?? "0.00"}
+              {rupees(me?.net)}
             </p>
             <p className="text-sm text-muted-foreground">
-              You owe {me?.totalOwed ?? "0.00"} · you are owed {me?.totalReceivable ?? "0.00"}. Fines
+              You owe {rupees(me?.totalOwed)} · you are owed {rupees(me?.totalReceivable)}. Fines
               are separate from expense balances.
             </p>
           </>
@@ -84,11 +85,11 @@ export default function GroupChoreFinesPage() {
                   {m.user.id === myUserId && <span className="text-muted-foreground"> (you)</span>}
                 </p>
                 <p className="truncate text-xs text-muted-foreground">
-                  Owes {m.totalOwed} · owed {m.totalReceivable}
+                  Owes {rupees(m.totalOwed)} · owed {rupees(m.totalReceivable)}
                 </p>
               </div>
               <span className={cn("shrink-0 font-mono text-sm font-medium", netTone(m.net))}>
-                {m.net}
+                {rupees(m.net)}
               </span>
             </li>
           ))}
@@ -213,7 +214,7 @@ function FineRow({
         </button>
         {!active && <Pill>Voided</Pill>}
         <span className={cn("shrink-0 font-mono text-sm font-semibold", !active && "line-through opacity-60")}>
-          {fine.totalAmount}
+          {rupees(fine.totalAmount)}
         </span>
         {canVoid && !voiding && (
           <Button size="sm" variant="ghost" onClick={() => setVoiding(true)}>

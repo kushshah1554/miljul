@@ -36,6 +36,8 @@ describe("getDashboard", () => {
     expect(result).toEqual({
       year: 2026,
       years: [2026, 2025, 2024],
+      month: null,
+      months: [1],
       groupsJoined: 2,
       spent: { today: "12.50", month: "12.50", year: "12.50" },
       fines: { today: "0.00", month: "0.00", year: "0.00" },
@@ -54,6 +56,16 @@ describe("getDashboard", () => {
     expect(prismaMock.expense.aggregate.mock.calls.map(([a]) => a.where.createdAt)).toEqual([
       { gte: new Date("2024-12-31T18:15:00Z"), lt: new Date("2025-12-31T18:15:00Z") },
     ]);
+  });
+
+  it("totals one month of a past year, chores included", async () => {
+    const result = await getDashboard("u1", { year: 2025, month: 3, timezone }, NOW);
+
+    expect(result).toMatchObject({ month: 3, months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] });
+    expect(result.spent).toEqual({ today: null, month: "12.50", year: "12.50" });
+    const march = { gte: new Date("2025-02-28T18:15:00Z"), lt: new Date("2025-03-31T18:15:00Z") };
+    expect(prismaMock.expense.aggregate.mock.calls[0][0].where.createdAt).toEqual(march);
+    expect(prismaMock.choreAssignment.count.mock.calls[1][0].where.firstSubmittedAt).toEqual(march);
   });
 
   it("counts only active fines the user owes", async () => {

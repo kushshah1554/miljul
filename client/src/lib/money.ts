@@ -19,3 +19,10 @@ export function splitEqually(totalCents: number, n: number) {
   const remainder = totalCents % n;
   return Array.from({ length: n }, (_, i) => base + (i < remainder ? 1 : 0));
 }
+
+/** "1234.5" → "रु 1,234.50", "-12.5" → "-रु 12.50" */
+export function rupees(amount: string | null | undefined) {
+  const n = Number(amount ?? 0);
+  const abs = Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return `${n < 0 ? "-" : ""}रु ${abs}`;
+}
