@@ -37,7 +37,7 @@ export function PauseHistory({
         <p className="text-sm text-muted-foreground">Never paused.</p>
       )}
 
-      <ul className="space-y-1">
+      <ul className="divide-y divide-border">
         {data?.pauses.map((p) => (
           <li key={p.id} className="flex items-start gap-3 rounded-2xl px-3 py-2.5 hover:bg-background/60">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-background">

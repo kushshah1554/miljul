@@ -1,5 +1,4 @@
-import { ArrowRight } from "lucide-react";
-
+import { PersonPair } from "@/components/settlement/PersonPair";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { useAuthStore } from "@/features/auth/authStore";
@@ -49,25 +48,16 @@ export default function GroupBalancesPage() {
         {all.data?.suggestedSettlements.length === 0 && (
           <p className="text-sm text-muted-foreground">Everyone is settled up.</p>
         )}
-        <ul className="space-y-1">
+        <ul className="divide-y divide-border">
           {all.data?.suggestedSettlements.map((s) => (
             <li key={`${s.fromUserId}-${s.toUserId}`} className="flex items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
-              <UserAvatar
-                user={{ name: s.fromName, profileUrl: pictures.get(s.fromUserId) }}
-                className="size-8"
+              <PersonPair
+                from={{ id: s.fromUserId, name: s.fromName, profileUrl: pictures.get(s.fromUserId) ?? null }}
+                to={{ id: s.toUserId, name: s.toName, profileUrl: pictures.get(s.toUserId) ?? null }}
+                you={(p) => (p.id === myUserId ? "You" : p.name)}
               />
-              <span className="min-w-0 truncate font-medium">
-                {s.fromUserId === myUserId ? "You" : s.fromName}
-              </span>
-              <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
-              <UserAvatar
-                user={{ name: s.toName, profileUrl: pictures.get(s.toUserId) }}
-                className="size-8"
-              />
-              <span className="min-w-0 flex-1 truncate font-medium">
-                {s.toUserId === myUserId ? "You" : s.toName}
-              </span>
-              <span className="shrink-0 font-mono">{rupees(s.amount)}</span>
+              {/* fixed width + tabular figures so amounts line up too */}
+              <span className="w-32 shrink-0 text-right font-mono tabular-nums">{rupees(s.amount)}</span>
             </li>
           ))}
         </ul>
@@ -76,7 +66,7 @@ export default function GroupBalancesPage() {
       <section className="surface space-y-3">
         <h2 className="text-lg font-semibold">All members</h2>
         {all.isPending && <Skeleton className="h-24 w-full" />}
-        <ul className="space-y-1">
+        <ul className="divide-y divide-border">
           {all.data?.balances.map((b) => (
             <li key={b.userId} className="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-background/60">
               <UserAvatar user={b} />

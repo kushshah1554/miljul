@@ -172,7 +172,7 @@ function ExpenseList({
         </p>
       )}
 
-      <ul className="space-y-1">
+      <ul className="divide-y divide-border">
         {data?.expenses.map((expense) => (
           <li key={expense.id}>
             <button

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ArrowRight, Check, Trash2, X } from "lucide-react";
+import { Check, Trash2, X } from "lucide-react";
 
 import { Pill } from "@/components/chore/ChoreBadges";
+import { PersonPair as Pair, type Person } from "@/components/settlement/PersonPair";
 import { Button } from "@/components/ui/button";
 import { confirm } from "@/components/ui/confirm-dialog";
 import { Input } from "@/components/ui/input";
@@ -17,7 +18,6 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
-import { UserAvatar } from "@/components/ui/user-avatar";
 import { useAuthStore } from "@/features/auth/authStore";
 import { useGroupBalances } from "@/features/balance/useBalances";
 import {
@@ -32,8 +32,6 @@ import { isOwner } from "@/lib/roles";
 import type { Settlement, SettlementStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
-
-type Person = { id: string; name: string; profileUrl: string | null };
 
 /** One simplified debt; `availableCents` = owed minus payments awaiting confirmation (the server's cap). */
 type Debt = { from: Person; to: Person; owedCents: number; pendingCents: number; availableCents: number };
@@ -327,19 +325,6 @@ const PAIR_CELL = "col-span-full sm:col-span-1";
 const BADGE_CELL = "max-w-full justify-self-start sm:w-full sm:justify-center";
 // Indented to start under the payer's name (avatar 2rem + gap 0.5rem)
 const META_CELL = "col-span-full space-y-0.5 pl-10 text-xs break-words text-muted-foreground";
-
-/** Payer and receiver get equal fixed-share columns, so the arrow sits at the same spot on every row. */
-function Pair({ from, to, you, className }: { from: Person; to: Person; you: (p: Person) => string; className?: string }) {
-  return (
-    <div className={cn("grid min-w-0 flex-1 grid-cols-[2rem_minmax(0,1fr)_1rem_2rem_minmax(0,1fr)] items-center gap-2", className)}>
-      <UserAvatar user={from} className="size-8" />
-      <span className="truncate font-medium" title={you(from)}>{you(from)}</span>
-      <ArrowRight className="size-4 text-muted-foreground" />
-      <UserAvatar user={to} className="size-8" />
-      <span className="truncate font-medium" title={you(to)}>{you(to)}</span>
-    </div>
-  );
-}
 
 /** Right-aligned with tabular figures, so decimals line up row to row and रु stays next to the digits. */
 function Amount({ value, className }: { value: string; className?: string }) {

@@ -236,7 +236,7 @@ function ChoreView({ group, chore }: { group: Group; chore: ChoreDetail }) {
               <p className="text-xs text-muted-foreground">
                 Earlier turns not yet done or reviewed. Late work can still be submitted.
               </p>
-              <ul className="space-y-1">
+              <ul className="divide-y divide-border">
                 {pastOpen.map((a) => (
                   <AssignmentRow key={a.id} assignment={a} timeZone={tz} onSelect={() => open(a.id)} />
                 ))}
@@ -252,7 +252,7 @@ function ChoreView({ group, chore }: { group: Group; chore: ChoreDetail }) {
                   {chore.isFrozen ? "Paused — nothing is scheduled." : "Nobody is scheduled."}
                 </p>
               )}
-              <ol className="space-y-1">
+              <ol className="divide-y divide-border">
                 {chore.upcoming.map((turn) => (
                   <li
                     key={`${turn.userId}-${turn.startsAt}`}
@@ -305,7 +305,7 @@ function ChoreView({ group, chore }: { group: Group; chore: ChoreDetail }) {
             {chore.checklist.length === 0 && (
               <p className="text-sm text-muted-foreground">No checklist items.</p>
             )}
-            <ul className="space-y-1">
+            <ul className="divide-y divide-border">
               {chore.checklist.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 rounded-2xl px-3 py-2 text-sm">
                   <ListChecks className="size-4 shrink-0 text-muted-foreground" />
@@ -398,7 +398,7 @@ function HistoryList({
       {data?.assignments.length === 0 && (
         <p className="text-sm text-muted-foreground">No turns match.</p>
       )}
-      <ul className="space-y-1">
+      <ul className="divide-y divide-border">
         {data?.assignments.map((a) => (
           <AssignmentRow
             key={a.id}

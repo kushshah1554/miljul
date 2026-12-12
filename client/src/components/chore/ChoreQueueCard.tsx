@@ -67,7 +67,7 @@ export function ChoreQueueCard({
               Pick who swaps with {nameOf(swapping)}, or tap them again to cancel.
             </p>
           )}
-          <ol className="space-y-1">
+          <ol className="divide-y divide-border">
             {cycle.order.map((userId, i) => {
               const locked = i < cycle.lockedCount;
               const isCurrent = chore.currentAssignment?.userId === userId && locked;
@@ -140,7 +140,7 @@ export function ChoreQueueCard({
         {chore.originalQueue.length === 0 && (
           <p className="text-sm text-muted-foreground">Nobody takes part yet.</p>
         )}
-        <ol className="space-y-1">
+        <ol className="divide-y divide-border">
           {chore.originalQueue.map((userId, i) => (
             <li key={userId} className="flex items-center gap-3 rounded-2xl px-3 py-2 hover:bg-background/60">
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-background font-mono text-xs">

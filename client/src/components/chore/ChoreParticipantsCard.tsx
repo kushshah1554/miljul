@@ -42,7 +42,7 @@ export function ChoreParticipantsCard({
   return (
     <section className="surface space-y-3">
       <h2 className="text-lg font-semibold">Participants</h2>
-      <ul className="space-y-1">
+      <ul className="divide-y divide-border">
         {chore.participants.map((p) => (
           <ParticipantRow
             key={p.userId}

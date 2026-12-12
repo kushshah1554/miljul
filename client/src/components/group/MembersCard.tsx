@@ -63,7 +63,7 @@ export function MembersCard({ group }: { group: Group }) {
       )}
       {isError && <p className="text-sm text-destructive">{error.message}</p>}
 
-      <ul className="space-y-1">
+      <ul className="divide-y divide-border">
         {members?.map((member) => (
           <MemberRow
             key={member.id}

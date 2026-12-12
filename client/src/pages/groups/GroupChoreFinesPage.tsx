@@ -75,7 +75,7 @@ export default function GroupChoreFinesPage() {
         {summary.data?.length === 0 && (
           <p className="text-sm text-muted-foreground">No active fines.</p>
         )}
-        <ul className="space-y-1">
+        <ul className="divide-y divide-border">
           {summary.data?.map((m) => (
             <li key={m.user.id} className="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-background/60">
               <UserAvatar user={m.user} />
@@ -157,7 +157,7 @@ function FineList({
       {isError && <p className="text-sm text-destructive">{error.message}</p>}
       {data?.fines.length === 0 && <p className="text-sm text-muted-foreground">No fines.</p>}
 
-      <ul className="space-y-1">
+      <ul className="divide-y divide-border">
         {data?.fines.map((fine) => (
           <FineRow key={fine.id} group={group} fine={fine} onOpenAssignment={onOpenAssignment} />
         ))}

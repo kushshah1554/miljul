@@ -48,7 +48,7 @@ export default function GroupChoresPage() {
         {mine.data?.assignments.length === 0 && (
           <p className="text-sm text-muted-foreground">Nothing to do right now.</p>
         )}
-        <ul className="space-y-1">
+        <ul className="divide-y divide-border">
           {mine.data?.assignments.map((a) => (
             <AssignmentRow
               key={a.id}
@@ -90,7 +90,7 @@ export default function GroupChoresPage() {
               </p>
             )}
 
-            <ul className="space-y-1">
+            <ul className="divide-y divide-border">
               {chores.data?.chores.map((chore) => (
                 <ChoreRow key={chore.id} chore={chore} timeZone={tz} />
               ))}
