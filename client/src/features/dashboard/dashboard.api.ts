@@ -19,6 +19,10 @@ export interface DashboardPayload {
   groupsJoined: number;
   spent: DashboardTotals;
   fines: DashboardTotals;
+  /** Confirmed, non-deleted settlements paid (mine = what I paid back) */
+  settled: DashboardTotals;
+  /** Confirmed, non-deleted settlements received (group scope: same as settled) */
+  received: DashboardTotals;
   chores: { late: number; rejected: number; approved: number };
 }
 

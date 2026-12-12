@@ -8,6 +8,7 @@ const { prismaMock } = vi.hoisted(() => ({
     groupMember: { count: vi.fn(), findUnique: vi.fn() },
     expense: { aggregate: vi.fn(), groupBy: vi.fn() },
     choreFineShare: { aggregate: vi.fn(), findMany: vi.fn() },
+    settlement: { aggregate: vi.fn(), groupBy: vi.fn() },
     choreAssignment: { count: vi.fn(), groupBy: vi.fn(), fields: { deadlineAt: "deadlineAt" } },
   },
 }));
@@ -23,6 +24,8 @@ beforeEach(() => {
   prismaMock.groupMember.count.mockResolvedValue(2);
   prismaMock.expense.aggregate.mockResolvedValue({ _sum: { amount: new Prisma.Decimal("12.5") } });
   prismaMock.choreFineShare.aggregate.mockResolvedValue({ _sum: { amount: null } });
+  prismaMock.settlement.aggregate.mockResolvedValue({ _sum: { amount: new Prisma.Decimal("500") } });
+  prismaMock.settlement.groupBy.mockResolvedValue([]);
   prismaMock.choreAssignment.count
     .mockResolvedValueOnce(1)
     .mockResolvedValueOnce(2)
@@ -41,6 +44,8 @@ describe("getDashboard", () => {
       groupsJoined: 2,
       spent: { today: "12.50", month: "12.50", year: "12.50" },
       fines: { today: "0.00", month: "0.00", year: "0.00" },
+      settled: { today: "500.00", month: "500.00", year: "500.00" },
+      received: { today: "500.00", month: "500.00", year: "500.00" },
       chores: { late: 1, rejected: 2, approved: 3 },
     });
     const start = new Date("2025-12-31T18:15:00Z");
@@ -66,6 +71,15 @@ describe("getDashboard", () => {
     const march = { gte: new Date("2025-02-28T18:15:00Z"), lt: new Date("2025-03-31T18:15:00Z") };
     expect(prismaMock.expense.aggregate.mock.calls[0][0].where.createdAt).toEqual(march);
     expect(prismaMock.choreAssignment.count.mock.calls[1][0].where.firstSubmittedAt).toEqual(march);
+  });
+
+  it("counts only confirmed, non-deleted settlements the user paid", async () => {
+    await getDashboard("u1", { timezone }, NOW);
+    const wheres = prismaMock.settlement.aggregate.mock.calls.map(([a]) => a.where);
+    for (const where of wheres) expect(where).toMatchObject({ status: "CONFIRMED", deletedAt: null });
+    // paid (from) and received (to) are counted separately
+    expect(wheres.filter((w) => w.fromUserId === "u1")).toHaveLength(3);
+    expect(wheres.filter((w) => w.toUserId === "u1")).toHaveLength(3);
   });
 
   it("counts only active fines the user owes", async () => {
@@ -133,12 +147,15 @@ describe("group overview and leaderboard", () => {
     const a = { id: "a", name: "A", profileUrl: null };
     const b = { id: "b", name: "B", profileUrl: null };
     prismaMock.user.findMany.mockResolvedValue([a, b]);
+    prismaMock.settlement.groupBy
+      .mockResolvedValueOnce([{ fromUserId: "b", _sum: { amount: D("300") } }]) // paid
+      .mockResolvedValueOnce([{ toUserId: "a", _sum: { amount: D("300") } }]); // received
 
     const result = await getGroupLeaderboard("u1", "g1", { year: 2025, month: 12 }, NOW);
 
     expect(result.members).toEqual([
-      { user: a, spent: "10.00", fines: "0.00", late: 0, rejected: 0, approved: 4 },
-      { user: b, spent: "0.00", fines: "40.50", late: 2, rejected: 0, approved: 0 },
+      { user: a, spent: "10.00", fines: "0.00", settled: "0.00", received: "300.00", late: 0, rejected: 0, approved: 4 },
+      { user: b, spent: "0.00", fines: "40.50", settled: "300.00", received: "0.00", late: 2, rejected: 0, approved: 0 },
     ]);
     expect(result.months).toHaveLength(12);
     expect(prismaMock.user.findMany.mock.calls[0]![0].where.id.in).toEqual(["a", "b"]);

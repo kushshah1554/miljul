@@ -25,6 +25,16 @@ const fineShareWhere = ({ userId, groupId }: Scope, createdAt: Period) =>
     },
   }) satisfies Prisma.ChoreFineShareWhereInput;
 
+/** CONFIRMED, non-deleted settlements, counted for the member who paid ("from") or received ("to"). */
+const settlementWhere = ({ userId, groupId }: Scope, createdAt: Period, side: "from" | "to" = "from") =>
+  ({
+    ...(side === "from" ? { fromUserId: userId } : { toUserId: userId }),
+    groupId,
+    status: "CONFIRMED",
+    deletedAt: null,
+    createdAt,
+  }) satisfies Prisma.SettlementWhereInput;
+
 /** A chore belongs to the period it was first submitted in. */
 function choreWheres({ userId, groupId }: Scope, period: Period) {
   const { APPROVED, REJECTED, SUBMITTED } = ChoreAssignmentStatus;
@@ -63,6 +73,22 @@ async function sumFines(scope: Scope, period: Period) {
   return toAmount(_sum.amount);
 }
 
+async function sumSettled(scope: Scope, period: Period) {
+  const { _sum } = await prisma.settlement.aggregate({
+    where: settlementWhere(scope, period, "from"),
+    _sum: { amount: true },
+  });
+  return toAmount(_sum.amount);
+}
+
+async function sumReceived(scope: Scope, period: Period) {
+  const { _sum } = await prisma.settlement.aggregate({
+    where: settlementWhere(scope, period, "to"),
+    _sum: { amount: true },
+  });
+  return toAmount(_sum.amount);
+}
+
 function yearPeriod(year: number, timezone: string) {
   return {
     gte: localMidnight(`${year}-01-01`, timezone),
@@ -92,7 +118,7 @@ function monthPeriod(year: number, month: number, timezone: string) {
 }
 
 /**
- * Money, fine and chore totals of one year, or of one of its months when
+ * Money spent, fines, settled and chore totals of one year, or of one of its months when
  * `month` is given (chores then count that month only).
  */
 async function getTotals(scope: Scope, year: number, timezone: string, now: Date, month?: number) {
@@ -115,14 +141,16 @@ async function getTotals(scope: Scope, year: number, timezone: string, now: Date
   };
 
   const chores = choreWheres(scope, month && inMonth ? inMonth : inYear);
-  const [spent, fines, late, rejected, approved] = await Promise.all([
+  const [spent, fines, settled, received, late, rejected, approved] = await Promise.all([
     totals(sumSpent),
     totals(sumFines),
+    totals(sumSettled),
+    totals(sumReceived),
     prisma.choreAssignment.count({ where: chores.late }),
     prisma.choreAssignment.count({ where: chores.rejected }),
     prisma.choreAssignment.count({ where: chores.approved }),
   ]);
-  return { spent, fines, chores: { late, rejected, approved } };
+  return { spent, fines, settled, received, chores: { late, rejected, approved } };
 }
 
 /**
@@ -213,7 +241,13 @@ export async function getGroupLeaderboard(
   const chores = choreWheres(scope, period);
   const countByUser = (where: Prisma.ChoreAssignmentWhereInput) =>
     prisma.choreAssignment.groupBy({ by: ["userId"], where, _count: { _all: true } });
-  const [expenses, shares, late, rejected, approved] = await Promise.all([
+  const settledBy = (side: "from" | "to") =>
+    prisma.settlement.groupBy({
+      by: [side === "from" ? "fromUserId" : "toUserId"],
+      where: settlementWhere(scope, period, side),
+      _sum: { amount: true },
+    });
+  const [expenses, shares, paidRows, receivedRows, late, rejected, approved] = await Promise.all([
     prisma.expense.groupBy({
       by: ["paidById"],
       where: expenseWhere(scope, period),
@@ -223,6 +257,8 @@ export async function getGroupLeaderboard(
       where: fineShareWhere(scope, period),
       select: { amount: true, fine: { select: { payerId: true } } },
     }),
+    settledBy("from"),
+    settledBy("to"),
     countByUser(chores.late),
     countByUser(chores.rejected),
     countByUser(chores.approved),
@@ -233,10 +269,12 @@ export async function getGroupLeaderboard(
   for (const { amount, fine } of shares) {
     fines.set(fine.payerId, amount.add(fines.get(fine.payerId) ?? 0));
   }
+  const settled = new Map(paidRows.map((r) => [r.fromUserId!, r._sum.amount]));
+  const received = new Map(receivedRows.map((r) => [r.toUserId!, r._sum.amount]));
   const toCounts = (rows: typeof late) => new Map(rows.map((r) => [r.userId, r._count._all]));
   const counts = { late: toCounts(late), rejected: toCounts(rejected), approved: toCounts(approved) };
 
-  const ids = [spent, fines, ...Object.values(counts)].flatMap((m) => [...m.keys()]);
+  const ids = [spent, fines, settled, received, ...Object.values(counts)].flatMap((m) => [...m.keys()]);
   const users = await prisma.user.findMany({
     where: { id: { in: [...new Set(ids)] } },
     select: { id: true, name: true, profileUrl: true },
@@ -250,6 +288,8 @@ export async function getGroupLeaderboard(
       user,
       spent: toAmount(spent.get(user.id)),
       fines: toAmount(fines.get(user.id)),
+      settled: toAmount(settled.get(user.id)),
+      received: toAmount(received.get(user.id)),
       late: counts.late.get(user.id) ?? 0,
       rejected: counts.rejected.get(user.id) ?? 0,
       approved: counts.approved.get(user.id) ?? 0,

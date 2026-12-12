@@ -1,4 +1,4 @@
-import { CircleCheck, CircleX, Clock, Receipt, TriangleAlert } from "lucide-react";
+import { CircleCheck, CircleX, Clock, HandCoins, Receipt, TriangleAlert, Wallet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -71,13 +71,16 @@ export function MonthSelect({
   );
 }
 
-/** Money, fines and chores cards of one year, or one of its months. */
+/** Money, fines, settled and chores cards of one year, or one of its months. */
 export function StatCards({
   data,
   isLoading = false,
+  showReceived = true,
 }: {
-  data: Pick<DashboardPayload, "year" | "month" | "spent" | "fines" | "chores">;
-  isLoading?: boolean; // data still belongs to the previously picked period
+  data: Pick<DashboardPayload, "year" | "month" | "spent" | "fines" | "settled" | "received" | "chores">;
+  isLoading?: boolean;
+  /** Off for whole-group totals, where received always equals settled */
+  showReceived?: boolean; // data still belongs to the previously picked period
 }) {
   const period = data.month ? `${monthName(data.month)} ${data.year}` : String(data.year);
   return (
@@ -106,6 +109,26 @@ export function StatCards({
             month={data.month}
             totals={data.fines}
           />
+          {/* Without the Received card, Settled spans the row so the 2-column grid stays even */}
+          <MoneyCard
+            title={showReceived ? "Settled (paid)" : "Settled"}
+            icon={Wallet}
+            iconClass="text-success"
+            className={showReceived ? undefined : "md:col-span-2"}
+            period={period}
+            month={data.month}
+            totals={data.settled}
+          />
+          {showReceived && (
+            <MoneyCard
+              title="Settlements received"
+              icon={HandCoins}
+              iconClass="text-success"
+              period={period}
+              month={data.month}
+              totals={data.received}
+            />
+          )}
         </div>
 
         <section className="surface space-y-4">
@@ -142,6 +165,7 @@ function MoneyCard({
   title,
   icon: Icon,
   iconClass,
+  className,
   period,
   month,
   totals,
@@ -149,6 +173,7 @@ function MoneyCard({
   title: string;
   icon: LucideIcon;
   iconClass?: string;
+  className?: string;
   period: string; // "2026" or "March 2026"
   month: number | null; // null = the whole year
   totals: DashboardTotals;
@@ -156,7 +181,7 @@ function MoneyCard({
   // today is only set by the server when the picked month is the current one
   const today = month ? totals.today : null;
   return (
-    <section className="surface space-y-4">
+    <section className={cn("surface space-y-4", className)}>
       <h2 className="flex items-center gap-2 text-lg font-semibold">
         <Icon className={cn("size-5", iconClass)} aria-hidden /> {title}
       </h2>

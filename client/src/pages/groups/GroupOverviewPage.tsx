@@ -75,6 +75,7 @@ export default function GroupOverviewPage() {
               <StatCards
                 data={{ year: data.year, month: data.month, ...data[tab] }}
                 isLoading={overview.isPlaceholderData}
+                showReceived={tab === "mine"}
               />
             </TabsContent>
           ))}

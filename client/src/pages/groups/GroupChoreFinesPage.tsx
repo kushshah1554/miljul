@@ -6,7 +6,7 @@ import { ReasonForm } from "@/components/chore/ReasonForm";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsList, TabsPanels } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsPanels } from "@/components/ui/tabs";
 import { UserAvatar } from "@/components/ui/user-avatar";
 
 import { useAuthStore } from "@/features/auth/authStore";
@@ -35,10 +35,18 @@ const TABS: Array<{ value: Scope; label: string }> = [
   { value: "owed", label: "I receive" },
 ];
 
+type Section = "members" | "fines";
+
+const SECTIONS: Array<{ value: Section; label: string }> = [
+  { value: "members", label: "All members" },
+  { value: "fines", label: "Fines" },
+];
+
 export default function GroupChoreFinesPage() {
   const group = useCurrentGroup();
   const myUserId = useAuthStore((s) => s.user?.id ?? "");
   const summary = useFineSummary(group.id);
+  const [section, setSection] = useState<Section>("members");
   const [scope, setScope] = useState<Scope>("all");
   const [showVoided, setShowVoided] = useState(false);
   const [viewing, setViewing] = useState<AssignmentRef | null>(null);
@@ -69,60 +77,62 @@ export default function GroupChoreFinesPage() {
         )}
       </section>
 
-      <section className="surface space-y-3">
-        <h2 className="text-lg font-semibold">All members</h2>
-        {summary.isPending && <Skeleton className="h-24 w-full" />}
-        {summary.data?.length === 0 && (
-          <p className="text-sm text-muted-foreground">No active fines.</p>
-        )}
-        <ul className="divide-y divide-border">
-          {summary.data?.map((m) => (
-            <li key={m.user.id} className="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-background/60">
-              <UserAvatar user={m.user} />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">
-                  {m.user.name}
-                  {m.user.id === myUserId && <span className="text-muted-foreground"> (you)</span>}
-                </p>
-                <p className="truncate text-xs text-muted-foreground">
-                  Owes {rupees(m.totalOwed)} · owed {rupees(m.totalReceivable)}
-                </p>
-              </div>
-              <span className={cn("shrink-0 font-mono text-sm font-medium", netTone(m.net))}>
-                {rupees(m.net)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Tabs items={SECTIONS} value={section} onValueChange={setSection} className="space-y-3">
+        <TabsList label="Fine sections" />
 
-      <section className="surface space-y-3">
-        <h2 className="text-lg font-semibold">Fines</h2>
-        <Tabs items={TABS} value={scope} onValueChange={setScope} className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <TabsList label="Which fines" className="bg-background" />
-            <Button
-              size="sm"
-              variant={showVoided ? "default" : "outline"}
-              className="ml-auto"
-              aria-pressed={showVoided}
-              onClick={() => setShowVoided((v) => !v)}
-            >
-              Include voided
-            </Button>
-          </div>
+        <TabsContent value="members" className="surface space-y-3">
+          {summary.isPending && <Skeleton className="h-24 w-full" />}
+          {summary.data?.length === 0 && (
+            <p className="text-sm text-muted-foreground">No active fines.</p>
+          )}
+          <ul className="divide-y divide-border">
+            {summary.data?.map((m) => (
+              <li key={m.user.id} className="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-background/60">
+                <UserAvatar user={m.user} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">
+                    {m.user.name}
+                    {m.user.id === myUserId && <span className="text-muted-foreground"> (you)</span>}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    Owes {rupees(m.totalOwed)} · owed {rupees(m.totalReceivable)}
+                  </p>
+                </div>
+                <span className={cn("shrink-0 font-mono text-sm font-medium", netTone(m.net))}>
+                  {rupees(m.net)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </TabsContent>
 
-          <TabsPanels className="space-y-3">
-            {/* key: a new filter remounts the list, resetting it to page 1 */}
-            <FineList
-              key={`${scope}|${showVoided}`}
-              group={group}
-              query={query}
-              onOpenAssignment={setViewing}
-            />
-          </TabsPanels>
-        </Tabs>
-      </section>
+        <TabsContent value="fines" className="surface space-y-3">
+          <Tabs items={TABS} value={scope} onValueChange={setScope} className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <TabsList label="Which fines" className="bg-background" />
+              <Button
+                size="sm"
+                variant={showVoided ? "default" : "outline"}
+                className="ml-auto"
+                aria-pressed={showVoided}
+                onClick={() => setShowVoided((v) => !v)}
+              >
+                Include voided
+              </Button>
+            </div>
+
+            <TabsPanels className="space-y-3">
+              {/* key: a new filter remounts the list, resetting it to page 1 */}
+              <FineList
+                key={`${scope}|${showVoided}`}
+                group={group}
+                query={query}
+                onOpenAssignment={setViewing}
+              />
+            </TabsPanels>
+          </Tabs>
+        </TabsContent>
+      </Tabs>
 
       <AssignmentSheet group={group} target={viewing} onClose={() => setViewing(null)} />
     </>

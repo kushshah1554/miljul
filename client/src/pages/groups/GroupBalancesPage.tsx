@@ -1,5 +1,8 @@
+import { useState } from "react";
+
 import { PersonPair } from "@/components/settlement/PersonPair";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { useAuthStore } from "@/features/auth/authStore";
 import { useGroupBalances, useMyBalance } from "@/features/balance/useBalances";
@@ -13,8 +16,16 @@ function balanceTone(net: string) {
   return n > 0 ? "text-success" : n < 0 ? "text-destructive" : "";
 }
 
+type Tab = "suggested" | "members";
+
+const TABS: Array<{ value: Tab; label: string }> = [
+  { value: "suggested", label: "Suggested settlements" },
+  { value: "members", label: "All members" },
+];
+
 export default function GroupBalancesPage() {
   const group = useCurrentGroup();
+  const [tab, setTab] = useState<Tab>("suggested");
   const myUserId = useAuthStore((s) => s.user?.id ?? "");
   const mine = useMyBalance(group.id);
   const all = useGroupBalances(group.id);
@@ -41,51 +52,53 @@ export default function GroupBalancesPage() {
         )}
       </section>
 
-      <section className="surface space-y-3">
-        <h2 className="text-lg font-semibold">Suggested settlements</h2>
-        {all.isPending && <Skeleton className="h-12 w-full" />}
-        {all.isError && <p className="text-sm text-destructive">{all.error.message}</p>}
-        {all.data?.suggestedSettlements.length === 0 && (
-          <p className="text-sm text-muted-foreground">Everyone is settled up.</p>
-        )}
-        <ul className="divide-y divide-border">
-          {all.data?.suggestedSettlements.map((s) => (
-            <li key={`${s.fromUserId}-${s.toUserId}`} className="flex items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
-              <PersonPair
-                from={{ id: s.fromUserId, name: s.fromName, profileUrl: pictures.get(s.fromUserId) ?? null }}
-                to={{ id: s.toUserId, name: s.toName, profileUrl: pictures.get(s.toUserId) ?? null }}
-                you={(p) => (p.id === myUserId ? "You" : p.name)}
-              />
-              {/* fixed width + tabular figures so amounts line up too */}
-              <span className="w-32 shrink-0 text-right font-mono tabular-nums">{rupees(s.amount)}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Tabs items={TABS} value={tab} onValueChange={setTab} className="space-y-3">
+        <TabsList label="Balance sections" />
 
-      <section className="surface space-y-3">
-        <h2 className="text-lg font-semibold">All members</h2>
-        {all.isPending && <Skeleton className="h-24 w-full" />}
-        <ul className="divide-y divide-border">
-          {all.data?.balances.map((b) => (
-            <li key={b.userId} className="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-background/60">
-              <UserAvatar user={b} />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">
-                  {b.name}
-                  {b.userId === myUserId && <span className="text-muted-foreground"> (you)</span>}
-                </p>
-                <p className="truncate text-xs text-muted-foreground">
-                  Paid {rupees(b.totalPaid)} · share {rupees(b.totalShares)}
-                </p>
-              </div>
-              <span className={cn("shrink-0 font-mono text-sm font-medium", balanceTone(b.netBalance))}>
-                {rupees(b.netBalance)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <TabsContent value="suggested" className="surface space-y-3">
+          {all.isPending && <Skeleton className="h-12 w-full" />}
+          {all.isError && <p className="text-sm text-destructive">{all.error.message}</p>}
+          {all.data?.suggestedSettlements.length === 0 && (
+            <p className="text-sm text-muted-foreground">Everyone is settled up.</p>
+          )}
+          <ul className="divide-y divide-border">
+            {all.data?.suggestedSettlements.map((s) => (
+              <li key={`${s.fromUserId}-${s.toUserId}`} className="flex items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
+                <PersonPair
+                  from={{ id: s.fromUserId, name: s.fromName, profileUrl: pictures.get(s.fromUserId) ?? null }}
+                  to={{ id: s.toUserId, name: s.toName, profileUrl: pictures.get(s.toUserId) ?? null }}
+                  you={(p) => (p.id === myUserId ? "You" : p.name)}
+                />
+                {/* fixed width + tabular figures so amounts line up too */}
+                <span className="w-32 shrink-0 text-right font-mono tabular-nums">{rupees(s.amount)}</span>
+              </li>
+            ))}
+          </ul>
+        </TabsContent>
+
+        <TabsContent value="members" className="surface space-y-3">
+          {all.isPending && <Skeleton className="h-24 w-full" />}
+          <ul className="divide-y divide-border">
+            {all.data?.balances.map((b) => (
+              <li key={b.userId} className="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-background/60">
+                <UserAvatar user={b} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">
+                    {b.name}
+                    {b.userId === myUserId && <span className="text-muted-foreground"> (you)</span>}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    Paid {rupees(b.totalPaid)} · share {rupees(b.totalShares)}
+                  </p>
+                </div>
+                <span className={cn("shrink-0 font-mono text-sm font-medium", balanceTone(b.netBalance))}>
+                  {rupees(b.netBalance)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </TabsContent>
+      </Tabs>
     </>
   );
 }

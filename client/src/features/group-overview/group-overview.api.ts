@@ -2,7 +2,7 @@ import { apiGet } from "@/lib/api";
 import type { DashboardPayload } from "@/features/dashboard/dashboard.api";
 
 // ─── Response shapes (matches API_DOCS.md) ───────────────────────────────────
-type GroupTotals = Pick<DashboardPayload, "spent" | "fines" | "chores">;
+type GroupTotals = Pick<DashboardPayload, "spent" | "fines" | "settled" | "received" | "chores">;
 
 export interface GroupOverviewPayload {
   year: number;
@@ -17,6 +17,8 @@ export interface LeaderboardMember {
   user: { id: string; name: string; profileUrl: string | null };
   spent: string;
   fines: string;
+  settled: string; // paid back
+  received: string;
   approved: number;
   late: number;
   rejected: number;

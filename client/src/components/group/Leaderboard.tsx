@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 const BOARDS = {
   spent: { label: "Most expenses paid", unit: "" },
   fines: { label: "Most fines", unit: "" },
+  settled: { label: "Most settled (paid)", unit: "" },
+  received: { label: "Most settlements received", unit: "" },
   approved: { label: "Most approved chores", unit: "approved" },
   late: { label: "Most late chores", unit: "late" },
   rejected: { label: "Most rejected chores", unit: "rejected" },
