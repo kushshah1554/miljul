@@ -30,6 +30,7 @@ import {
 import { AMOUNT_RE, fromCents, rupees, toCents } from "@/lib/money";
 import { isOwner } from "@/lib/roles";
 import type { Settlement, SettlementStatus } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
 type Person = { id: string; name: string; profileUrl: string | null };
@@ -144,7 +145,7 @@ export default function GroupSettlementsPage() {
           {!loading && toConfirm.length === 0 && (
             <p className="text-sm text-muted-foreground">No payments waiting for you to confirm.</p>
           )}
-          <ul className="space-y-1">
+          <ul className="divide-y divide-border">
             {toConfirm.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
                 <Pair from={s.fromUser} to={s.toUser} you={you} />
@@ -220,19 +221,25 @@ export default function GroupSettlementsPage() {
               {statusFilter ? `No ${STATUS[statusFilter][0].toLowerCase()} settlements.` : "No settlements yet."}
             </p>
           )}
-          <ul className="space-y-1">
+          <ul className="divide-y divide-border">
             {history.data?.settlements.map((s) => {
               const [label, tone] = STATUS[s.status];
               return (
-                <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
-                  <Pair from={s.fromUser} to={s.toUser} you={you} />
-                  <Pill tone={tone}>{label}</Pill>
-                  <AmountNote amount={s.amount} date={s.createdAt} note={s.note} />
-                  {canAct && (s.createdById === me || isOwner(group.role)) && (
+                <li key={s.id} className={LOG_ROW}>
+                  <Pair from={s.fromUser} to={s.toUser} you={you} className={PAIR_CELL} />
+                  <Pill tone={tone} className={BADGE_CELL}>{label}</Pill>
+                  <Amount value={s.amount} />
+                  {canAct && (s.createdById === me || isOwner(group.role)) ? (
                     <Button size="icon" variant="ghost" aria-label="Delete settlement" disabled={busy} onClick={() => remove(s)}>
                       <Trash2 />
                     </Button>
+                  ) : (
+                    <span aria-hidden />
                   )}
+                  <p className={META_CELL}>
+                    {new Date(s.createdAt).toLocaleDateString()}
+                    {s.note && ` · ${s.note}`}
+                  </p>
                 </li>
               );
             })}
@@ -259,20 +266,22 @@ export default function GroupSettlementsPage() {
           {deleted.data?.settlements.length === 0 && (
             <p className="text-sm text-muted-foreground">Nothing has been deleted.</p>
           )}
-          <ul className="space-y-1">
+          <ul className="divide-y divide-border">
             {deleted.data?.settlements.map((s) => {
               const [label, tone] = STATUS[s.status];
               return (
-                <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
-                  <Pair from={s.fromUser} to={s.toUser} you={you} />
-                  <Pill tone={tone}>Was {label.toLowerCase()}</Pill>
-                  <div className="shrink-0 text-right">
-                    <p className="font-mono text-muted-foreground line-through">{rupees(s.amount)}</p>
-                    <p className="text-xs text-muted-foreground">
+                <li key={s.id} className={LOG_ROW}>
+                  <Pair from={s.fromUser} to={s.toUser} you={you} className={PAIR_CELL} />
+                  <Pill tone={tone} className={BADGE_CELL}>Was {label.toLowerCase()}</Pill>
+                  <Amount value={s.amount} className="text-muted-foreground line-through" />
+                  {/* empty trash column keeps both tabs on the same grid */}
+                  <span aria-hidden />
+                  <div className={META_CELL}>
+                    <p>
                       Deleted by {s.deletedBy ? (s.deletedBy.id === me ? "you" : s.deletedBy.name) : "unknown"}
                       {s.deletedAt && ` · ${new Date(s.deletedAt).toLocaleDateString()}`}
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p>
                       Recorded by {s.createdBy.id === me ? "you" : s.createdBy.name} ·{" "}
                       {new Date(s.createdAt).toLocaleDateString()}
                       {s.note && ` · ${s.note}`}
@@ -306,15 +315,38 @@ export default function GroupSettlementsPage() {
   );
 }
 
-function Pair({ from, to, you }: { from: Person; to: Person; you: (p: Person) => string }) {
+/**
+ * History / Deleted rows share one grid so every column lines up across rows and tabs:
+ * mobile  → pair on its own line, then badge | amount | trash, then meta;
+ * sm+     → pair | badge (fixed) | amount (fixed) | trash (fixed), then meta.
+ */
+const LOG_ROW =
+  "grid grid-cols-[minmax(0,1fr)_auto_2.25rem] items-center gap-x-3 gap-y-1.5 rounded-2xl px-3 py-3 text-sm hover:bg-background/60 sm:grid-cols-[minmax(0,1fr)_12.5rem_8.5rem_2.25rem]";
+const PAIR_CELL = "col-span-full sm:col-span-1";
+// Fixed-width, centred badge on sm+ so different labels still form one column
+const BADGE_CELL = "max-w-full justify-self-start sm:w-full sm:justify-center";
+// Indented to start under the payer's name (avatar 2rem + gap 0.5rem)
+const META_CELL = "col-span-full space-y-0.5 pl-10 text-xs break-words text-muted-foreground";
+
+/** Payer and receiver get equal fixed-share columns, so the arrow sits at the same spot on every row. */
+function Pair({ from, to, you, className }: { from: Person; to: Person; you: (p: Person) => string; className?: string }) {
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-2">
+    <div className={cn("grid min-w-0 flex-1 grid-cols-[2rem_minmax(0,1fr)_1rem_2rem_minmax(0,1fr)] items-center gap-2", className)}>
       <UserAvatar user={from} className="size-8" />
-      <span className="min-w-0 truncate font-medium">{you(from)}</span>
-      <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
+      <span className="truncate font-medium" title={you(from)}>{you(from)}</span>
+      <ArrowRight className="size-4 text-muted-foreground" />
       <UserAvatar user={to} className="size-8" />
-      <span className="min-w-0 truncate font-medium">{you(to)}</span>
+      <span className="truncate font-medium" title={you(to)}>{you(to)}</span>
     </div>
+  );
+}
+
+/** Right-aligned with tabular figures, so decimals line up row to row and रु stays next to the digits. */
+function Amount({ value, className }: { value: string; className?: string }) {
+  return (
+    <span className={cn("block w-full text-right font-mono tabular-nums whitespace-nowrap", className)}>
+      {rupees(value)}
+    </span>
   );
 }
 
@@ -349,7 +381,7 @@ function DebtList({
     <>
       {loading && <Skeleton className="h-12 w-full" />}
       {!loading && debts.length === 0 && <p className="text-sm text-muted-foreground">{empty}</p>}
-      <ul className="space-y-1">
+      <ul className="divide-y divide-border">
         {debts.map((d) => (
           <li key={`${d.from.id}-${d.to.id}`} className="flex flex-wrap items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
             <Pair from={d.from} to={d.to} you={you} />
