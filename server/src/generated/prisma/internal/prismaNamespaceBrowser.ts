@@ -66,7 +66,8 @@ export const ModelName = {
   ChoreFineShare: 'ChoreFineShare',
   ChorePause: 'ChorePause',
   AnonymousMessage: 'AnonymousMessage',
-  AnonymousMessageQuota: 'AnonymousMessageQuota'
+  AnonymousMessageQuota: 'AnonymousMessageQuota',
+  Settlement: 'Settlement'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -305,6 +306,23 @@ export const AnonymousMessageQuotaScalarFieldEnum = {
 } as const
 
 export type AnonymousMessageQuotaScalarFieldEnum = (typeof AnonymousMessageQuotaScalarFieldEnum)[keyof typeof AnonymousMessageQuotaScalarFieldEnum]
+
+
+export const SettlementScalarFieldEnum = {
+  id: 'id',
+  groupId: 'groupId',
+  fromUserId: 'fromUserId',
+  toUserId: 'toUserId',
+  amount: 'amount',
+  note: 'note',
+  status: 'status',
+  createdById: 'createdById',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SettlementScalarFieldEnum = (typeof SettlementScalarFieldEnum)[keyof typeof SettlementScalarFieldEnum]
 
 
 export const SortOrder = {

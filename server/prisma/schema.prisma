@@ -46,6 +46,10 @@ model User {
 
   anonymousMessageQuotas AnonymousMessageQuota[]
 
+  settlementsPaid     Settlement[] @relation("SettlementPayer")
+  settlementsReceived Settlement[] @relation("SettlementReceiver")
+  settlementsRecorded Settlement[] @relation("SettlementRecorder")
+
   @@map("users")
 }
 
@@ -78,6 +82,8 @@ model Group {
 
   anonymousMessages      AnonymousMessage[]
   anonymousMessageQuotas AnonymousMessageQuota[]
+
+  settlements Settlement[]
 
   @@index([createdById])
   @@map("groups")
@@ -386,10 +392,10 @@ model ChorePause {
 // Deliberately has NO user reference: the author must never be recoverable.
 
 model AnonymousMessage {
-  id        String   @id @default(cuid())
-  groupId   String
-  content   String
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  groupId    String
+  content    String
+  createdAt  DateTime @default(now())
   // HMAC(server secret, "userId:messageId"): lets the author prove ownership
   // without storing who they are. Per-message, so it can't group messages by author.
   authorHash String?
@@ -415,4 +421,40 @@ model AnonymousMessageQuota {
   @@id([userId, groupId, day])
   @@index([groupId])
   @@map("anonymous_message_quotas")
+}
+
+// ─── Settlements ──────────────────────────────────────────────────────────────
+// A payment from one member to another. Only CONFIRMED rows count in balances.
+// Recorded by the payer → PENDING until the receiver confirms or rejects;
+// recorded by the receiver → CONFIRMED straight away.
+
+enum SettlementStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+}
+
+model Settlement {
+  id          String           @id @default(cuid())
+  groupId     String
+  fromUserId  String
+  toUserId    String
+  amount      Decimal          @db.Decimal(12, 2)
+  note        String?
+  status      SettlementStatus @default(PENDING)
+  createdById String
+  respondedAt DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  fromUser  User  @relation("SettlementPayer", fields: [fromUserId], references: [id], onDelete: Restrict)
+  toUser    User  @relation("SettlementReceiver", fields: [toUserId], references: [id], onDelete: Restrict)
+  createdBy User  @relation("SettlementRecorder", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([groupId, status, createdAt])
+  @@index([fromUserId])
+  @@index([toUserId])
+  @@index([createdById])
+  @@map("settlements")
 }

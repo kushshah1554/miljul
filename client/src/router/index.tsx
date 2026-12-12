@@ -10,6 +10,7 @@ import GroupLayout from "@/pages/groups/GroupLayout";
 import GroupOverviewPage from "@/pages/groups/GroupOverviewPage";
 import GroupExpensesPage from "@/pages/groups/GroupExpensesPage";
 import GroupBalancesPage from "@/pages/groups/GroupBalancesPage";
+import GroupSettlementsPage from "@/pages/groups/GroupSettlementsPage";
 import GroupMembersPage from "@/pages/groups/GroupMembersPage";
 import GroupAnonymousMessagesPage from "@/pages/groups/GroupAnonymousMessagesPage";
 import GroupSettingsPage from "@/pages/groups/GroupSettingsPage";
@@ -51,6 +52,7 @@ export const router = createBrowserRouter([
               { index: true, element: <GroupOverviewPage /> },
               { path: "expenses", element: <GroupExpensesPage /> },
               { path: "balances", element: <GroupBalancesPage /> },
+              { path: "settlements", element: <GroupSettlementsPage /> },
               { path: "chores", element: <GroupChoresPage /> },
               { path: "chores/:choreId", element: <GroupChoreDetailPage /> },
               { path: "fines", element: <GroupChoreFinesPage /> },

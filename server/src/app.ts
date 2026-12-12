@@ -12,6 +12,7 @@ import { groupRouter } from "./modules/group/group.routes";
 import { groupMemberRouter } from "./modules/group-member/group-member.routes";
 import { expenseRouter } from "./modules/expense/expense.routes";
 import { balanceRouter } from "./modules/balance/balance.routes";
+import { settlementRouter } from "./modules/settlement/settlement.routes";
 import { choreRouter } from "./modules/chore/chore.routes";
 import { choreAssignmentRouter } from "./modules/chore-assignment/chore-assignment.routes";
 import { choreFineRouter } from "./modules/chore-fine/chore-fine.routes";
@@ -72,6 +73,7 @@ export function mainEntryFunction() {
 
   //Balances (subresource of groups)
   app.use("/api/groups", balanceRouter);
+  app.use("/api/groups", settlementRouter);
 
   //Chores, chore assignments and chore fines (subresources of groups)
   app.use("/api/groups", choreRouter);

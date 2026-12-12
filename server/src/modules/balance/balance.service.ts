@@ -37,22 +37,26 @@ const ZERO = new Prisma.Decimal(0);
  * Uses exactly three database queries (members + two aggregations), so the
  * cost is constant regardless of how many members the group has.
  *
- * Formula:  netBalance = totalPaid − totalShares
+ * Formula:  netBalance = totalPaid − totalShares + settledOut − settledIn
  *   - totalPaid:   sum of Expense.amount  where Expense.paidById = userId
  *                  AND Expense.groupId = groupId
  *   - totalShares: sum of ExpenseSplit.amount where ExpenseSplit.userId = userId
  *                  AND the parent Expense.groupId = groupId
+ *   - settledOut / settledIn: CONFIRMED settlements this user paid / received
+ *     (not part of totalPaid/totalShares, which stay expense-only)
  *
  * Members with no paid expenses and no assigned shares receive "0.00" for
  * all three monetary fields.
  *
- * This function is intentionally NOT exported — callers must go through the
- * public service functions which perform the membership/authorization checks
- * first.
+ * Performs NO authorization: callers must check membership first. Pass a
+ * transaction client to read balances inside a transaction.
  */
-async function computeGroupBalances(groupId: string): Promise<MemberBalance[]> {
+export async function computeGroupBalances(
+  groupId: string,
+  db: Prisma.TransactionClient | typeof prisma = prisma,
+): Promise<MemberBalance[]> {
   // 1. All current members, ordered by name for a stable, predictable response.
-  const members = await prisma.groupMember.findMany({
+  const members = await db.groupMember.findMany({
     where: { groupId },
     select: {
       userId: true,
@@ -66,15 +70,25 @@ async function computeGroupBalances(groupId: string): Promise<MemberBalance[]> {
   // 2. Total paid per user (Expense.amount grouped by paidById) &
   //    total shares per user (ExpenseSplit.amount grouped by userId).
   //    Both queries are scoped to this group only — no cross-group data leaks.
-  const [paidRows, shareRows] = await Promise.all([
-    prisma.expense.groupBy({
+  const [paidRows, shareRows, settledOutRows, settledInRows] = await Promise.all([
+    db.expense.groupBy({
       by: ["paidById"],
       where: { groupId },
       _sum: { amount: true },
     }),
-    prisma.expenseSplit.groupBy({
+    db.expenseSplit.groupBy({
       by: ["userId"],
       where: { expense: { groupId } },
+      _sum: { amount: true },
+    }),
+    db.settlement.groupBy({
+      by: ["fromUserId"],
+      where: { groupId, status: "CONFIRMED" },
+      _sum: { amount: true },
+    }),
+    db.settlement.groupBy({
+      by: ["toUserId"],
+      where: { groupId, status: "CONFIRMED" },
       _sum: { amount: true },
     }),
   ]);
@@ -94,11 +108,21 @@ async function computeGroupBalances(groupId: string): Promise<MemberBalance[]> {
     }
   }
 
+  const settledOutMap = new Map(
+    settledOutRows.map((r) => [r.fromUserId, r._sum.amount ?? ZERO]),
+  );
+  const settledInMap = new Map(
+    settledInRows.map((r) => [r.toUserId, r._sum.amount ?? ZERO]),
+  );
+
   // 3. Combine — exact Decimal arithmetic, no floating-point.
   return members.map(({ userId, user }) => {
     const totalPaid = paidMap.get(userId) ?? ZERO;
     const totalShares = shareMap.get(userId) ?? ZERO;
-    const netBalance = totalPaid.sub(totalShares);
+    const netBalance = totalPaid
+      .sub(totalShares)
+      .add(settledOutMap.get(userId) ?? ZERO)
+      .sub(settledInMap.get(userId) ?? ZERO);
 
     return {
       userId,

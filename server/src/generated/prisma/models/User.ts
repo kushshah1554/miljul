@@ -229,6 +229,9 @@ export type UserWhereInput = {
   chorePausesStarted?: Prisma.ChorePauseListRelationFilter
   chorePausesEnded?: Prisma.ChorePauseListRelationFilter
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaListRelationFilter
+  settlementsPaid?: Prisma.SettlementListRelationFilter
+  settlementsReceived?: Prisma.SettlementListRelationFilter
+  settlementsRecorded?: Prisma.SettlementListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -256,6 +259,9 @@ export type UserOrderByWithRelationInput = {
   chorePausesStarted?: Prisma.ChorePauseOrderByRelationAggregateInput
   chorePausesEnded?: Prisma.ChorePauseOrderByRelationAggregateInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaOrderByRelationAggregateInput
+  settlementsPaid?: Prisma.SettlementOrderByRelationAggregateInput
+  settlementsReceived?: Prisma.SettlementOrderByRelationAggregateInput
+  settlementsRecorded?: Prisma.SettlementOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -286,6 +292,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   chorePausesStarted?: Prisma.ChorePauseListRelationFilter
   chorePausesEnded?: Prisma.ChorePauseListRelationFilter
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaListRelationFilter
+  settlementsPaid?: Prisma.SettlementListRelationFilter
+  settlementsReceived?: Prisma.SettlementListRelationFilter
+  settlementsRecorded?: Prisma.SettlementListRelationFilter
 }, "id" | "email" | "googleId" | "refreshToken">
 
 export type UserOrderByWithAggregationInput = {
@@ -343,6 +352,9 @@ export type UserCreateInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -370,6 +382,9 @@ export type UserUncheckedCreateInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUpdateInput = {
@@ -397,6 +412,9 @@ export type UserUpdateInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -424,6 +442,9 @@ export type UserUncheckedUpdateInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -736,6 +757,48 @@ export type UserUpdateOneRequiredWithoutAnonymousMessageQuotasNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAnonymousMessageQuotasInput, Prisma.UserUpdateWithoutAnonymousMessageQuotasInput>, Prisma.UserUncheckedUpdateWithoutAnonymousMessageQuotasInput>
 }
 
+export type UserCreateNestedOneWithoutSettlementsPaidInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSettlementsPaidInput, Prisma.UserUncheckedCreateWithoutSettlementsPaidInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSettlementsPaidInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutSettlementsReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSettlementsReceivedInput, Prisma.UserUncheckedCreateWithoutSettlementsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSettlementsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutSettlementsRecordedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSettlementsRecordedInput, Prisma.UserUncheckedCreateWithoutSettlementsRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSettlementsRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSettlementsPaidNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSettlementsPaidInput, Prisma.UserUncheckedCreateWithoutSettlementsPaidInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSettlementsPaidInput
+  upsert?: Prisma.UserUpsertWithoutSettlementsPaidInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSettlementsPaidInput, Prisma.UserUpdateWithoutSettlementsPaidInput>, Prisma.UserUncheckedUpdateWithoutSettlementsPaidInput>
+}
+
+export type UserUpdateOneRequiredWithoutSettlementsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSettlementsReceivedInput, Prisma.UserUncheckedCreateWithoutSettlementsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSettlementsReceivedInput
+  upsert?: Prisma.UserUpsertWithoutSettlementsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSettlementsReceivedInput, Prisma.UserUpdateWithoutSettlementsReceivedInput>, Prisma.UserUncheckedUpdateWithoutSettlementsReceivedInput>
+}
+
+export type UserUpdateOneRequiredWithoutSettlementsRecordedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSettlementsRecordedInput, Prisma.UserUncheckedCreateWithoutSettlementsRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSettlementsRecordedInput
+  upsert?: Prisma.UserUpsertWithoutSettlementsRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSettlementsRecordedInput, Prisma.UserUpdateWithoutSettlementsRecordedInput>, Prisma.UserUncheckedUpdateWithoutSettlementsRecordedInput>
+}
+
 export type UserCreateWithoutGroupsCreatedInput = {
   id?: string
   name: string
@@ -760,6 +823,9 @@ export type UserCreateWithoutGroupsCreatedInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutGroupsCreatedInput = {
@@ -786,6 +852,9 @@ export type UserUncheckedCreateWithoutGroupsCreatedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutGroupsCreatedInput = {
@@ -828,6 +897,9 @@ export type UserUpdateWithoutGroupsCreatedInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGroupsCreatedInput = {
@@ -854,6 +926,9 @@ export type UserUncheckedUpdateWithoutGroupsCreatedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutGroupMembershipsInput = {
@@ -880,6 +955,9 @@ export type UserCreateWithoutGroupMembershipsInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutGroupMembershipsInput = {
@@ -906,6 +984,9 @@ export type UserUncheckedCreateWithoutGroupMembershipsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutGroupMembershipsInput = {
@@ -948,6 +1029,9 @@ export type UserUpdateWithoutGroupMembershipsInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
@@ -974,6 +1058,9 @@ export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutExpensesPaidInput = {
@@ -1000,6 +1087,9 @@ export type UserCreateWithoutExpensesPaidInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutExpensesPaidInput = {
@@ -1026,6 +1116,9 @@ export type UserUncheckedCreateWithoutExpensesPaidInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutExpensesPaidInput = {
@@ -1068,6 +1161,9 @@ export type UserUpdateWithoutExpensesPaidInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensesPaidInput = {
@@ -1094,6 +1190,9 @@ export type UserUncheckedUpdateWithoutExpensesPaidInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutExpenseSplitsInput = {
@@ -1120,6 +1219,9 @@ export type UserCreateWithoutExpenseSplitsInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutExpenseSplitsInput = {
@@ -1146,6 +1248,9 @@ export type UserUncheckedCreateWithoutExpenseSplitsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutExpenseSplitsInput = {
@@ -1188,6 +1293,9 @@ export type UserUpdateWithoutExpenseSplitsInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpenseSplitsInput = {
@@ -1214,6 +1322,9 @@ export type UserUncheckedUpdateWithoutExpenseSplitsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutChoresCreatedInput = {
@@ -1240,6 +1351,9 @@ export type UserCreateWithoutChoresCreatedInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChoresCreatedInput = {
@@ -1266,6 +1380,9 @@ export type UserUncheckedCreateWithoutChoresCreatedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChoresCreatedInput = {
@@ -1308,6 +1425,9 @@ export type UserUpdateWithoutChoresCreatedInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChoresCreatedInput = {
@@ -1334,6 +1454,9 @@ export type UserUncheckedUpdateWithoutChoresCreatedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutChoreParticipationsInput = {
@@ -1360,6 +1483,9 @@ export type UserCreateWithoutChoreParticipationsInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChoreParticipationsInput = {
@@ -1386,6 +1512,9 @@ export type UserUncheckedCreateWithoutChoreParticipationsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChoreParticipationsInput = {
@@ -1428,6 +1557,9 @@ export type UserUpdateWithoutChoreParticipationsInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChoreParticipationsInput = {
@@ -1454,6 +1586,9 @@ export type UserUncheckedUpdateWithoutChoreParticipationsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutChoreAssignmentsInput = {
@@ -1480,6 +1615,9 @@ export type UserCreateWithoutChoreAssignmentsInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChoreAssignmentsInput = {
@@ -1506,6 +1644,9 @@ export type UserUncheckedCreateWithoutChoreAssignmentsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChoreAssignmentsInput = {
@@ -1537,6 +1678,9 @@ export type UserCreateWithoutChoreAssignmentsClosedInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChoreAssignmentsClosedInput = {
@@ -1563,6 +1707,9 @@ export type UserUncheckedCreateWithoutChoreAssignmentsClosedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChoreAssignmentsClosedInput = {
@@ -1605,6 +1752,9 @@ export type UserUpdateWithoutChoreAssignmentsInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChoreAssignmentsInput = {
@@ -1631,6 +1781,9 @@ export type UserUncheckedUpdateWithoutChoreAssignmentsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutChoreAssignmentsClosedInput = {
@@ -1668,6 +1821,9 @@ export type UserUpdateWithoutChoreAssignmentsClosedInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChoreAssignmentsClosedInput = {
@@ -1694,6 +1850,9 @@ export type UserUncheckedUpdateWithoutChoreAssignmentsClosedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutChoreReviewsInput = {
@@ -1720,6 +1879,9 @@ export type UserCreateWithoutChoreReviewsInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChoreReviewsInput = {
@@ -1746,6 +1908,9 @@ export type UserUncheckedCreateWithoutChoreReviewsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChoreReviewsInput = {
@@ -1788,6 +1953,9 @@ export type UserUpdateWithoutChoreReviewsInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChoreReviewsInput = {
@@ -1814,6 +1982,9 @@ export type UserUncheckedUpdateWithoutChoreReviewsInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutChoreFinesOwedInput = {
@@ -1840,6 +2011,9 @@ export type UserCreateWithoutChoreFinesOwedInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChoreFinesOwedInput = {
@@ -1866,6 +2040,9 @@ export type UserUncheckedCreateWithoutChoreFinesOwedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChoreFinesOwedInput = {
@@ -1897,6 +2074,9 @@ export type UserCreateWithoutChoreFinesVoidedInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChoreFinesVoidedInput = {
@@ -1923,6 +2103,9 @@ export type UserUncheckedCreateWithoutChoreFinesVoidedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChoreFinesVoidedInput = {
@@ -1965,6 +2148,9 @@ export type UserUpdateWithoutChoreFinesOwedInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChoreFinesOwedInput = {
@@ -1991,6 +2177,9 @@ export type UserUncheckedUpdateWithoutChoreFinesOwedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutChoreFinesVoidedInput = {
@@ -2028,6 +2217,9 @@ export type UserUpdateWithoutChoreFinesVoidedInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChoreFinesVoidedInput = {
@@ -2054,6 +2246,9 @@ export type UserUncheckedUpdateWithoutChoreFinesVoidedInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutChoreFineSharesInput = {
@@ -2080,6 +2275,9 @@ export type UserCreateWithoutChoreFineSharesInput = {
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChoreFineSharesInput = {
@@ -2106,6 +2304,9 @@ export type UserUncheckedCreateWithoutChoreFineSharesInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChoreFineSharesInput = {
@@ -2148,6 +2349,9 @@ export type UserUpdateWithoutChoreFineSharesInput = {
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChoreFineSharesInput = {
@@ -2174,6 +2378,9 @@ export type UserUncheckedUpdateWithoutChoreFineSharesInput = {
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutChorePausesStartedInput = {
@@ -2200,6 +2407,9 @@ export type UserCreateWithoutChorePausesStartedInput = {
   choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChorePausesStartedInput = {
@@ -2226,6 +2436,9 @@ export type UserUncheckedCreateWithoutChorePausesStartedInput = {
   choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChorePausesStartedInput = {
@@ -2257,6 +2470,9 @@ export type UserCreateWithoutChorePausesEndedInput = {
   choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutChorePausesEndedInput = {
@@ -2283,6 +2499,9 @@ export type UserUncheckedCreateWithoutChorePausesEndedInput = {
   choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutChorePausesEndedInput = {
@@ -2325,6 +2544,9 @@ export type UserUpdateWithoutChorePausesStartedInput = {
   choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChorePausesStartedInput = {
@@ -2351,6 +2573,9 @@ export type UserUncheckedUpdateWithoutChorePausesStartedInput = {
   choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutChorePausesEndedInput = {
@@ -2388,6 +2613,9 @@ export type UserUpdateWithoutChorePausesEndedInput = {
   choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChorePausesEndedInput = {
@@ -2414,6 +2642,9 @@ export type UserUncheckedUpdateWithoutChorePausesEndedInput = {
   choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutAnonymousMessageQuotasInput = {
@@ -2440,6 +2671,9 @@ export type UserCreateWithoutAnonymousMessageQuotasInput = {
   choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
   chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAnonymousMessageQuotasInput = {
@@ -2466,6 +2700,9 @@ export type UserUncheckedCreateWithoutAnonymousMessageQuotasInput = {
   choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
   chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAnonymousMessageQuotasInput = {
@@ -2508,6 +2745,9 @@ export type UserUpdateWithoutAnonymousMessageQuotasInput = {
   choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
   chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAnonymousMessageQuotasInput = {
@@ -2534,6 +2774,405 @@ export type UserUncheckedUpdateWithoutAnonymousMessageQuotasInput = {
   choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
   chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
   chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutSettlementsPaidInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseCreateNestedManyWithoutPaidByInput
+  expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutSettlementsPaidInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseUncheckedCreateNestedManyWithoutPaidByInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutSettlementsPaidInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSettlementsPaidInput, Prisma.UserUncheckedCreateWithoutSettlementsPaidInput>
+}
+
+export type UserCreateWithoutSettlementsReceivedInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseCreateNestedManyWithoutPaidByInput
+  expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutSettlementsReceivedInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseUncheckedCreateNestedManyWithoutPaidByInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutSettlementsReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSettlementsReceivedInput, Prisma.UserUncheckedCreateWithoutSettlementsReceivedInput>
+}
+
+export type UserCreateWithoutSettlementsRecordedInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseCreateNestedManyWithoutPaidByInput
+  expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+}
+
+export type UserUncheckedCreateWithoutSettlementsRecordedInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseUncheckedCreateNestedManyWithoutPaidByInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+}
+
+export type UserCreateOrConnectWithoutSettlementsRecordedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSettlementsRecordedInput, Prisma.UserUncheckedCreateWithoutSettlementsRecordedInput>
+}
+
+export type UserUpsertWithoutSettlementsPaidInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSettlementsPaidInput, Prisma.UserUncheckedUpdateWithoutSettlementsPaidInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSettlementsPaidInput, Prisma.UserUncheckedCreateWithoutSettlementsPaidInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSettlementsPaidInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSettlementsPaidInput, Prisma.UserUncheckedUpdateWithoutSettlementsPaidInput>
+}
+
+export type UserUpdateWithoutSettlementsPaidInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUpdateManyWithoutPaidByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSettlementsPaidInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUpsertWithoutSettlementsReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSettlementsReceivedInput, Prisma.UserUncheckedUpdateWithoutSettlementsReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSettlementsReceivedInput, Prisma.UserUncheckedCreateWithoutSettlementsReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSettlementsReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSettlementsReceivedInput, Prisma.UserUncheckedUpdateWithoutSettlementsReceivedInput>
+}
+
+export type UserUpdateWithoutSettlementsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUpdateManyWithoutPaidByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSettlementsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUpsertWithoutSettlementsRecordedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSettlementsRecordedInput, Prisma.UserUncheckedUpdateWithoutSettlementsRecordedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSettlementsRecordedInput, Prisma.UserUncheckedCreateWithoutSettlementsRecordedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSettlementsRecordedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSettlementsRecordedInput, Prisma.UserUncheckedUpdateWithoutSettlementsRecordedInput>
+}
+
+export type UserUpdateWithoutSettlementsRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUpdateManyWithoutPaidByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSettlementsRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
 }
 
 
@@ -2557,6 +3196,9 @@ export type UserCountOutputType = {
   chorePausesStarted: number
   chorePausesEnded: number
   anonymousMessageQuotas: number
+  settlementsPaid: number
+  settlementsReceived: number
+  settlementsRecorded: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2575,6 +3217,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   chorePausesStarted?: boolean | UserCountOutputTypeCountChorePausesStartedArgs
   chorePausesEnded?: boolean | UserCountOutputTypeCountChorePausesEndedArgs
   anonymousMessageQuotas?: boolean | UserCountOutputTypeCountAnonymousMessageQuotasArgs
+  settlementsPaid?: boolean | UserCountOutputTypeCountSettlementsPaidArgs
+  settlementsReceived?: boolean | UserCountOutputTypeCountSettlementsReceivedArgs
+  settlementsRecorded?: boolean | UserCountOutputTypeCountSettlementsRecordedArgs
 }
 
 /**
@@ -2692,6 +3337,27 @@ export type UserCountOutputTypeCountAnonymousMessageQuotasArgs<ExtArgs extends r
   where?: Prisma.AnonymousMessageQuotaWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSettlementsPaidArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SettlementWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSettlementsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SettlementWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSettlementsRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SettlementWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2718,6 +3384,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   chorePausesStarted?: boolean | Prisma.User$chorePausesStartedArgs<ExtArgs>
   chorePausesEnded?: boolean | Prisma.User$chorePausesEndedArgs<ExtArgs>
   anonymousMessageQuotas?: boolean | Prisma.User$anonymousMessageQuotasArgs<ExtArgs>
+  settlementsPaid?: boolean | Prisma.User$settlementsPaidArgs<ExtArgs>
+  settlementsReceived?: boolean | Prisma.User$settlementsReceivedArgs<ExtArgs>
+  settlementsRecorded?: boolean | Prisma.User$settlementsRecordedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2774,6 +3443,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   chorePausesStarted?: boolean | Prisma.User$chorePausesStartedArgs<ExtArgs>
   chorePausesEnded?: boolean | Prisma.User$chorePausesEndedArgs<ExtArgs>
   anonymousMessageQuotas?: boolean | Prisma.User$anonymousMessageQuotasArgs<ExtArgs>
+  settlementsPaid?: boolean | Prisma.User$settlementsPaidArgs<ExtArgs>
+  settlementsReceived?: boolean | Prisma.User$settlementsReceivedArgs<ExtArgs>
+  settlementsRecorded?: boolean | Prisma.User$settlementsRecordedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2797,6 +3469,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     chorePausesStarted: Prisma.$ChorePausePayload<ExtArgs>[]
     chorePausesEnded: Prisma.$ChorePausePayload<ExtArgs>[]
     anonymousMessageQuotas: Prisma.$AnonymousMessageQuotaPayload<ExtArgs>[]
+    settlementsPaid: Prisma.$SettlementPayload<ExtArgs>[]
+    settlementsReceived: Prisma.$SettlementPayload<ExtArgs>[]
+    settlementsRecorded: Prisma.$SettlementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3217,6 +3892,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   chorePausesStarted<T extends Prisma.User$chorePausesStartedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chorePausesStartedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChorePausePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chorePausesEnded<T extends Prisma.User$chorePausesEndedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chorePausesEndedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChorePausePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   anonymousMessageQuotas<T extends Prisma.User$anonymousMessageQuotasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$anonymousMessageQuotasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnonymousMessageQuotaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  settlementsPaid<T extends Prisma.User$settlementsPaidArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$settlementsPaidArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SettlementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  settlementsReceived<T extends Prisma.User$settlementsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$settlementsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SettlementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  settlementsRecorded<T extends Prisma.User$settlementsRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$settlementsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SettlementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4005,6 +4683,78 @@ export type User$anonymousMessageQuotasArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.AnonymousMessageQuotaScalarFieldEnum | Prisma.AnonymousMessageQuotaScalarFieldEnum[]
+}
+
+/**
+ * User.settlementsPaid
+ */
+export type User$settlementsPaidArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Settlement
+   */
+  select?: Prisma.SettlementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Settlement
+   */
+  omit?: Prisma.SettlementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SettlementInclude<ExtArgs> | null
+  where?: Prisma.SettlementWhereInput
+  orderBy?: Prisma.SettlementOrderByWithRelationInput | Prisma.SettlementOrderByWithRelationInput[]
+  cursor?: Prisma.SettlementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SettlementScalarFieldEnum | Prisma.SettlementScalarFieldEnum[]
+}
+
+/**
+ * User.settlementsReceived
+ */
+export type User$settlementsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Settlement
+   */
+  select?: Prisma.SettlementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Settlement
+   */
+  omit?: Prisma.SettlementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SettlementInclude<ExtArgs> | null
+  where?: Prisma.SettlementWhereInput
+  orderBy?: Prisma.SettlementOrderByWithRelationInput | Prisma.SettlementOrderByWithRelationInput[]
+  cursor?: Prisma.SettlementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SettlementScalarFieldEnum | Prisma.SettlementScalarFieldEnum[]
+}
+
+/**
+ * User.settlementsRecorded
+ */
+export type User$settlementsRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Settlement
+   */
+  select?: Prisma.SettlementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Settlement
+   */
+  omit?: Prisma.SettlementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SettlementInclude<ExtArgs> | null
+  where?: Prisma.SettlementWhereInput
+  orderBy?: Prisma.SettlementOrderByWithRelationInput | Prisma.SettlementOrderByWithRelationInput[]
+  cursor?: Prisma.SettlementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SettlementScalarFieldEnum | Prisma.SettlementScalarFieldEnum[]
 }
 
 /**

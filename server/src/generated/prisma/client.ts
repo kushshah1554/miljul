@@ -121,3 +121,8 @@ export type AnonymousMessage = Prisma.AnonymousMessageModel
  * 
  */
 export type AnonymousMessageQuota = Prisma.AnonymousMessageQuotaModel
+/**
+ * Model Settlement
+ * 
+ */
+export type Settlement = Prisma.SettlementModel

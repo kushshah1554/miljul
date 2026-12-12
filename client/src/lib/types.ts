@@ -260,6 +260,31 @@ export type FineSummaryMember = {
   net: string;
 };
 
+// ─── Settlements ─────────────────────────────────────────────────────────────
+
+export type SettlementStatus = "PENDING" | "CONFIRMED" | "REJECTED";
+
+type SettlementUser = { id: string; name: string; profileUrl: string | null };
+
+export type Settlement = {
+  id: string;
+  groupId: string;
+  /** Payer */
+  fromUserId: string;
+  /** Receiver */
+  toUserId: string;
+  /** Decimal string */
+  amount: string;
+  note: string | null;
+  status: SettlementStatus;
+  createdById: string;
+  respondedAt: string | null;
+  createdAt: string;
+  fromUser: SettlementUser;
+  toUser: SettlementUser;
+  createdBy: SettlementUser;
+};
+
 // ─── Pagination Meta ─────────────────────────────────────────────────────────
 
 export type PaginationMeta = {

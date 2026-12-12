@@ -237,6 +237,7 @@ export type GroupWhereInput = {
   chorePauses?: Prisma.ChorePauseListRelationFilter
   anonymousMessages?: Prisma.AnonymousMessageListRelationFilter
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaListRelationFilter
+  settlements?: Prisma.SettlementListRelationFilter
 }
 
 export type GroupOrderByWithRelationInput = {
@@ -258,6 +259,7 @@ export type GroupOrderByWithRelationInput = {
   chorePauses?: Prisma.ChorePauseOrderByRelationAggregateInput
   anonymousMessages?: Prisma.AnonymousMessageOrderByRelationAggregateInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaOrderByRelationAggregateInput
+  settlements?: Prisma.SettlementOrderByRelationAggregateInput
 }
 
 export type GroupWhereUniqueInput = Prisma.AtLeast<{
@@ -282,6 +284,7 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   chorePauses?: Prisma.ChorePauseListRelationFilter
   anonymousMessages?: Prisma.AnonymousMessageListRelationFilter
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaListRelationFilter
+  settlements?: Prisma.SettlementListRelationFilter
 }, "id" | "joinCode">
 
 export type GroupOrderByWithAggregationInput = {
@@ -336,6 +339,7 @@ export type GroupCreateInput = {
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateInput = {
@@ -356,6 +360,7 @@ export type GroupUncheckedCreateInput = {
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUpdateInput = {
@@ -376,6 +381,7 @@ export type GroupUpdateInput = {
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateInput = {
@@ -396,6 +402,7 @@ export type GroupUncheckedUpdateInput = {
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateManyInput = {
@@ -630,6 +637,20 @@ export type GroupUpdateOneRequiredWithoutAnonymousMessageQuotasNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutAnonymousMessageQuotasInput, Prisma.GroupUpdateWithoutAnonymousMessageQuotasInput>, Prisma.GroupUncheckedUpdateWithoutAnonymousMessageQuotasInput>
 }
 
+export type GroupCreateNestedOneWithoutSettlementsInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutSettlementsInput, Prisma.GroupUncheckedCreateWithoutSettlementsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutSettlementsInput
+  connect?: Prisma.GroupWhereUniqueInput
+}
+
+export type GroupUpdateOneRequiredWithoutSettlementsNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutSettlementsInput, Prisma.GroupUncheckedCreateWithoutSettlementsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutSettlementsInput
+  upsert?: Prisma.GroupUpsertWithoutSettlementsInput
+  connect?: Prisma.GroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutSettlementsInput, Prisma.GroupUpdateWithoutSettlementsInput>, Prisma.GroupUncheckedUpdateWithoutSettlementsInput>
+}
+
 export type GroupCreateWithoutCreatedByInput = {
   id?: string
   name: string
@@ -647,6 +668,7 @@ export type GroupCreateWithoutCreatedByInput = {
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutCreatedByInput = {
@@ -666,6 +688,7 @@ export type GroupUncheckedCreateWithoutCreatedByInput = {
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutCreatedByInput = {
@@ -728,6 +751,7 @@ export type GroupCreateWithoutMembersInput = {
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutMembersInput = {
@@ -747,6 +771,7 @@ export type GroupUncheckedCreateWithoutMembersInput = {
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutMembersInput = {
@@ -782,6 +807,7 @@ export type GroupUpdateWithoutMembersInput = {
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutMembersInput = {
@@ -801,6 +827,7 @@ export type GroupUncheckedUpdateWithoutMembersInput = {
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutExpensesInput = {
@@ -820,6 +847,7 @@ export type GroupCreateWithoutExpensesInput = {
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutExpensesInput = {
@@ -839,6 +867,7 @@ export type GroupUncheckedCreateWithoutExpensesInput = {
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutExpensesInput = {
@@ -874,6 +903,7 @@ export type GroupUpdateWithoutExpensesInput = {
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutExpensesInput = {
@@ -893,6 +923,7 @@ export type GroupUncheckedUpdateWithoutExpensesInput = {
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutChoresInput = {
@@ -912,6 +943,7 @@ export type GroupCreateWithoutChoresInput = {
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutChoresInput = {
@@ -931,6 +963,7 @@ export type GroupUncheckedCreateWithoutChoresInput = {
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutChoresInput = {
@@ -966,6 +999,7 @@ export type GroupUpdateWithoutChoresInput = {
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutChoresInput = {
@@ -985,6 +1019,7 @@ export type GroupUncheckedUpdateWithoutChoresInput = {
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutChorePausesInput = {
@@ -1004,6 +1039,7 @@ export type GroupCreateWithoutChorePausesInput = {
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutChorePausesInput = {
@@ -1023,6 +1059,7 @@ export type GroupUncheckedCreateWithoutChorePausesInput = {
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutChorePausesInput = {
@@ -1058,6 +1095,7 @@ export type GroupUpdateWithoutChorePausesInput = {
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutChorePausesInput = {
@@ -1077,6 +1115,7 @@ export type GroupUncheckedUpdateWithoutChorePausesInput = {
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutAnonymousMessagesInput = {
@@ -1096,6 +1135,7 @@ export type GroupCreateWithoutAnonymousMessagesInput = {
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutAnonymousMessagesInput = {
@@ -1115,6 +1155,7 @@ export type GroupUncheckedCreateWithoutAnonymousMessagesInput = {
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutAnonymousMessagesInput = {
@@ -1150,6 +1191,7 @@ export type GroupUpdateWithoutAnonymousMessagesInput = {
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutAnonymousMessagesInput = {
@@ -1169,6 +1211,7 @@ export type GroupUncheckedUpdateWithoutAnonymousMessagesInput = {
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutAnonymousMessageQuotasInput = {
@@ -1188,6 +1231,7 @@ export type GroupCreateWithoutAnonymousMessageQuotasInput = {
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutAnonymousMessageQuotasInput = {
@@ -1207,6 +1251,7 @@ export type GroupUncheckedCreateWithoutAnonymousMessageQuotasInput = {
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutAnonymousMessageQuotasInput = {
@@ -1242,6 +1287,7 @@ export type GroupUpdateWithoutAnonymousMessageQuotasInput = {
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutAnonymousMessageQuotasInput = {
@@ -1261,6 +1307,103 @@ export type GroupUncheckedUpdateWithoutAnonymousMessageQuotasInput = {
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupCreateWithoutSettlementsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  joinCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isArchived?: boolean
+  archivedAt?: Date | string | null
+  timezone?: string
+  choresPausedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
+  chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
+  chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
+  anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+}
+
+export type GroupUncheckedCreateWithoutSettlementsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  joinCode?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isArchived?: boolean
+  archivedAt?: Date | string | null
+  timezone?: string
+  choresPausedAt?: Date | string | null
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
+  chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
+  chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
+  anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+}
+
+export type GroupCreateOrConnectWithoutSettlementsInput = {
+  where: Prisma.GroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupCreateWithoutSettlementsInput, Prisma.GroupUncheckedCreateWithoutSettlementsInput>
+}
+
+export type GroupUpsertWithoutSettlementsInput = {
+  update: Prisma.XOR<Prisma.GroupUpdateWithoutSettlementsInput, Prisma.GroupUncheckedUpdateWithoutSettlementsInput>
+  create: Prisma.XOR<Prisma.GroupCreateWithoutSettlementsInput, Prisma.GroupUncheckedCreateWithoutSettlementsInput>
+  where?: Prisma.GroupWhereInput
+}
+
+export type GroupUpdateToOneWithWhereWithoutSettlementsInput = {
+  where?: Prisma.GroupWhereInput
+  data: Prisma.XOR<Prisma.GroupUpdateWithoutSettlementsInput, Prisma.GroupUncheckedUpdateWithoutSettlementsInput>
+}
+
+export type GroupUpdateWithoutSettlementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
+  chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
+  chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
+  anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupUncheckedUpdateWithoutSettlementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
+  chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
+  chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
+  anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateManyCreatedByInput = {
@@ -1293,6 +1436,7 @@ export type GroupUpdateWithoutCreatedByInput = {
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutCreatedByInput = {
@@ -1312,6 +1456,7 @@ export type GroupUncheckedUpdateWithoutCreatedByInput = {
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1339,6 +1484,7 @@ export type GroupCountOutputType = {
   chorePauses: number
   anonymousMessages: number
   anonymousMessageQuotas: number
+  settlements: number
 }
 
 export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1348,6 +1494,7 @@ export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   chorePauses?: boolean | GroupCountOutputTypeCountChorePausesArgs
   anonymousMessages?: boolean | GroupCountOutputTypeCountAnonymousMessagesArgs
   anonymousMessageQuotas?: boolean | GroupCountOutputTypeCountAnonymousMessageQuotasArgs
+  settlements?: boolean | GroupCountOutputTypeCountSettlementsArgs
 }
 
 /**
@@ -1402,6 +1549,13 @@ export type GroupCountOutputTypeCountAnonymousMessageQuotasArgs<ExtArgs extends 
   where?: Prisma.AnonymousMessageQuotaWhereInput
 }
 
+/**
+ * GroupCountOutputType without action
+ */
+export type GroupCountOutputTypeCountSettlementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SettlementWhereInput
+}
+
 
 export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1422,6 +1576,7 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   chorePauses?: boolean | Prisma.Group$chorePausesArgs<ExtArgs>
   anonymousMessages?: boolean | Prisma.Group$anonymousMessagesArgs<ExtArgs>
   anonymousMessageQuotas?: boolean | Prisma.Group$anonymousMessageQuotasArgs<ExtArgs>
+  settlements?: boolean | Prisma.Group$settlementsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["group"]>
 
@@ -1478,6 +1633,7 @@ export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   chorePauses?: boolean | Prisma.Group$chorePausesArgs<ExtArgs>
   anonymousMessages?: boolean | Prisma.Group$anonymousMessagesArgs<ExtArgs>
   anonymousMessageQuotas?: boolean | Prisma.Group$anonymousMessageQuotasArgs<ExtArgs>
+  settlements?: boolean | Prisma.Group$settlementsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GroupIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1497,6 +1653,7 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     chorePauses: Prisma.$ChorePausePayload<ExtArgs>[]
     anonymousMessages: Prisma.$AnonymousMessagePayload<ExtArgs>[]
     anonymousMessageQuotas: Prisma.$AnonymousMessageQuotaPayload<ExtArgs>[]
+    settlements: Prisma.$SettlementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1911,6 +2068,7 @@ export interface Prisma__GroupClient<T, Null = never, ExtArgs extends runtime.Ty
   chorePauses<T extends Prisma.Group$chorePausesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$chorePausesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChorePausePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   anonymousMessages<T extends Prisma.Group$anonymousMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$anonymousMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnonymousMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   anonymousMessageQuotas<T extends Prisma.Group$anonymousMessageQuotasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$anonymousMessageQuotasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnonymousMessageQuotaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  settlements<T extends Prisma.Group$settlementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$settlementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SettlementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2493,6 +2651,30 @@ export type Group$anonymousMessageQuotasArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.AnonymousMessageQuotaScalarFieldEnum | Prisma.AnonymousMessageQuotaScalarFieldEnum[]
+}
+
+/**
+ * Group.settlements
+ */
+export type Group$settlementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Settlement
+   */
+  select?: Prisma.SettlementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Settlement
+   */
+  omit?: Prisma.SettlementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SettlementInclude<ExtArgs> | null
+  where?: Prisma.SettlementWhereInput
+  orderBy?: Prisma.SettlementOrderByWithRelationInput | Prisma.SettlementOrderByWithRelationInput[]
+  cursor?: Prisma.SettlementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SettlementScalarFieldEnum | Prisma.SettlementScalarFieldEnum[]
 }
 
 /**

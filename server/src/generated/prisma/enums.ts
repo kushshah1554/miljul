@@ -69,3 +69,12 @@ export const ChoreFineStatus = {
 } as const
 
 export type ChoreFineStatus = (typeof ChoreFineStatus)[keyof typeof ChoreFineStatus]
+
+
+export const SettlementStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type SettlementStatus = (typeof SettlementStatus)[keyof typeof SettlementStatus]

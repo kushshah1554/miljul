@@ -1,0 +1,434 @@
+import { useState } from "react";
+import { ArrowRight, Check, Trash2, X } from "lucide-react";
+
+import { Pill } from "@/components/chore/ChoreBadges";
+import { Button } from "@/components/ui/button";
+import { confirm } from "@/components/ui/confirm-dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Pagination } from "@/components/ui/pagination";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
+import { UserAvatar } from "@/components/ui/user-avatar";
+import { useAuthStore } from "@/features/auth/authStore";
+import { useGroupBalances } from "@/features/balance/useBalances";
+import {
+  useConfirmSettlement,
+  useCreateSettlement,
+  useDeleteSettlement,
+  useRejectSettlement,
+  useSettlements,
+} from "@/features/settlement/useSettlements";
+import { AMOUNT_RE, fromCents, rupees, toCents } from "@/lib/money";
+import { isOwner } from "@/lib/roles";
+import type { Settlement, SettlementStatus } from "@/lib/types";
+import { useCurrentGroup } from "@/pages/groups/GroupLayout";
+
+type Person = { id: string; name: string; profileUrl: string | null };
+
+/** One simplified debt; `availableCents` = owed minus payments awaiting confirmation (the server's cap). */
+type Debt = { from: Person; to: Person; owedCents: number; pendingCents: number; availableCents: number };
+
+const PAGE_SIZE = 8;
+
+type Tab = "confirm" | "owe" | "owed" | "others" | "history";
+
+const STATUS: Record<SettlementStatus, [string, "info" | "success" | "danger"]> = {
+  PENDING: ["Awaiting confirmation", "info"],
+  CONFIRMED: ["Confirmed", "success"],
+  REJECTED: ["Rejected", "danger"],
+};
+
+export default function GroupSettlementsPage() {
+  const group = useCurrentGroup();
+  const me = useAuthStore((s) => s.user?.id ?? "");
+  const [page, setPage] = useState(1);
+  const [settling, setSettling] = useState<Debt | null>(null);
+  const [tab, setTab] = useState<Tab | null>(null);
+  const [statusFilter, setStatusFilter] = useState<SettlementStatus | undefined>(undefined);
+
+  const balances = useGroupBalances(group.id);
+  // shortcut: assumes ≤100 pending payments per group (server max page size); paginate if that ever grows.
+  const pending = useSettlements(group.id, { status: "PENDING", limit: 100 });
+  const history = useSettlements(group.id, { page, limit: PAGE_SIZE, status: statusFilter });
+
+  const confirmMut = useConfirmSettlement(group.id);
+  const rejectMut = useRejectSettlement(group.id);
+  const deleteMut = useDeleteSettlement(group.id);
+
+  const canAct = !group.isArchived;
+  const you = (p: Person) => (p.id === me ? "You" : p.name);
+
+  const pictures = new Map(balances.data?.balances.map((b) => [b.userId, b.profileUrl]));
+  const person = (id: string, name: string): Person => ({ id, name, profileUrl: pictures.get(id) ?? null });
+
+  const pendingList = pending.data?.settlements ?? [];
+  const debts: Debt[] = (balances.data?.suggestedSettlements ?? []).map((s) => {
+    const owedCents = toCents(s.amount);
+    const pendingCents = pendingList
+      .filter((p) => p.fromUserId === s.fromUserId && p.toUserId === s.toUserId)
+      .reduce((sum, p) => sum + toCents(p.amount), 0);
+    return {
+      from: person(s.fromUserId, s.fromName),
+      to: person(s.toUserId, s.toName),
+      owedCents,
+      pendingCents,
+      availableCents: Math.max(0, owedCents - pendingCents),
+    };
+  });
+
+  const toConfirm = pendingList.filter((s) => s.toUserId === me);
+  const loading = balances.isPending || pending.isPending;
+
+  const remove = async (s: Settlement) => {
+    const ok = await confirm({
+      title: s.status === "PENDING" ? "Cancel this payment?" : "Delete this settlement?",
+      description:
+        s.status === "CONFIRMED"
+          ? `${you(s.fromUser)} will owe ${s.toUser.id === me ? "you" : s.toUser.name} ${rupees(s.amount)} again.`
+          : undefined,
+      confirmText: "Delete",
+      destructive: true,
+    });
+    if (ok) deleteMut.mutate(s.id);
+  };
+
+  const reject = async (s: Settlement) => {
+    const ok = await confirm({
+      title: "Reject this payment?",
+      description: `Only reject it if you didn't receive ${rupees(s.amount)} from ${s.fromUser.name}.`,
+      confirmText: "Reject",
+      destructive: true,
+    });
+    if (ok) rejectMut.mutate(s.id);
+  };
+
+  const busy = confirmMut.isPending || rejectMut.isPending || deleteMut.isPending;
+
+  const mine = debts.filter((d) => d.from.id === me);
+  const theirs = debts.filter((d) => d.to.id === me);
+  const others = debts.filter((d) => d.from.id !== me && d.to.id !== me);
+  const count = (label: string, n: number) => (n > 0 ? `${label} (${n})` : label);
+  const tabs: Array<{ value: Tab; label: string }> = [
+    { value: "confirm", label: count("To confirm", toConfirm.length) },
+    { value: "owe", label: count("You owe", mine.length) },
+    { value: "owed", label: count("Owed to you", theirs.length) },
+    { value: "others", label: "Others" },
+    { value: "history", label: "History" },
+  ];
+  // Until the user picks a tab, open on whatever needs their attention
+  const activeTab = tab ?? (toConfirm.length > 0 ? "confirm" : "owe");
+
+  return (
+    <>
+      {(balances.isError || pending.isError) && (
+        <p className="surface text-sm text-destructive">{(balances.error ?? pending.error)?.message}</p>
+      )}
+
+      <Tabs items={tabs} value={activeTab} onValueChange={setTab} className="space-y-3">
+        <TabsList label="Settlement sections" />
+
+        <TabsContent value="confirm" className="surface space-y-3">
+          {loading && <Skeleton className="h-12 w-full" />}
+          {!loading && toConfirm.length === 0 && (
+            <p className="text-sm text-muted-foreground">No payments waiting for you to confirm.</p>
+          )}
+          <ul className="space-y-1">
+            {toConfirm.map((s) => (
+              <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
+                <Pair from={s.fromUser} to={s.toUser} you={you} />
+                <AmountNote amount={s.amount} date={s.createdAt} note={s.note} />
+                {canAct && (
+                  <div className="flex gap-1">
+                    <Button size="sm" disabled={busy} onClick={() => confirmMut.mutate(s.id)}>
+                      <Check /> Confirm
+                    </Button>
+                    <Button size="sm" variant="outline" disabled={busy} onClick={() => reject(s)}>
+                      <X /> Reject
+                    </Button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </TabsContent>
+
+        <TabsContent value="owe" className="surface space-y-3">
+          <DebtList
+            empty="You don't owe anyone. 🎉"
+            loading={loading}
+            debts={mine}
+            you={you}
+            action={canAct ? "Settle up" : undefined}
+            onAction={setSettling}
+          />
+        </TabsContent>
+
+        <TabsContent value="owed" className="surface space-y-3">
+          <DebtList
+            empty="Nobody owes you."
+            loading={loading}
+            debts={theirs}
+            you={you}
+            action={canAct ? "Mark received" : undefined}
+            onAction={setSettling}
+          />
+        </TabsContent>
+
+        <TabsContent value="others" className="surface space-y-3">
+          <DebtList empty="Nothing pending between others." loading={loading} debts={others} you={you} />
+        </TabsContent>
+
+        <TabsContent value="history" className="surface space-y-3">
+          <div className="flex items-center justify-end gap-3">
+            <Label htmlFor="settlement-status" className="whitespace-nowrap">Status</Label>
+            <Select
+              value={statusFilter ?? "all"}
+              onValueChange={(v) => {
+                setStatusFilter(v === "all" ? undefined : (v as SettlementStatus));
+                setPage(1); // a new filter may have fewer pages
+              }}
+            >
+              <SelectTrigger id="settlement-status" className="w-48">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All</SelectItem>
+                {(Object.keys(STATUS) as SettlementStatus[]).map((st) => (
+                  <SelectItem key={st} value={st}>
+                    {STATUS[st][0]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          {history.isPending && <Skeleton className="h-24 w-full" />}
+          {history.isError && <p className="text-sm text-destructive">{history.error.message}</p>}
+          {history.data?.settlements.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              {statusFilter ? `No ${STATUS[statusFilter][0].toLowerCase()} settlements.` : "No settlements yet."}
+            </p>
+          )}
+          <ul className="space-y-1">
+            {history.data?.settlements.map((s) => {
+              const [label, tone] = STATUS[s.status];
+              return (
+                <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
+                  <Pair from={s.fromUser} to={s.toUser} you={you} />
+                  <Pill tone={tone}>{label}</Pill>
+                  <AmountNote amount={s.amount} date={s.createdAt} note={s.note} />
+                  {canAct && (s.createdById === me || isOwner(group.role)) && (
+                    <Button size="icon" variant="ghost" aria-label="Delete settlement" disabled={busy} onClick={() => remove(s)}>
+                      <Trash2 />
+                    </Button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {history.data && history.data.meta.totalPages > 1 && (
+            <Pagination
+              page={history.data.meta.page}
+              totalPages={history.data.meta.totalPages}
+              total={history.data.meta.total}
+              limit={history.data.meta.limit}
+              onPageChange={setPage}
+              disabled={history.isPlaceholderData}
+            />
+          )}
+        </TabsContent>
+      </Tabs>
+
+      <SettleSheet
+        groupId={group.id}
+        debt={settling}
+        iAmReceiver={settling?.to.id === me}
+        you={you}
+        onClose={() => setSettling(null)}
+      />
+    </>
+  );
+}
+
+function Pair({ from, to, you }: { from: Person; to: Person; you: (p: Person) => string }) {
+  return (
+    <div className="flex min-w-0 flex-1 items-center gap-2">
+      <UserAvatar user={from} className="size-8" />
+      <span className="min-w-0 truncate font-medium">{you(from)}</span>
+      <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
+      <UserAvatar user={to} className="size-8" />
+      <span className="min-w-0 truncate font-medium">{you(to)}</span>
+    </div>
+  );
+}
+
+function AmountNote({ amount, date, note }: { amount: string; date: string; note: string | null }) {
+  return (
+    <div className="shrink-0 text-right">
+      <p className="font-mono">{rupees(amount)}</p>
+      <p className="text-xs text-muted-foreground">
+        {new Date(date).toLocaleDateString()}
+        {note && ` · ${note}`}
+      </p>
+    </div>
+  );
+}
+
+function DebtList({
+  empty,
+  loading,
+  debts,
+  you,
+  action,
+  onAction,
+}: {
+  empty: string;
+  loading: boolean;
+  debts: Debt[];
+  you: (p: Person) => string;
+  action?: string;
+  onAction?: (d: Debt) => void;
+}) {
+  return (
+    <>
+      {loading && <Skeleton className="h-12 w-full" />}
+      {!loading && debts.length === 0 && <p className="text-sm text-muted-foreground">{empty}</p>}
+      <ul className="space-y-1">
+        {debts.map((d) => (
+          <li key={`${d.from.id}-${d.to.id}`} className="flex flex-wrap items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
+            <Pair from={d.from} to={d.to} you={you} />
+            <div className="shrink-0 text-right">
+              <p className="font-mono">{rupees(fromCents(d.owedCents))}</p>
+              {d.pendingCents > 0 && (
+                <p className="text-xs text-muted-foreground">{rupees(fromCents(d.pendingCents))} awaiting confirmation</p>
+              )}
+            </div>
+            {action && (
+              <Button size="sm" variant="outline" disabled={d.availableCents === 0} onClick={() => onAction?.(d)}>
+                {action}
+              </Button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function SettleSheet({
+  groupId,
+  debt,
+  iAmReceiver,
+  you,
+  onClose,
+}: {
+  groupId: string;
+  debt: Debt | null;
+  iAmReceiver: boolean;
+  you: (p: Person) => string;
+  onClose: () => void;
+}) {
+  return (
+    <Sheet open={!!debt} onOpenChange={(o) => !o && onClose()}>
+      <SheetContent className="overflow-y-auto">
+        <SheetHeader>
+          <SheetTitle>{iAmReceiver ? "Mark payment received" : "Record a payment"}</SheetTitle>
+          <SheetDescription>
+            {debt && `${you(debt.from)} → ${you(debt.to)} · can settle up to ${rupees(fromCents(debt.availableCents))}. `}
+            {iAmReceiver ? "It counts straight away." : `${debt?.to.name} will need to confirm it.`}
+          </SheetDescription>
+        </SheetHeader>
+        {/* key: reset the form for each debt */}
+        {debt && <SettleForm key={`${debt.from.id}-${debt.to.id}`} groupId={groupId} debt={debt} onDone={onClose} />}
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+/** Returns an error message, or null when the amount is a valid partial/full settlement. */
+function settleAmountError(amount: string, maxCents: number) {
+  if (!AMOUNT_RE.test(amount.trim())) return "Enter an amount like 250 or 250.50.";
+  const cents = toCents(amount.trim());
+  if (cents <= 0) return "Amount must be more than 0.";
+  if (cents > maxCents) return `Can't pay more than what's owed (${rupees(fromCents(maxCents))}).`;
+  return null;
+}
+
+function SettleForm({ groupId, debt, onDone }: { groupId: string; debt: Debt; onDone: () => void }) {
+  const create = useCreateSettlement(groupId);
+  const [amount, setAmount] = useState(fromCents(debt.availableCents));
+  const [note, setNote] = useState("");
+  const [touched, setTouched] = useState(false);
+  const error = settleAmountError(amount, debt.availableCents);
+  const remaining = error ? null : debt.availableCents - toCents(amount.trim());
+
+  return (
+    <form
+      noValidate
+      className="space-y-4 px-4 pb-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        setTouched(true);
+        if (error) return;
+        create.mutate(
+          {
+            fromUserId: debt.from.id,
+            toUserId: debt.to.id,
+            amount: fromCents(toCents(amount.trim())),
+            note: note.trim() || undefined,
+          },
+          { onSuccess: onDone },
+        );
+      }}
+    >
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <Label htmlFor="settle-amount">Amount</Label>
+          <Button type="button" size="sm" variant="ghost" onClick={() => setAmount(fromCents(debt.availableCents))}>
+            Full amount
+          </Button>
+        </div>
+        <Input
+          id="settle-amount"
+          inputMode="decimal"
+          placeholder="0.00"
+          value={amount}
+          aria-invalid={touched && !!error}
+          onChange={(e) => {
+            setAmount(e.target.value);
+            setTouched(true);
+          }}
+        />
+        {touched && error && <p className="text-sm text-destructive">{error}</p>}
+        {remaining !== null && (
+          <p className="text-sm text-muted-foreground">
+            {remaining === 0 ? "This settles it fully." : `Still owed after this: ${rupees(fromCents(remaining))}`}
+          </p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="settle-note">Note (optional)</Label>
+        <Input
+          id="settle-note"
+          placeholder="Cash, UPI, bank transfer…"
+          maxLength={200}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </div>
+
+      <Button type="submit" className="w-full" disabled={(touched && !!error) || create.isPending}>
+        {create.isPending ? "Saving…" : "Record payment"}
+      </Button>
+    </form>
+  );
+}

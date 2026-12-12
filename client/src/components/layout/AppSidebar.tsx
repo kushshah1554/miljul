@@ -16,6 +16,7 @@ import {
   Scale,
   Settings,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -93,6 +94,7 @@ function useNavSections(): NavSections {
       { title: "Overview", to: base, icon: House },
       { title: "Expenses", to: `${base}/expenses`, icon: Receipt },
       { title: "Balances", to: `${base}/balances`, icon: Scale },
+      { title: "Settlement", to: `${base}/settlements`, icon: Wallet },
       { title: "Chores", to: `${base}/chores`, icon: ListChecks, prefix: true },
       { title: "Fines", to: `${base}/fines`, icon: HandCoins },
       { title: "Members", to: `${base}/members`, icon: Users },

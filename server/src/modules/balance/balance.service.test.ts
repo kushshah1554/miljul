@@ -30,6 +30,9 @@ const { prismaMock } = vi.hoisted(() => ({
     expenseSplit: {
       groupBy: vi.fn(),
     },
+    settlement: {
+      groupBy: vi.fn(),
+    },
   },
 }));
 
@@ -58,6 +61,9 @@ function stubBalanceQueries(
   paid: Array<{ paidById: string; amount: string }>,
   shares: Array<{ userId: string; amount: string }>,
 ) {
+  // No settlements unless a test adds some.
+  prismaMock.settlement.groupBy.mockResolvedValue([]);
+
   // Membership check for the caller.
   prismaMock.group.findFirst.mockResolvedValue({ id: GROUP_ID });
 
@@ -324,6 +330,33 @@ describe("getGroupBalances", () => {
     const ids = balances.map((b) => b.userId);
     expect(ids).toContain(RAM_ID);
     expect(ids).toContain(SAM_ID);
+  });
+});
+
+describe("confirmed settlements", () => {
+  it("moves the payer up and the receiver down by the settled amount", async () => {
+    // Sita paid 1000 split with Ram; Ram owes 500 and has paid back 200.
+    stubBalanceQueries(
+      fiveMembers.slice(0, 2),
+      [{ paidById: SITA_ID, amount: "1000.00" }],
+      [
+        { userId: RAM_ID, amount: "500.00" },
+        { userId: SITA_ID, amount: "500.00" },
+      ],
+    );
+    prismaMock.settlement.groupBy
+      .mockResolvedValueOnce([{ fromUserId: RAM_ID, _sum: { amount: new Prisma.Decimal("200") } }])
+      .mockResolvedValueOnce([{ toUserId: SITA_ID, _sum: { amount: new Prisma.Decimal("200") } }]);
+
+    const { balances, suggestedSettlements } = await balanceService.getGroupBalances(RAM_ID, GROUP_ID);
+
+    expect(balances.find((b) => b.userId === RAM_ID)!.netBalance).toBe("-300.00");
+    expect(balances.find((b) => b.userId === SITA_ID)!.netBalance).toBe("300.00");
+    expect(suggestedSettlements).toEqual([
+      expect.objectContaining({ fromUserId: RAM_ID, toUserId: SITA_ID, amount: "300.00" }),
+    ]);
+    // Only confirmed settlements count
+    expect(prismaMock.settlement.groupBy.mock.calls[0]![0].where.status).toBe("CONFIRMED");
   });
 });
 
