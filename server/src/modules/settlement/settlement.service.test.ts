@@ -17,7 +17,6 @@ const { prismaMock, balancesMock, assertGroupActiveMock } = vi.hoisted(() => ({
       aggregate: vi.fn(),
       create: vi.fn(),
       update: vi.fn(),
-      delete: vi.fn(),
       findFirst: vi.fn(),
     },
   },
@@ -175,23 +174,33 @@ describe("confirm / reject", () => {
 });
 
 describe("deleteSettlement", () => {
-  it("recorder can delete", async () => {
+  it("recorder can delete; it is soft-deleted, not removed", async () => {
     prismaMock.settlement.findFirst.mockResolvedValue({ id: SETTLEMENT_ID, createdById: RAM });
     await settlementService.deleteSettlement(RAM, GROUP_ID, SETTLEMENT_ID);
-    expect(prismaMock.settlement.delete).toHaveBeenCalled();
+    const { data } = prismaMock.settlement.update.mock.calls[0]![0];
+    expect(data.deletedById).toBe(RAM);
+    expect(data.deletedAt).toBeInstanceOf(Date);
+    expect(data.status).toBeUndefined(); // status frozen as it was
+  });
+
+  it("already-deleted settlements are not found again", async () => {
+    prismaMock.settlement.findFirst.mockResolvedValue(null);
+    const err = await catchError(settlementService.deleteSettlement(RAM, GROUP_ID, SETTLEMENT_ID));
+    expect(err.statusCode).toBe(404);
+    expect(prismaMock.settlement.findFirst.mock.calls[0]![0].where.deletedAt).toBeNull();
   });
 
   it("owner can delete anyone's", async () => {
     prismaMock.groupMember.findUnique.mockResolvedValue({ role: "OWNER" });
     prismaMock.settlement.findFirst.mockResolvedValue({ id: SETTLEMENT_ID, createdById: RAM });
     await settlementService.deleteSettlement(HARI, GROUP_ID, SETTLEMENT_ID);
-    expect(prismaMock.settlement.delete).toHaveBeenCalled();
+    expect(prismaMock.settlement.update).toHaveBeenCalled();
   });
 
   it("other members can't", async () => {
     prismaMock.settlement.findFirst.mockResolvedValue({ id: SETTLEMENT_ID, createdById: RAM });
     const err = await catchError(settlementService.deleteSettlement(SITA, GROUP_ID, SETTLEMENT_ID));
     expect(err.statusCode).toBe(403);
-    expect(prismaMock.settlement.delete).not.toHaveBeenCalled();
+    expect(prismaMock.settlement.update).not.toHaveBeenCalled();
   });
 });

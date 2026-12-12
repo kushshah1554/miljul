@@ -44,6 +44,8 @@ export type SettlementMinAggregateOutputType = {
   status: $Enums.SettlementStatus | null
   createdById: string | null
   respondedAt: Date | null
+  deletedAt: Date | null
+  deletedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,6 +60,8 @@ export type SettlementMaxAggregateOutputType = {
   status: $Enums.SettlementStatus | null
   createdById: string | null
   respondedAt: Date | null
+  deletedAt: Date | null
+  deletedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -72,6 +76,8 @@ export type SettlementCountAggregateOutputType = {
   status: number
   createdById: number
   respondedAt: number
+  deletedAt: number
+  deletedById: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -96,6 +102,8 @@ export type SettlementMinAggregateInputType = {
   status?: true
   createdById?: true
   respondedAt?: true
+  deletedAt?: true
+  deletedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -110,6 +118,8 @@ export type SettlementMaxAggregateInputType = {
   status?: true
   createdById?: true
   respondedAt?: true
+  deletedAt?: true
+  deletedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +134,8 @@ export type SettlementCountAggregateInputType = {
   status?: true
   createdById?: true
   respondedAt?: true
+  deletedAt?: true
+  deletedById?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -225,6 +237,8 @@ export type SettlementGroupByOutputType = {
   status: $Enums.SettlementStatus
   createdById: string
   respondedAt: Date | null
+  deletedAt: Date | null
+  deletedById: string | null
   createdAt: Date
   updatedAt: Date
   _count: SettlementCountAggregateOutputType | null
@@ -262,12 +276,15 @@ export type SettlementWhereInput = {
   status?: Prisma.EnumSettlementStatusFilter<"Settlement"> | $Enums.SettlementStatus
   createdById?: Prisma.StringFilter<"Settlement"> | string
   respondedAt?: Prisma.DateTimeNullableFilter<"Settlement"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Settlement"> | Date | string | null
+  deletedById?: Prisma.StringNullableFilter<"Settlement"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settlement"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settlement"> | Date | string
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
   fromUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   toUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  deletedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type SettlementOrderByWithRelationInput = {
@@ -280,12 +297,15 @@ export type SettlementOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   respondedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   group?: Prisma.GroupOrderByWithRelationInput
   fromUser?: Prisma.UserOrderByWithRelationInput
   toUser?: Prisma.UserOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
+  deletedBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type SettlementWhereUniqueInput = Prisma.AtLeast<{
@@ -301,12 +321,15 @@ export type SettlementWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumSettlementStatusFilter<"Settlement"> | $Enums.SettlementStatus
   createdById?: Prisma.StringFilter<"Settlement"> | string
   respondedAt?: Prisma.DateTimeNullableFilter<"Settlement"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Settlement"> | Date | string | null
+  deletedById?: Prisma.StringNullableFilter<"Settlement"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settlement"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settlement"> | Date | string
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
   fromUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   toUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  deletedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type SettlementOrderByWithAggregationInput = {
@@ -319,6 +342,8 @@ export type SettlementOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   respondedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SettlementCountOrderByAggregateInput
@@ -341,6 +366,8 @@ export type SettlementScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumSettlementStatusWithAggregatesFilter<"Settlement"> | $Enums.SettlementStatus
   createdById?: Prisma.StringWithAggregatesFilter<"Settlement"> | string
   respondedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Settlement"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Settlement"> | Date | string | null
+  deletedById?: Prisma.StringNullableWithAggregatesFilter<"Settlement"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Settlement"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Settlement"> | Date | string
 }
@@ -351,12 +378,14 @@ export type SettlementCreateInput = {
   note?: string | null
   status?: $Enums.SettlementStatus
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   group: Prisma.GroupCreateNestedOneWithoutSettlementsInput
   fromUser: Prisma.UserCreateNestedOneWithoutSettlementsPaidInput
   toUser: Prisma.UserCreateNestedOneWithoutSettlementsReceivedInput
   createdBy: Prisma.UserCreateNestedOneWithoutSettlementsRecordedInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutSettlementsDeletedInput
 }
 
 export type SettlementUncheckedCreateInput = {
@@ -369,6 +398,8 @@ export type SettlementUncheckedCreateInput = {
   status?: $Enums.SettlementStatus
   createdById: string
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -379,12 +410,14 @@ export type SettlementUpdateInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   group?: Prisma.GroupUpdateOneRequiredWithoutSettlementsNestedInput
   fromUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsPaidNestedInput
   toUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsReceivedNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutSettlementsRecordedNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutSettlementsDeletedNestedInput
 }
 
 export type SettlementUncheckedUpdateInput = {
@@ -397,6 +430,8 @@ export type SettlementUncheckedUpdateInput = {
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -411,6 +446,8 @@ export type SettlementCreateManyInput = {
   status?: $Enums.SettlementStatus
   createdById: string
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -421,6 +458,7 @@ export type SettlementUpdateManyMutationInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -435,6 +473,8 @@ export type SettlementUncheckedUpdateManyInput = {
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -459,6 +499,8 @@ export type SettlementCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   respondedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  deletedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -477,6 +519,8 @@ export type SettlementMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   respondedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  deletedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -491,6 +535,8 @@ export type SettlementMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   respondedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  deletedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -520,6 +566,13 @@ export type SettlementCreateNestedManyWithoutCreatedByInput = {
   connect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
 }
 
+export type SettlementCreateNestedManyWithoutDeletedByInput = {
+  create?: Prisma.XOR<Prisma.SettlementCreateWithoutDeletedByInput, Prisma.SettlementUncheckedCreateWithoutDeletedByInput> | Prisma.SettlementCreateWithoutDeletedByInput[] | Prisma.SettlementUncheckedCreateWithoutDeletedByInput[]
+  connectOrCreate?: Prisma.SettlementCreateOrConnectWithoutDeletedByInput | Prisma.SettlementCreateOrConnectWithoutDeletedByInput[]
+  createMany?: Prisma.SettlementCreateManyDeletedByInputEnvelope
+  connect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+}
+
 export type SettlementUncheckedCreateNestedManyWithoutFromUserInput = {
   create?: Prisma.XOR<Prisma.SettlementCreateWithoutFromUserInput, Prisma.SettlementUncheckedCreateWithoutFromUserInput> | Prisma.SettlementCreateWithoutFromUserInput[] | Prisma.SettlementUncheckedCreateWithoutFromUserInput[]
   connectOrCreate?: Prisma.SettlementCreateOrConnectWithoutFromUserInput | Prisma.SettlementCreateOrConnectWithoutFromUserInput[]
@@ -538,6 +591,13 @@ export type SettlementUncheckedCreateNestedManyWithoutCreatedByInput = {
   create?: Prisma.XOR<Prisma.SettlementCreateWithoutCreatedByInput, Prisma.SettlementUncheckedCreateWithoutCreatedByInput> | Prisma.SettlementCreateWithoutCreatedByInput[] | Prisma.SettlementUncheckedCreateWithoutCreatedByInput[]
   connectOrCreate?: Prisma.SettlementCreateOrConnectWithoutCreatedByInput | Prisma.SettlementCreateOrConnectWithoutCreatedByInput[]
   createMany?: Prisma.SettlementCreateManyCreatedByInputEnvelope
+  connect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+}
+
+export type SettlementUncheckedCreateNestedManyWithoutDeletedByInput = {
+  create?: Prisma.XOR<Prisma.SettlementCreateWithoutDeletedByInput, Prisma.SettlementUncheckedCreateWithoutDeletedByInput> | Prisma.SettlementCreateWithoutDeletedByInput[] | Prisma.SettlementUncheckedCreateWithoutDeletedByInput[]
+  connectOrCreate?: Prisma.SettlementCreateOrConnectWithoutDeletedByInput | Prisma.SettlementCreateOrConnectWithoutDeletedByInput[]
+  createMany?: Prisma.SettlementCreateManyDeletedByInputEnvelope
   connect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
 }
 
@@ -583,6 +643,20 @@ export type SettlementUpdateManyWithoutCreatedByNestedInput = {
   deleteMany?: Prisma.SettlementScalarWhereInput | Prisma.SettlementScalarWhereInput[]
 }
 
+export type SettlementUpdateManyWithoutDeletedByNestedInput = {
+  create?: Prisma.XOR<Prisma.SettlementCreateWithoutDeletedByInput, Prisma.SettlementUncheckedCreateWithoutDeletedByInput> | Prisma.SettlementCreateWithoutDeletedByInput[] | Prisma.SettlementUncheckedCreateWithoutDeletedByInput[]
+  connectOrCreate?: Prisma.SettlementCreateOrConnectWithoutDeletedByInput | Prisma.SettlementCreateOrConnectWithoutDeletedByInput[]
+  upsert?: Prisma.SettlementUpsertWithWhereUniqueWithoutDeletedByInput | Prisma.SettlementUpsertWithWhereUniqueWithoutDeletedByInput[]
+  createMany?: Prisma.SettlementCreateManyDeletedByInputEnvelope
+  set?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+  disconnect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+  delete?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+  connect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+  update?: Prisma.SettlementUpdateWithWhereUniqueWithoutDeletedByInput | Prisma.SettlementUpdateWithWhereUniqueWithoutDeletedByInput[]
+  updateMany?: Prisma.SettlementUpdateManyWithWhereWithoutDeletedByInput | Prisma.SettlementUpdateManyWithWhereWithoutDeletedByInput[]
+  deleteMany?: Prisma.SettlementScalarWhereInput | Prisma.SettlementScalarWhereInput[]
+}
+
 export type SettlementUncheckedUpdateManyWithoutFromUserNestedInput = {
   create?: Prisma.XOR<Prisma.SettlementCreateWithoutFromUserInput, Prisma.SettlementUncheckedCreateWithoutFromUserInput> | Prisma.SettlementCreateWithoutFromUserInput[] | Prisma.SettlementUncheckedCreateWithoutFromUserInput[]
   connectOrCreate?: Prisma.SettlementCreateOrConnectWithoutFromUserInput | Prisma.SettlementCreateOrConnectWithoutFromUserInput[]
@@ -622,6 +696,20 @@ export type SettlementUncheckedUpdateManyWithoutCreatedByNestedInput = {
   connect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
   update?: Prisma.SettlementUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.SettlementUpdateWithWhereUniqueWithoutCreatedByInput[]
   updateMany?: Prisma.SettlementUpdateManyWithWhereWithoutCreatedByInput | Prisma.SettlementUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.SettlementScalarWhereInput | Prisma.SettlementScalarWhereInput[]
+}
+
+export type SettlementUncheckedUpdateManyWithoutDeletedByNestedInput = {
+  create?: Prisma.XOR<Prisma.SettlementCreateWithoutDeletedByInput, Prisma.SettlementUncheckedCreateWithoutDeletedByInput> | Prisma.SettlementCreateWithoutDeletedByInput[] | Prisma.SettlementUncheckedCreateWithoutDeletedByInput[]
+  connectOrCreate?: Prisma.SettlementCreateOrConnectWithoutDeletedByInput | Prisma.SettlementCreateOrConnectWithoutDeletedByInput[]
+  upsert?: Prisma.SettlementUpsertWithWhereUniqueWithoutDeletedByInput | Prisma.SettlementUpsertWithWhereUniqueWithoutDeletedByInput[]
+  createMany?: Prisma.SettlementCreateManyDeletedByInputEnvelope
+  set?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+  disconnect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+  delete?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+  connect?: Prisma.SettlementWhereUniqueInput | Prisma.SettlementWhereUniqueInput[]
+  update?: Prisma.SettlementUpdateWithWhereUniqueWithoutDeletedByInput | Prisma.SettlementUpdateWithWhereUniqueWithoutDeletedByInput[]
+  updateMany?: Prisma.SettlementUpdateManyWithWhereWithoutDeletedByInput | Prisma.SettlementUpdateManyWithWhereWithoutDeletedByInput[]
   deleteMany?: Prisma.SettlementScalarWhereInput | Prisma.SettlementScalarWhereInput[]
 }
 
@@ -677,11 +765,13 @@ export type SettlementCreateWithoutFromUserInput = {
   note?: string | null
   status?: $Enums.SettlementStatus
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   group: Prisma.GroupCreateNestedOneWithoutSettlementsInput
   toUser: Prisma.UserCreateNestedOneWithoutSettlementsReceivedInput
   createdBy: Prisma.UserCreateNestedOneWithoutSettlementsRecordedInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutSettlementsDeletedInput
 }
 
 export type SettlementUncheckedCreateWithoutFromUserInput = {
@@ -693,6 +783,8 @@ export type SettlementUncheckedCreateWithoutFromUserInput = {
   status?: $Enums.SettlementStatus
   createdById: string
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -713,11 +805,13 @@ export type SettlementCreateWithoutToUserInput = {
   note?: string | null
   status?: $Enums.SettlementStatus
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   group: Prisma.GroupCreateNestedOneWithoutSettlementsInput
   fromUser: Prisma.UserCreateNestedOneWithoutSettlementsPaidInput
   createdBy: Prisma.UserCreateNestedOneWithoutSettlementsRecordedInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutSettlementsDeletedInput
 }
 
 export type SettlementUncheckedCreateWithoutToUserInput = {
@@ -729,6 +823,8 @@ export type SettlementUncheckedCreateWithoutToUserInput = {
   status?: $Enums.SettlementStatus
   createdById: string
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -749,11 +845,13 @@ export type SettlementCreateWithoutCreatedByInput = {
   note?: string | null
   status?: $Enums.SettlementStatus
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   group: Prisma.GroupCreateNestedOneWithoutSettlementsInput
   fromUser: Prisma.UserCreateNestedOneWithoutSettlementsPaidInput
   toUser: Prisma.UserCreateNestedOneWithoutSettlementsReceivedInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutSettlementsDeletedInput
 }
 
 export type SettlementUncheckedCreateWithoutCreatedByInput = {
@@ -765,6 +863,8 @@ export type SettlementUncheckedCreateWithoutCreatedByInput = {
   note?: string | null
   status?: $Enums.SettlementStatus
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -776,6 +876,46 @@ export type SettlementCreateOrConnectWithoutCreatedByInput = {
 
 export type SettlementCreateManyCreatedByInputEnvelope = {
   data: Prisma.SettlementCreateManyCreatedByInput | Prisma.SettlementCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type SettlementCreateWithoutDeletedByInput = {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  note?: string | null
+  status?: $Enums.SettlementStatus
+  respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  group: Prisma.GroupCreateNestedOneWithoutSettlementsInput
+  fromUser: Prisma.UserCreateNestedOneWithoutSettlementsPaidInput
+  toUser: Prisma.UserCreateNestedOneWithoutSettlementsReceivedInput
+  createdBy: Prisma.UserCreateNestedOneWithoutSettlementsRecordedInput
+}
+
+export type SettlementUncheckedCreateWithoutDeletedByInput = {
+  id?: string
+  groupId: string
+  fromUserId: string
+  toUserId: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  note?: string | null
+  status?: $Enums.SettlementStatus
+  createdById: string
+  respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SettlementCreateOrConnectWithoutDeletedByInput = {
+  where: Prisma.SettlementWhereUniqueInput
+  create: Prisma.XOR<Prisma.SettlementCreateWithoutDeletedByInput, Prisma.SettlementUncheckedCreateWithoutDeletedByInput>
+}
+
+export type SettlementCreateManyDeletedByInputEnvelope = {
+  data: Prisma.SettlementCreateManyDeletedByInput | Prisma.SettlementCreateManyDeletedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -808,6 +948,8 @@ export type SettlementScalarWhereInput = {
   status?: Prisma.EnumSettlementStatusFilter<"Settlement"> | $Enums.SettlementStatus
   createdById?: Prisma.StringFilter<"Settlement"> | string
   respondedAt?: Prisma.DateTimeNullableFilter<"Settlement"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Settlement"> | Date | string | null
+  deletedById?: Prisma.StringNullableFilter<"Settlement"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settlement"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settlement"> | Date | string
 }
@@ -844,17 +986,35 @@ export type SettlementUpdateManyWithWhereWithoutCreatedByInput = {
   data: Prisma.XOR<Prisma.SettlementUpdateManyMutationInput, Prisma.SettlementUncheckedUpdateManyWithoutCreatedByInput>
 }
 
+export type SettlementUpsertWithWhereUniqueWithoutDeletedByInput = {
+  where: Prisma.SettlementWhereUniqueInput
+  update: Prisma.XOR<Prisma.SettlementUpdateWithoutDeletedByInput, Prisma.SettlementUncheckedUpdateWithoutDeletedByInput>
+  create: Prisma.XOR<Prisma.SettlementCreateWithoutDeletedByInput, Prisma.SettlementUncheckedCreateWithoutDeletedByInput>
+}
+
+export type SettlementUpdateWithWhereUniqueWithoutDeletedByInput = {
+  where: Prisma.SettlementWhereUniqueInput
+  data: Prisma.XOR<Prisma.SettlementUpdateWithoutDeletedByInput, Prisma.SettlementUncheckedUpdateWithoutDeletedByInput>
+}
+
+export type SettlementUpdateManyWithWhereWithoutDeletedByInput = {
+  where: Prisma.SettlementScalarWhereInput
+  data: Prisma.XOR<Prisma.SettlementUpdateManyMutationInput, Prisma.SettlementUncheckedUpdateManyWithoutDeletedByInput>
+}
+
 export type SettlementCreateWithoutGroupInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   note?: string | null
   status?: $Enums.SettlementStatus
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   fromUser: Prisma.UserCreateNestedOneWithoutSettlementsPaidInput
   toUser: Prisma.UserCreateNestedOneWithoutSettlementsReceivedInput
   createdBy: Prisma.UserCreateNestedOneWithoutSettlementsRecordedInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutSettlementsDeletedInput
 }
 
 export type SettlementUncheckedCreateWithoutGroupInput = {
@@ -866,6 +1026,8 @@ export type SettlementUncheckedCreateWithoutGroupInput = {
   status?: $Enums.SettlementStatus
   createdById: string
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -905,6 +1067,8 @@ export type SettlementCreateManyFromUserInput = {
   status?: $Enums.SettlementStatus
   createdById: string
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -918,6 +1082,8 @@ export type SettlementCreateManyToUserInput = {
   status?: $Enums.SettlementStatus
   createdById: string
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -931,6 +1097,23 @@ export type SettlementCreateManyCreatedByInput = {
   note?: string | null
   status?: $Enums.SettlementStatus
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SettlementCreateManyDeletedByInput = {
+  id?: string
+  groupId: string
+  fromUserId: string
+  toUserId: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  note?: string | null
+  status?: $Enums.SettlementStatus
+  createdById: string
+  respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -941,11 +1124,13 @@ export type SettlementUpdateWithoutFromUserInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   group?: Prisma.GroupUpdateOneRequiredWithoutSettlementsNestedInput
   toUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsReceivedNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutSettlementsRecordedNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutSettlementsDeletedNestedInput
 }
 
 export type SettlementUncheckedUpdateWithoutFromUserInput = {
@@ -957,6 +1142,8 @@ export type SettlementUncheckedUpdateWithoutFromUserInput = {
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -970,6 +1157,8 @@ export type SettlementUncheckedUpdateManyWithoutFromUserInput = {
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -980,11 +1169,13 @@ export type SettlementUpdateWithoutToUserInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   group?: Prisma.GroupUpdateOneRequiredWithoutSettlementsNestedInput
   fromUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsPaidNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutSettlementsRecordedNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutSettlementsDeletedNestedInput
 }
 
 export type SettlementUncheckedUpdateWithoutToUserInput = {
@@ -996,6 +1187,8 @@ export type SettlementUncheckedUpdateWithoutToUserInput = {
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1009,6 +1202,8 @@ export type SettlementUncheckedUpdateManyWithoutToUserInput = {
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1019,11 +1214,13 @@ export type SettlementUpdateWithoutCreatedByInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   group?: Prisma.GroupUpdateOneRequiredWithoutSettlementsNestedInput
   fromUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsPaidNestedInput
   toUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsReceivedNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutSettlementsDeletedNestedInput
 }
 
 export type SettlementUncheckedUpdateWithoutCreatedByInput = {
@@ -1035,6 +1232,8 @@ export type SettlementUncheckedUpdateWithoutCreatedByInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1048,6 +1247,53 @@ export type SettlementUncheckedUpdateManyWithoutCreatedByInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SettlementUpdateWithoutDeletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
+  respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  group?: Prisma.GroupUpdateOneRequiredWithoutSettlementsNestedInput
+  fromUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsPaidNestedInput
+  toUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsReceivedNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutSettlementsRecordedNestedInput
+}
+
+export type SettlementUncheckedUpdateWithoutDeletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  toUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SettlementUncheckedUpdateManyWithoutDeletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  toUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1061,6 +1307,8 @@ export type SettlementCreateManyGroupInput = {
   status?: $Enums.SettlementStatus
   createdById: string
   respondedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  deletedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1071,11 +1319,13 @@ export type SettlementUpdateWithoutGroupInput = {
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fromUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsPaidNestedInput
   toUser?: Prisma.UserUpdateOneRequiredWithoutSettlementsReceivedNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutSettlementsRecordedNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutSettlementsDeletedNestedInput
 }
 
 export type SettlementUncheckedUpdateWithoutGroupInput = {
@@ -1087,6 +1337,8 @@ export type SettlementUncheckedUpdateWithoutGroupInput = {
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1100,6 +1352,8 @@ export type SettlementUncheckedUpdateManyWithoutGroupInput = {
   status?: Prisma.EnumSettlementStatusFieldUpdateOperationsInput | $Enums.SettlementStatus
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1116,12 +1370,15 @@ export type SettlementSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   status?: boolean
   createdById?: boolean
   respondedAt?: boolean
+  deletedAt?: boolean
+  deletedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   fromUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   toUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  deletedBy?: boolean | Prisma.Settlement$deletedByArgs<ExtArgs>
 }, ExtArgs["result"]["settlement"]>
 
 export type SettlementSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1134,12 +1391,15 @@ export type SettlementSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   status?: boolean
   createdById?: boolean
   respondedAt?: boolean
+  deletedAt?: boolean
+  deletedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   fromUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   toUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  deletedBy?: boolean | Prisma.Settlement$deletedByArgs<ExtArgs>
 }, ExtArgs["result"]["settlement"]>
 
 export type SettlementSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1152,12 +1412,15 @@ export type SettlementSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   status?: boolean
   createdById?: boolean
   respondedAt?: boolean
+  deletedAt?: boolean
+  deletedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   fromUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   toUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  deletedBy?: boolean | Prisma.Settlement$deletedByArgs<ExtArgs>
 }, ExtArgs["result"]["settlement"]>
 
 export type SettlementSelectScalar = {
@@ -1170,28 +1433,33 @@ export type SettlementSelectScalar = {
   status?: boolean
   createdById?: boolean
   respondedAt?: boolean
+  deletedAt?: boolean
+  deletedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SettlementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "groupId" | "fromUserId" | "toUserId" | "amount" | "note" | "status" | "createdById" | "respondedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["settlement"]>
+export type SettlementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "groupId" | "fromUserId" | "toUserId" | "amount" | "note" | "status" | "createdById" | "respondedAt" | "deletedAt" | "deletedById" | "createdAt" | "updatedAt", ExtArgs["result"]["settlement"]>
 export type SettlementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   fromUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   toUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  deletedBy?: boolean | Prisma.Settlement$deletedByArgs<ExtArgs>
 }
 export type SettlementIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   fromUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   toUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  deletedBy?: boolean | Prisma.Settlement$deletedByArgs<ExtArgs>
 }
 export type SettlementIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   fromUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   toUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  deletedBy?: boolean | Prisma.Settlement$deletedByArgs<ExtArgs>
 }
 
 export type $SettlementPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1201,6 +1469,7 @@ export type $SettlementPayload<ExtArgs extends runtime.Types.Extensions.Internal
     fromUser: Prisma.$UserPayload<ExtArgs>
     toUser: Prisma.$UserPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
+    deletedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1212,6 +1481,8 @@ export type $SettlementPayload<ExtArgs extends runtime.Types.Extensions.Internal
     status: $Enums.SettlementStatus
     createdById: string
     respondedAt: Date | null
+    deletedAt: Date | null
+    deletedById: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["settlement"]>
@@ -1612,6 +1883,7 @@ export interface Prisma__SettlementClient<T, Null = never, ExtArgs extends runti
   fromUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   toUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  deletedBy<T extends Prisma.Settlement$deletedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Settlement$deletedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1650,6 +1922,8 @@ export interface SettlementFieldRefs {
   readonly status: Prisma.FieldRef<"Settlement", 'SettlementStatus'>
   readonly createdById: Prisma.FieldRef<"Settlement", 'String'>
   readonly respondedAt: Prisma.FieldRef<"Settlement", 'DateTime'>
+  readonly deletedAt: Prisma.FieldRef<"Settlement", 'DateTime'>
+  readonly deletedById: Prisma.FieldRef<"Settlement", 'String'>
   readonly createdAt: Prisma.FieldRef<"Settlement", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Settlement", 'DateTime'>
 }
@@ -2050,6 +2324,25 @@ export type SettlementDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Settlements to delete.
    */
   limit?: number
+}
+
+/**
+ * Settlement.deletedBy
+ */
+export type Settlement$deletedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

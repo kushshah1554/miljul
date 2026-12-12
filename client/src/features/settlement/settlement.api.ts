@@ -13,6 +13,8 @@ export interface ListSettlementsQuery {
   page?: number;
   limit?: number;
   status?: SettlementStatus;
+  /** true = only deleted settlements (read-only) */
+  deleted?: boolean;
 }
 
 interface SettlementPayload {

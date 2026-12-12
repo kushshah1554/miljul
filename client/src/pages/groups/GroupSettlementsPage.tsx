@@ -39,7 +39,7 @@ type Debt = { from: Person; to: Person; owedCents: number; pendingCents: number;
 
 const PAGE_SIZE = 8;
 
-type Tab = "confirm" | "owe" | "owed" | "others" | "history";
+type Tab = "confirm" | "owe" | "owed" | "others" | "history" | "deleted";
 
 const STATUS: Record<SettlementStatus, [string, "info" | "success" | "danger"]> = {
   PENDING: ["Awaiting confirmation", "info"],
@@ -59,6 +59,8 @@ export default function GroupSettlementsPage() {
   // shortcut: assumes ≤100 pending payments per group (server max page size); paginate if that ever grows.
   const pending = useSettlements(group.id, { status: "PENDING", limit: 100 });
   const history = useSettlements(group.id, { page, limit: PAGE_SIZE, status: statusFilter });
+  const [deletedPage, setDeletedPage] = useState(1);
+  const deleted = useSettlements(group.id, { page: deletedPage, limit: PAGE_SIZE, deleted: true });
 
   const confirmMut = useConfirmSettlement(group.id);
   const rejectMut = useRejectSettlement(group.id);
@@ -123,6 +125,7 @@ export default function GroupSettlementsPage() {
     { value: "owed", label: count("Owed to you", theirs.length) },
     { value: "others", label: "Others" },
     { value: "history", label: "History" },
+    { value: "deleted", label: "Deleted" },
   ];
   // Until the user picks a tab, open on whatever needs their attention
   const activeTab = tab ?? (toConfirm.length > 0 ? "confirm" : "owe");
@@ -242,6 +245,51 @@ export default function GroupSettlementsPage() {
               limit={history.data.meta.limit}
               onPageChange={setPage}
               disabled={history.isPlaceholderData}
+            />
+          )}
+        </TabsContent>
+
+        {/* Read-only audit trail: deleted settlements with the status they had when deleted */}
+        <TabsContent value="deleted" className="surface space-y-3">
+          <p className="text-sm text-muted-foreground">
+            Deleted settlements no longer affect balances. Kept here so everyone can see what was removed.
+          </p>
+          {deleted.isPending && <Skeleton className="h-24 w-full" />}
+          {deleted.isError && <p className="text-sm text-destructive">{deleted.error.message}</p>}
+          {deleted.data?.settlements.length === 0 && (
+            <p className="text-sm text-muted-foreground">Nothing has been deleted.</p>
+          )}
+          <ul className="space-y-1">
+            {deleted.data?.settlements.map((s) => {
+              const [label, tone] = STATUS[s.status];
+              return (
+                <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
+                  <Pair from={s.fromUser} to={s.toUser} you={you} />
+                  <Pill tone={tone}>Was {label.toLowerCase()}</Pill>
+                  <div className="shrink-0 text-right">
+                    <p className="font-mono text-muted-foreground line-through">{rupees(s.amount)}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Deleted by {s.deletedBy ? (s.deletedBy.id === me ? "you" : s.deletedBy.name) : "unknown"}
+                      {s.deletedAt && ` · ${new Date(s.deletedAt).toLocaleDateString()}`}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Recorded by {s.createdBy.id === me ? "you" : s.createdBy.name} ·{" "}
+                      {new Date(s.createdAt).toLocaleDateString()}
+                      {s.note && ` · ${s.note}`}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {deleted.data && deleted.data.meta.totalPages > 1 && (
+            <Pagination
+              page={deleted.data.meta.page}
+              totalPages={deleted.data.meta.totalPages}
+              total={deleted.data.meta.total}
+              limit={deleted.data.meta.limit}
+              onPageChange={setDeletedPage}
+              disabled={deleted.isPlaceholderData}
             />
           )}
         </TabsContent>

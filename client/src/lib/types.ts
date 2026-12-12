@@ -279,10 +279,13 @@ export type Settlement = {
   status: SettlementStatus;
   createdById: string;
   respondedAt: string | null;
+  /** Set when soft-deleted; status is what it was at that moment */
+  deletedAt: string | null;
   createdAt: string;
   fromUser: SettlementUser;
   toUser: SettlementUser;
   createdBy: SettlementUser;
+  deletedBy: SettlementUser | null;
 };
 
 // ─── Pagination Meta ─────────────────────────────────────────────────────────

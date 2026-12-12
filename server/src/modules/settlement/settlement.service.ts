@@ -20,10 +20,12 @@ const settlementSelect = {
   status: true,
   createdById: true,
   respondedAt: true,
+  deletedAt: true,
   createdAt: true,
   fromUser: { select: safeUserSelect },
   toUser: { select: safeUserSelect },
   createdBy: { select: safeUserSelect },
+  deletedBy: { select: safeUserSelect },
 } as const satisfies Prisma.SettlementSelect;
 
 export type SettlementDetail = Prisma.SettlementGetPayload<{ select: typeof settlementSelect }>;
@@ -46,7 +48,7 @@ async function owedNow(db: Db, groupId: string, from: string, to: string) {
 }
 
 async function requirePendingForReceiver(db: Db, authUserId: string, groupId: string, settlementId: string) {
-  const s = await db.settlement.findFirst({ where: { id: settlementId, groupId } });
+  const s = await db.settlement.findFirst({ where: { id: settlementId, groupId, deletedAt: null } });
   if (!s) throw new AppError(404, "Settlement not found");
   if (s.toUserId !== authUserId) throw new AppError(403, "Only the receiver can respond to this payment");
   if (s.status !== "PENDING") throw new AppError(409, `This payment is already ${s.status.toLowerCase()}`);
@@ -78,7 +80,7 @@ export async function createSettlement(authUserId: string, groupId: string, inpu
     if (owed.lessThanOrEqualTo(0)) throw new AppError(400, "Nothing is owed between these members");
 
     const pending = await tx.settlement.aggregate({
-      where: { groupId, fromUserId, toUserId, status: "PENDING" },
+      where: { groupId, fromUserId, toUserId, status: "PENDING", deletedAt: null },
       _sum: { amount: true },
     });
     const pendingSum = pending._sum.amount ?? new Prisma.Decimal(0);
@@ -149,14 +151,17 @@ export async function rejectSettlement(authUserId: string, groupId: string, sett
   });
 }
 
-/** Recorder or group owner deletes a settlement; deleting a confirmed one restores the debt. */
+/**
+ * Recorder or group owner deletes a settlement; deleting a confirmed one restores the debt.
+ * Soft delete: the row stays (with its status at deletion) for the deleted-history view.
+ */
 export async function deleteSettlement(authUserId: string, groupId: string, settlementId: string) {
   await runSerializable(async (tx) => {
     const role = await requireMember(tx, authUserId, groupId);
     await assertGroupActive(tx, groupId);
 
     const s = await tx.settlement.findFirst({
-      where: { id: settlementId, groupId },
+      where: { id: settlementId, groupId, deletedAt: null },
       select: { id: true, createdById: true },
     });
     if (!s) throw new AppError(404, "Settlement not found");
@@ -164,20 +169,27 @@ export async function deleteSettlement(authUserId: string, groupId: string, sett
       throw new AppError(403, "Only whoever recorded this payment or the group owner can delete it");
     }
 
-    await tx.settlement.delete({ where: { id: s.id } });
+    await tx.settlement.update({
+      where: { id: s.id },
+      data: { deletedAt: new Date(), deletedById: authUserId },
+    });
   });
 }
 
-/** Newest first; optional status filter. */
+/** Newest first; optional status filter. `deleted` lists only deleted ones, most recently deleted first. */
 export async function listSettlements(authUserId: string, groupId: string, query: ListSettlementsQuery) {
   await requireMember(prisma, authUserId, groupId);
 
-  const where: Prisma.SettlementWhereInput = { groupId, ...(query.status && { status: query.status }) };
+  const where: Prisma.SettlementWhereInput = {
+    groupId,
+    deletedAt: query.deleted ? { not: null } : null,
+    ...(query.status && { status: query.status }),
+  };
   const [settlements, total] = await Promise.all([
     prisma.settlement.findMany({
       where,
       select: settlementSelect,
-      orderBy: { createdAt: "desc" },
+      orderBy: query.deleted ? { deletedAt: "desc" } : { createdAt: "desc" },
       skip: (query.page - 1) * query.limit,
       take: query.limit,
     }),

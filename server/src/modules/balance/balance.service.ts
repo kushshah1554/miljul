@@ -42,7 +42,7 @@ const ZERO = new Prisma.Decimal(0);
  *                  AND Expense.groupId = groupId
  *   - totalShares: sum of ExpenseSplit.amount where ExpenseSplit.userId = userId
  *                  AND the parent Expense.groupId = groupId
- *   - settledOut / settledIn: CONFIRMED settlements this user paid / received
+ *   - settledOut / settledIn: CONFIRMED, non-deleted settlements this user paid / received
  *     (not part of totalPaid/totalShares, which stay expense-only)
  *
  * Members with no paid expenses and no assigned shares receive "0.00" for
@@ -83,12 +83,12 @@ export async function computeGroupBalances(
     }),
     db.settlement.groupBy({
       by: ["fromUserId"],
-      where: { groupId, status: "CONFIRMED" },
+      where: { groupId, status: "CONFIRMED", deletedAt: null },
       _sum: { amount: true },
     }),
     db.settlement.groupBy({
       by: ["toUserId"],
-      where: { groupId, status: "CONFIRMED" },
+      where: { groupId, status: "CONFIRMED", deletedAt: null },
       _sum: { amount: true },
     }),
   ]);

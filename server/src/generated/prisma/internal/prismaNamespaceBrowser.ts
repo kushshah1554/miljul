@@ -318,6 +318,8 @@ export const SettlementScalarFieldEnum = {
   status: 'status',
   createdById: 'createdById',
   respondedAt: 'respondedAt',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

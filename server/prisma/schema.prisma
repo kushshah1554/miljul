@@ -49,6 +49,7 @@ model User {
   settlementsPaid     Settlement[] @relation("SettlementPayer")
   settlementsReceived Settlement[] @relation("SettlementReceiver")
   settlementsRecorded Settlement[] @relation("SettlementRecorder")
+  settlementsDeleted  Settlement[] @relation("SettlementDeleter")
 
   @@map("users")
 }
@@ -427,6 +428,7 @@ model AnonymousMessageQuota {
 // A payment from one member to another. Only CONFIRMED rows count in balances.
 // Recorded by the payer → PENDING until the receiver confirms or rejects;
 // recorded by the receiver → CONFIRMED straight away.
+// Deleting sets deletedAt (never a hard delete); deleted rows are ignored everywhere but the deleted list.
 
 enum SettlementStatus {
   PENDING
@@ -444,6 +446,9 @@ model Settlement {
   status      SettlementStatus @default(PENDING)
   createdById String
   respondedAt DateTime?
+  // Soft delete, kept for transparency; status is frozen at what it was when deleted.
+  deletedAt   DateTime?
+  deletedById String?
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
 
@@ -451,6 +456,7 @@ model Settlement {
   fromUser  User  @relation("SettlementPayer", fields: [fromUserId], references: [id], onDelete: Restrict)
   toUser    User  @relation("SettlementReceiver", fields: [toUserId], references: [id], onDelete: Restrict)
   createdBy User  @relation("SettlementRecorder", fields: [createdById], references: [id], onDelete: Restrict)
+  deletedBy User? @relation("SettlementDeleter", fields: [deletedById], references: [id], onDelete: Restrict)
 
   @@index([groupId, status, createdAt])
   @@index([fromUserId])

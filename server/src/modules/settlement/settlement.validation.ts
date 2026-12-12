@@ -28,6 +28,11 @@ export const createSettlementSchema = z
 export const listSettlementsQuerySchema = z.object({
   ...paginationQueryShape,
   status: z.enum(["PENDING", "CONFIRMED", "REJECTED"]).optional(),
+  // "true" = only deleted settlements (read-only audit trail)
+  deleted: z
+    .enum(["true", "false"])
+    .optional()
+    .transform((v) => v === "true"),
 });
 
 export type CreateSettlementInput = z.infer<typeof createSettlementSchema>;
