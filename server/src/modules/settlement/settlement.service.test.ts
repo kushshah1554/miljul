@@ -9,7 +9,7 @@ const SITA = "cuser00000000000000002";
 const HARI = "cuser00000000000000003";
 const SETTLEMENT_ID = "csettle00000000000000001";
 
-const { prismaMock, balancesMock, assertGroupActiveMock } = vi.hoisted(() => ({
+const { prismaMock, debtsMock, assertGroupActiveMock } = vi.hoisted(() => ({
   prismaMock: {
     $transaction: vi.fn(),
     groupMember: { findUnique: vi.fn() },
@@ -20,7 +20,7 @@ const { prismaMock, balancesMock, assertGroupActiveMock } = vi.hoisted(() => ({
       findFirst: vi.fn(),
     },
   },
-  balancesMock: vi.fn(),
+  debtsMock: vi.fn(),
   assertGroupActiveMock: vi.fn(),
 }));
 
@@ -28,7 +28,7 @@ vi.mock("../../utils/prisma", () => ({ prisma: prismaMock }));
 vi.mock("../group/group.lifecycle", () => ({ assertGroupActive: assertGroupActiveMock }));
 vi.mock("../balance/balance.service", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../balance/balance.service")>()),
-  computeGroupBalances: balancesMock,
+  computeDirectDebts: debtsMock,
 }));
 
 async function catchError(promise: Promise<unknown>): Promise<AppError> {
@@ -40,19 +40,9 @@ async function catchError(promise: Promise<unknown>): Promise<AppError> {
   throw new Error("Expected promise to reject, but it resolved");
 }
 
-const balance = (userId: string, net: string) => ({
-  userId,
-  name: userId,
-  email: "",
-  profileUrl: null,
-  totalPaid: "0.00",
-  totalShares: "0.00",
-  netBalance: net,
-});
-
-/** Ram owes Sita 500 (simplified). */
+/** Ram directly owes Sita 500; Hari owes nobody. */
 function ramOwesSita500(pending = "0") {
-  balancesMock.mockResolvedValue([balance(RAM, "-500.00"), balance(SITA, "500.00"), balance(HARI, "0.00")]);
+  debtsMock.mockResolvedValue([{ fromUserId: RAM, toUserId: SITA, amount: new Prisma.Decimal("500.00") }]);
   prismaMock.settlement.aggregate.mockResolvedValue({ _sum: { amount: new Prisma.Decimal(pending) } });
 }
 
@@ -99,6 +89,13 @@ describe("createSettlement", () => {
     ramOwesSita500();
     const err = await catchError(settlementService.createSettlement(SITA, GROUP_ID, body("10", SITA, RAM)));
     expect(err.statusCode).toBe(400);
+  });
+
+  it("rejects paying a member you have no direct debt with", async () => {
+    ramOwesSita500();
+    const err = await catchError(settlementService.createSettlement(RAM, GROUP_ID, body("10", RAM, HARI)));
+    expect(err.statusCode).toBe(400);
+    expect(err.message).toBe("Nothing is owed between these members");
   });
 
   it("a third member can't record someone else's payment", async () => {

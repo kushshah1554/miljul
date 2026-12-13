@@ -33,7 +33,7 @@ import type { Settlement, SettlementStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
-/** One simplified debt; `availableCents` = owed minus payments awaiting confirmation (the server's cap). */
+/** One direct debt between two members; `availableCents` = owed minus payments awaiting confirmation (the server's cap). */
 type Debt = { from: Person; to: Person; owedCents: number; pendingCents: number; availableCents: number };
 
 const PAGE_SIZE = 8;

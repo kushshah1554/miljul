@@ -97,7 +97,7 @@ export type MemberBalance = {
   netBalance: string;
 };
 
-/** One suggested payment to settle debts */
+/** One outstanding direct debt between two members (no simplification) */
 export type SettlementSuggestion = {
   fromUserId: string;
   fromName: string;

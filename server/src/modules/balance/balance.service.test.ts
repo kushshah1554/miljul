@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Prisma } from "../../generated/prisma/client";
 import { AppError } from "../../utils/AppError";
 import * as balanceService from "./balance.service";
-import { computeSettlements } from "./balance.service";
+import { netDirectDebts } from "./balance.service";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -29,9 +29,11 @@ const { prismaMock } = vi.hoisted(() => ({
     },
     expenseSplit: {
       groupBy: vi.fn(),
+      findMany: vi.fn(),
     },
     settlement: {
       groupBy: vi.fn(),
+      findMany: vi.fn(),
     },
   },
 }));
@@ -61,8 +63,10 @@ function stubBalanceQueries(
   paid: Array<{ paidById: string; amount: string }>,
   shares: Array<{ userId: string; amount: string }>,
 ) {
-  // No settlements unless a test adds some.
+  // No settlements or split rows unless a test adds some.
   prismaMock.settlement.groupBy.mockResolvedValue([]);
+  prismaMock.settlement.findMany.mockResolvedValue([]);
+  prismaMock.expenseSplit.findMany.mockResolvedValue([]);
 
   // Membership check for the caller.
   prismaMock.group.findFirst.mockResolvedValue({ id: GROUP_ID });
@@ -90,6 +94,13 @@ function stubBalanceQueries(
     })),
   );
 }
+
+/** One ExpenseSplit.findMany row: `userId` has a share of an expense `payer` paid. */
+const split = (userId: string, payer: string, amount: string) => ({
+  userId,
+  amount: new Prisma.Decimal(amount),
+  expense: { paidById: payer },
+});
 
 const fiveMembers = [
   { userId: RAM_ID, name: "Ram", email: "ram@test.com" },
@@ -347,6 +358,13 @@ describe("confirmed settlements", () => {
     prismaMock.settlement.groupBy
       .mockResolvedValueOnce([{ fromUserId: RAM_ID, _sum: { amount: new Prisma.Decimal("200") } }])
       .mockResolvedValueOnce([{ toUserId: SITA_ID, _sum: { amount: new Prisma.Decimal("200") } }]);
+    prismaMock.expenseSplit.findMany.mockResolvedValue([
+      split(RAM_ID, SITA_ID, "500.00"),
+      split(SITA_ID, SITA_ID, "500.00"),
+    ]);
+    prismaMock.settlement.findMany.mockResolvedValue([
+      { fromUserId: RAM_ID, toUserId: SITA_ID, amount: new Prisma.Decimal("200") },
+    ]);
 
     const { balances, suggestedSettlements } = await balanceService.getGroupBalances(RAM_ID, GROUP_ID);
 
@@ -355,8 +373,9 @@ describe("confirmed settlements", () => {
     expect(suggestedSettlements).toEqual([
       expect.objectContaining({ fromUserId: RAM_ID, toUserId: SITA_ID, amount: "300.00" }),
     ]);
-    // Only confirmed settlements count
+    // Only confirmed, non-deleted settlements count
     expect(prismaMock.settlement.groupBy.mock.calls[0]![0].where.status).toBe("CONFIRMED");
+    expect(prismaMock.settlement.findMany.mock.calls[0]![0].where).toMatchObject({ status: "CONFIRMED", deletedAt: null });
   });
 });
 
@@ -436,93 +455,104 @@ describe("getMyGroupBalance", () => {
   });
 });
 
-// ─── computeSettlements (pure function) ───────────────────────────────────────
+// ─── Direct debts ──────────────────────────────────────────────────────────────
 
-describe("computeSettlements", () => {
-  function makeBalance(userId: string, name: string, net: string) {
-    const netDec = new Prisma.Decimal(net);
-    const paid = netDec.greaterThan(0) ? net : "0.00";
-    const shares = netDec.lessThan(0) ? netDec.abs().toFixed(2) : "0.00";
-    return { userId, name, email: `${name}@test.com`, profileUrl: null, totalPaid: paid, totalShares: shares, netBalance: net };
-  }
+describe("netDirectDebts", () => {
+  const flow = (fromUserId: string, toUserId: string, amount: string) => ({
+    fromUserId,
+    toUserId,
+    amount: new Prisma.Decimal(amount),
+  });
+  const plain = (debts: ReturnType<typeof netDirectDebts>) =>
+    debts.map((d) => ({ from: d.fromUserId, to: d.toUserId, amount: d.amount.toFixed(2) }));
 
-  it("produces no suggestions when all balances are zero", () => {
-    const suggestions = computeSettlements([
-      makeBalance(RAM_ID, "Ram", "0.00"),
-      makeBalance(SITA_ID, "Sita", "0.00"),
+  it("combines several expenses between the same two members", () => {
+    expect(plain(netDirectDebts([flow(RAM_ID, SITA_ID, "100"), flow(RAM_ID, SITA_ID, "250.50")]))).toEqual([
+      { from: RAM_ID, to: SITA_ID, amount: "350.50" },
     ]);
-    expect(suggestions).toHaveLength(0);
   });
 
-  it("settles a simple two-person case correctly", () => {
-    const suggestions = computeSettlements([
-      makeBalance(RAM_ID, "Ram", "100.00"),
-      makeBalance(SITA_ID, "Sita", "-100.00"),
+  it("nets opposite debts into one direction", () => {
+    expect(plain(netDirectDebts([flow(RAM_ID, SITA_ID, "1000"), flow(SITA_ID, RAM_ID, "300")]))).toEqual([
+      { from: RAM_ID, to: SITA_ID, amount: "700.00" },
     ]);
-    expect(suggestions).toHaveLength(1);
-    expect(suggestions[0].fromUserId).toBe(SITA_ID);
-    expect(suggestions[0].toUserId).toBe(RAM_ID);
-    expect(suggestions[0].amount).toBe("100.00");
   });
 
-  it("settles the five-member grocery example with four suggestions", () => {
-    const suggestions = computeSettlements([
-      makeBalance(RAM_ID, "Ram", "400.00"),
-      makeBalance(SITA_ID, "Sita", "-100.00"),
-      makeBalance(HARI_ID, "Hari", "-100.00"),
-      makeBalance(GITA_ID, "Gita", "-100.00"),
-      makeBalance(SAM_ID, "Sam", "-100.00"),
-    ]);
+  it("ignores a member's own share", () => {
+    expect(netDirectDebts([flow(RAM_ID, RAM_ID, "500")])).toEqual([]);
+  });
 
-    // All four debtors pay Ram Rs 100 each.
-    expect(suggestions).toHaveLength(4);
-    const total = suggestions.reduce(
-      (acc, s) => acc.add(new Prisma.Decimal(s.amount)),
-      new Prisma.Decimal(0),
+  it("drops pairs that net to zero (fully settled)", () => {
+    expect(netDirectDebts([flow(RAM_ID, SITA_ID, "500"), flow(SITA_ID, RAM_ID, "500")])).toEqual([]);
+  });
+
+  it("keeps decimal amounts exact", () => {
+    const flows = Array.from({ length: 10 }, () => flow(RAM_ID, SITA_ID, "0.10"));
+    flows.push(flow(SITA_ID, RAM_ID, "0.30"));
+    expect(plain(netDirectDebts(flows))).toEqual([{ from: RAM_ID, to: SITA_ID, amount: "0.70" }]);
+  });
+
+  it("never redirects a debt to a third member", () => {
+    // Kush owes Sudarshan, Devasish owes Kush, Lav is owed by Devasish only.
+    const debts = plain(
+      netDirectDebts([flow(RAM_ID, SITA_ID, "4975.50"), flow(HARI_ID, RAM_ID, "1739.00"), flow(HARI_ID, GITA_ID, "5000")]),
     );
-    expect(total.toFixed(2)).toBe("400.00");
-    for (const s of suggestions) {
-      expect(s.toUserId).toBe(RAM_ID);
-      expect(s.amount).toBe("100.00");
-    }
+    expect(debts).toEqual(
+      expect.arrayContaining([
+        { from: RAM_ID, to: SITA_ID, amount: "4975.50" },
+        { from: HARI_ID, to: RAM_ID, amount: "1739.00" },
+        { from: HARI_ID, to: GITA_ID, amount: "5000.00" },
+      ]),
+    );
+    expect(debts).toHaveLength(3);
   });
+});
 
-  it("never overpays a creditor when one debtor covers multiple creditors", () => {
-    // Sita owes Rs 200: Rs 100 to Ram, Rs 100 to Hari.
-    const suggestions = computeSettlements([
-      makeBalance(RAM_ID, "Ram", "100.00"),
-      makeBalance(HARI_ID, "Hari", "100.00"),
-      makeBalance(SITA_ID, "Sita", "-200.00"),
+describe("getGroupBalances suggestedSettlements (direct debts)", () => {
+  it("shows the user's example: one row per real lender/borrower pair", async () => {
+    // Ram paid 1000 for Sita and 500 for Hari; Sita paid 800 for Ram.
+    stubBalanceQueries(fiveMembers.slice(0, 3), [], []);
+    prismaMock.expenseSplit.findMany.mockResolvedValue([
+      split(SITA_ID, RAM_ID, "1000.00"),
+      split(HARI_ID, RAM_ID, "500.00"),
+      split(RAM_ID, SITA_ID, "800.00"),
     ]);
 
-    // Sum of suggested payments equals Sita's total debt.
-    const total = suggestions.reduce(
-      (acc, s) => acc.add(new Prisma.Decimal(s.amount)),
-      new Prisma.Decimal(0),
-    );
-    expect(total.toFixed(2)).toBe("200.00");
+    const { suggestedSettlements } = await balanceService.getGroupBalances(RAM_ID, GROUP_ID);
 
-    // No individual suggestion exceeds any creditor's balance.
-    for (const s of suggestions) {
-      expect(parseFloat(s.amount)).toBeLessThanOrEqual(100);
-    }
+    expect(suggestedSettlements).toEqual([
+      { fromUserId: HARI_ID, fromName: "Hari", toUserId: RAM_ID, toName: "Ram", amount: "500.00" },
+      { fromUserId: SITA_ID, fromName: "Sita", toUserId: RAM_ID, toName: "Ram", amount: "200.00" },
+    ]);
   });
 
-  it("balances all creditors and debtors without leftover", () => {
-    const balances = [
-      makeBalance(RAM_ID, "Ram", "300.00"),
-      makeBalance(SITA_ID, "Sita", "50.00"),
-      makeBalance(HARI_ID, "Hari", "-200.00"),
-      makeBalance(GITA_ID, "Gita", "-150.00"),
-    ];
+  it("reduces only the settled pair after a partial settlement", async () => {
+    stubBalanceQueries(fiveMembers.slice(0, 3), [], []);
+    prismaMock.expenseSplit.findMany.mockResolvedValue([
+      split(SITA_ID, RAM_ID, "300.00"),
+      split(HARI_ID, RAM_ID, "300.00"),
+    ]);
+    prismaMock.settlement.findMany.mockResolvedValue([
+      { fromUserId: SITA_ID, toUserId: RAM_ID, amount: new Prisma.Decimal("120.25") },
+    ]);
 
-    const suggestions = computeSettlements(balances);
+    const { suggestedSettlements } = await balanceService.getGroupBalances(RAM_ID, GROUP_ID);
 
-    // Confirm total payments equal total credits.
-    const totalPaid = suggestions.reduce(
-      (acc, s) => acc.add(new Prisma.Decimal(s.amount)),
-      new Prisma.Decimal(0),
-    );
-    expect(totalPaid.toFixed(2)).toBe("350.00");
+    expect(suggestedSettlements.map((s) => [s.fromName, s.toName, s.amount])).toEqual([
+      ["Hari", "Ram", "300.00"],
+      ["Sita", "Ram", "179.75"],
+    ]);
+  });
+
+  it("leaves out debts with someone who is no longer a member", async () => {
+    stubBalanceQueries(fiveMembers.slice(0, 2), [], []);
+    prismaMock.expenseSplit.findMany.mockResolvedValue([
+      split(SITA_ID, RAM_ID, "100.00"),
+      split(SITA_ID, "cuser_former_member_01", "50.00"),
+    ]);
+
+    const { suggestedSettlements } = await balanceService.getGroupBalances(RAM_ID, GROUP_ID);
+
+    expect(suggestedSettlements.map((s) => s.toUserId)).toEqual([RAM_ID]);
   });
 });

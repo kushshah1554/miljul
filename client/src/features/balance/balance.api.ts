@@ -20,7 +20,7 @@ const balancesUrl = (groupId: string) => `/api/groups/${groupId}/balances`;
 
 // ─── API functions ────────────────────────────────────────────────────────────
 
-/** GET /api/groups/:groupId/balances — every member + suggested settlements */
+/** GET /api/groups/:groupId/balances — every member + direct debts between members */
 export function getGroupBalances(groupId: string) {
   return apiGet<GroupBalancesPayload>(balancesUrl(groupId));
 }

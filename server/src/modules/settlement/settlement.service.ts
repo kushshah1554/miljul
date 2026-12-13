@@ -3,7 +3,7 @@ import { prisma } from "../../utils/prisma";
 import { AppError } from "../../utils/AppError";
 import { runSerializable } from "../../utils/transaction";
 import { assertGroupActive } from "../group/group.lifecycle";
-import { computeGroupBalances, computeSettlements } from "../balance/balance.service";
+import { computeDirectDebts } from "../balance/balance.service";
 import type { CreateSettlementInput, ListSettlementsQuery } from "./settlement.validation";
 
 type Db = Prisma.TransactionClient | typeof prisma;
@@ -40,11 +40,10 @@ async function requireMember(db: Db, userId: string, groupId: string): Promise<G
   return m.role;
 }
 
-/** What `from` owes `to` right now, per the simplified (suggested) settlements. */
+/** What `from` directly owes `to` right now (outstanding debt between that pair only). */
 async function owedNow(db: Db, groupId: string, from: string, to: string) {
-  const suggestions = computeSettlements(await computeGroupBalances(groupId, db));
-  const s = suggestions.find((x) => x.fromUserId === from && x.toUserId === to);
-  return new Prisma.Decimal(s?.amount ?? 0);
+  const debt = (await computeDirectDebts(groupId, db)).find((d) => d.fromUserId === from && d.toUserId === to);
+  return debt?.amount ?? new Prisma.Decimal(0);
 }
 
 async function requirePendingForReceiver(db: Db, authUserId: string, groupId: string, settlementId: string) {

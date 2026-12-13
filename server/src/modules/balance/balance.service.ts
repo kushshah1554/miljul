@@ -136,80 +136,75 @@ export async function computeGroupBalances(
   });
 }
 
-// ─── Settlement suggestion ─────────────────────────────────────────────────────
+// ─── Direct debts ──────────────────────────────────────────────────────────────
+
+/** One money movement that creates a debt: `fromUserId` owes `toUserId` this amount. */
+export type DebtFlow = { fromUserId: string; toUserId: string; amount: Prisma.Decimal };
+export type DirectDebt = DebtFlow;
 
 /**
- * Derives a simplified settlement plan from a set of member balances using a
- * greedy two-pointer algorithm.
- *
- * This is a *derived recommendation*, not a record of actual payments.
- * The function is pure (no DB access) and exported for independent testing.
- *
- * The sum of all suggested `amount` values will equal the sum of all positive
- * net balances (and the absolute value of all negative net balances), subject
- * to the two-decimal precision of the stored amounts.
+ * Nets debt flows per pair of members. No simplification: a member only owes
+ * someone they actually have a debt with. A owes B 1000 and B owes A 300
+ * becomes A → B 700; pairs that net to zero are dropped. Pure, exported for testing.
  */
-export function computeSettlements(
-  balances: MemberBalance[],
-): SettlementSuggestion[] {
-  // Members with a balance of exactly "0.00" participate in neither side.
-  const creditors: Array<{
-    userId: string;
-    name: string;
-    remaining: Prisma.Decimal;
-  }> = [];
-  const debtors: Array<{
-    userId: string;
-    name: string;
-    remaining: Prisma.Decimal;
-  }> = [];
-
-  for (const b of balances) {
-    const net = new Prisma.Decimal(b.netBalance);
-    if (net.greaterThan(ZERO)) {
-      creditors.push({ userId: b.userId, name: b.name, remaining: net });
-    } else if (net.lessThan(ZERO)) {
-      debtors.push({ userId: b.userId, name: b.name, remaining: net.abs() });
-    }
+export function netDirectDebts(flows: DebtFlow[]): DirectDebt[] {
+  // key "low|high" (sorted ids); value = what low owes high (negative: high owes low).
+  const pairs = new Map<string, Prisma.Decimal>();
+  for (const { fromUserId, toUserId, amount } of flows) {
+    if (fromUserId === toUserId) continue; // own share is not a debt
+    const [low, high] = fromUserId < toUserId ? [fromUserId, toUserId] : [toUserId, fromUserId];
+    const key = `${low}|${high}`;
+    const signed = fromUserId === low ? amount : amount.neg();
+    pairs.set(key, (pairs.get(key) ?? ZERO).add(signed));
   }
 
-  const suggestions: SettlementSuggestion[] = [];
-  let ci = 0;
-  let di = 0;
-
-  while (ci < creditors.length && di < debtors.length) {
-    const creditor = creditors[ci];
-    const debtor = debtors[di];
-
-    // Transfer is bounded by the smaller of the two outstanding amounts.
-    const transfer = creditor.remaining.lessThan(debtor.remaining)
-      ? creditor.remaining
-      : debtor.remaining;
-
-    suggestions.push({
-      fromUserId: debtor.userId,
-      fromName: debtor.name,
-      toUserId: creditor.userId,
-      toName: creditor.name,
-      amount: transfer.toFixed(2),
-    });
-
-    creditor.remaining = creditor.remaining.sub(transfer);
-    debtor.remaining = debtor.remaining.sub(transfer);
-
-    // Advance the pointer whose side is now fully settled.
-    if (creditor.remaining.equals(ZERO)) ci += 1;
-    if (debtor.remaining.equals(ZERO)) di += 1;
+  const debts: DirectDebt[] = [];
+  for (const [key, net] of pairs) {
+    if (net.isZero()) continue;
+    const [low, high] = key.split("|");
+    debts.push(
+      net.greaterThan(ZERO)
+        ? { fromUserId: low, toUserId: high, amount: net }
+        : { fromUserId: high, toUserId: low, amount: net.abs() },
+    );
   }
+  return debts;
+}
 
-  return suggestions;
+/**
+ * Outstanding direct debts in `groupId`:
+ *   - each split owes its expense's payer the split amount;
+ *   - each CONFIRMED, non-deleted settlement from → to reduces what `from` owes `to`
+ *     (counted as `to` owing `from`, so an overpayment flips the pair's direction).
+ * Performs NO authorization. Pass a transaction client to read inside a transaction.
+ */
+export async function computeDirectDebts(
+  groupId: string,
+  db: Prisma.TransactionClient | typeof prisma = prisma,
+): Promise<DirectDebt[]> {
+  // shortcut: loads every split row of the group; move to a SQL GROUP BY if groups reach many thousands of expenses.
+  const [splits, settlements] = await Promise.all([
+    db.expenseSplit.findMany({
+      where: { expense: { groupId } },
+      select: { userId: true, amount: true, expense: { select: { paidById: true } } },
+    }),
+    db.settlement.findMany({
+      where: { groupId, status: "CONFIRMED", deletedAt: null },
+      select: { fromUserId: true, toUserId: true, amount: true },
+    }),
+  ]);
+
+  return netDirectDebts([
+    ...splits.map((s) => ({ fromUserId: s.userId, toUserId: s.expense.paidById, amount: s.amount })),
+    ...settlements.map((s) => ({ fromUserId: s.toUserId, toUserId: s.fromUserId, amount: s.amount })),
+  ]);
 }
 
 // ─── Public service functions ──────────────────────────────────────────────────
 
 /**
- * Returns the net balance for every current member in the group plus a
- * derived settlement suggestion list.
+ * Returns the net balance for every current member in the group plus the
+ * outstanding direct debts between them (`suggestedSettlements`).
  *
  * Authorization: caller must be a member of the group.  Non-members and
  * unknown group ids both receive 404 (group existence is never disclosed).
@@ -228,8 +223,19 @@ export async function getGroupBalances(
   });
   requireFound(group, "Group not found", 404);
 
-  const balances = await computeGroupBalances(groupId);
-  const suggestedSettlements = computeSettlements(balances);
+  const [balances, debts] = await Promise.all([computeGroupBalances(groupId), computeDirectDebts(groupId)]);
+  // Only pairs of current members: a settlement can only be recorded between members.
+  const names = new Map(balances.map((b) => [b.userId, b.name]));
+  const suggestedSettlements: SettlementSuggestion[] = debts
+    .filter((d) => names.has(d.fromUserId) && names.has(d.toUserId))
+    .map((d) => ({
+      fromUserId: d.fromUserId,
+      fromName: names.get(d.fromUserId)!,
+      toUserId: d.toUserId,
+      toName: names.get(d.toUserId)!,
+      amount: d.amount.toFixed(2),
+    }))
+    .sort((x, y) => x.fromName.localeCompare(y.fromName) || x.toName.localeCompare(y.toName));
 
   return { groupId, balances, suggestedSettlements };
 }

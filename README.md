@@ -37,7 +37,7 @@ passive-aggressive sticky notes with one app that keeps everyone fair, and keeps
 ### 💸 Expenses & balances
 - Log a shared expense in seconds and **split it equally or by exact amounts**, down to the paisa.
 - Live **balances** for every member: who paid, what their share is, who's owed.
-- **Smart settle-up**: a greedy algorithm turns a messy web of debts into the *fewest possible payments*.
+- **Direct settle-up**: shows exactly who owes whom, per pair of members, from the real expenses and confirmed payments. No debt is ever redirected to a third member.
 
 ### 🧹 Chore rotation that runs itself
 - Create recurring chores (daily, every 3 days, weekly…) with a **fair rotating queue**.

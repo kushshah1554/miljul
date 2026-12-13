@@ -19,7 +19,7 @@ function balanceTone(net: string) {
 type Tab = "suggested" | "members";
 
 const TABS: Array<{ value: Tab; label: string }> = [
-  { value: "suggested", label: "Suggested settlements" },
+  { value: "suggested", label: "Who owes whom" },
   { value: "members", label: "All members" },
 ];
 
