@@ -344,6 +344,8 @@ describe("updateExpense", () => {
 
     expect(prismaMock.expense.update).toHaveBeenCalledTimes(1);
     expect(result.description).toBe("Updated desc");
+    // An edit stamps editedAt so members can see it was changed.
+    expect(prismaMock.expense.update.mock.calls[0]![0].data.editedAt).toBeInstanceOf(Date);
     // Splits should NOT be touched when not in input.
     expect(prismaMock.expenseSplit.deleteMany).not.toHaveBeenCalled();
   });

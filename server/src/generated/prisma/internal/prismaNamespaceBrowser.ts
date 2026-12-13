@@ -136,7 +136,8 @@ export const ExpenseScalarFieldEnum = {
   paidById: 'paidById',
   groupId: 'groupId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  editedAt: 'editedAt'
 } as const
 
 export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]

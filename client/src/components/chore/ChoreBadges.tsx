@@ -11,14 +11,17 @@ const TONES = {
 export function Pill({
   tone = "neutral",
   className,
+  title,
   children,
 }: {
   tone?: keyof typeof TONES;
   className?: string;
+  title?: string;
   children: React.ReactNode;
 }) {
   return (
     <span
+      title={title}
       className={cn(
         "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold",
         TONES[tone],

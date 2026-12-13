@@ -37,6 +37,7 @@ const expenseDetailSelect = {
   groupId: true,
   createdAt: true,
   updatedAt: true,
+  editedAt: true,
   paidBy: { select: safeUserSelect },
   splits: { select: splitSelect },
 } as const satisfies Prisma.ExpenseSelect;
@@ -50,6 +51,7 @@ const expenseListSelect = {
   groupId: true,
   createdAt: true,
   updatedAt: true,
+  editedAt: true,
   paidBy: { select: safeUserSelect },
   splits: { select: splitSelect },
 } as const satisfies Prisma.ExpenseSelect;
@@ -352,7 +354,7 @@ export async function updateExpense(
     }
 
     // 8. Build the scalar update payload.
-    const data: Prisma.ExpenseUpdateInput = {};
+    const data: Prisma.ExpenseUpdateInput = { editedAt: new Date() };
     if (input.description !== undefined) data.description = input.description;
     if (input.amount !== undefined) data.amount = toDecimal(input.amount);
     if (input.paidById !== undefined) data.paidBy = { connect: { id: input.paidById } };

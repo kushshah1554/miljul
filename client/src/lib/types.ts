@@ -76,6 +76,8 @@ export type ExpenseDetail = {
   groupId: string;
   createdAt: string; // ISO date string
   updatedAt: string; // ISO date string
+  /** ISO date of the last edit; null = never edited */
+  editedAt: string | null;
   paidBy: MemberUser;
   splits: ExpenseSplit[];
 };

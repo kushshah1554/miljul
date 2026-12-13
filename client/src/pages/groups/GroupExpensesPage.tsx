@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
 
+import { Pill } from "@/components/chore/ChoreBadges";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
@@ -16,6 +17,7 @@ import { useExpenses, useMyExpenses } from "@/features/expense/useExpenses";
 import { isOwner } from "@/lib/roles";
 import type { ExpenseDetail } from "@/lib/types";
 import { rupees } from "@/lib/money";
+import { formatDateTime } from "@/lib/time";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
 type Scope = "all" | "mine";
@@ -182,7 +184,12 @@ function ExpenseList({
             >
               <UserAvatar user={expense.paidBy} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold">{expense.description}</p>
+                <div className="flex min-w-0 items-center gap-2">
+                  <p className="truncate text-sm font-semibold">{expense.description}</p>
+                  {expense.editedAt && (
+                    <Pill title={`Edited ${formatDateTime(expense.editedAt)}`}>Edited</Pill>
+                  )}
+                </div>
                 <p className="truncate text-xs text-muted-foreground">
                   Paid by {expense.paidBy.name} ·{" "}
                   {new Date(expense.createdAt).toLocaleDateString()} · split{" "}

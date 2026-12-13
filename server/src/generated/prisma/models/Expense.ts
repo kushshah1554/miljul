@@ -42,6 +42,7 @@ export type ExpenseMinAggregateOutputType = {
   groupId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  editedAt: Date | null
 }
 
 export type ExpenseMaxAggregateOutputType = {
@@ -52,6 +53,7 @@ export type ExpenseMaxAggregateOutputType = {
   groupId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  editedAt: Date | null
 }
 
 export type ExpenseCountAggregateOutputType = {
@@ -62,6 +64,7 @@ export type ExpenseCountAggregateOutputType = {
   groupId: number
   createdAt: number
   updatedAt: number
+  editedAt: number
   _all: number
 }
 
@@ -82,6 +85,7 @@ export type ExpenseMinAggregateInputType = {
   groupId?: true
   createdAt?: true
   updatedAt?: true
+  editedAt?: true
 }
 
 export type ExpenseMaxAggregateInputType = {
@@ -92,6 +96,7 @@ export type ExpenseMaxAggregateInputType = {
   groupId?: true
   createdAt?: true
   updatedAt?: true
+  editedAt?: true
 }
 
 export type ExpenseCountAggregateInputType = {
@@ -102,6 +107,7 @@ export type ExpenseCountAggregateInputType = {
   groupId?: true
   createdAt?: true
   updatedAt?: true
+  editedAt?: true
   _all?: true
 }
 
@@ -199,6 +205,7 @@ export type ExpenseGroupByOutputType = {
   groupId: string
   createdAt: Date
   updatedAt: Date
+  editedAt: Date | null
   _count: ExpenseCountAggregateOutputType | null
   _avg: ExpenseAvgAggregateOutputType | null
   _sum: ExpenseSumAggregateOutputType | null
@@ -232,6 +239,7 @@ export type ExpenseWhereInput = {
   groupId?: Prisma.StringFilter<"Expense"> | string
   createdAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
+  editedAt?: Prisma.DateTimeNullableFilter<"Expense"> | Date | string | null
   paidBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
   splits?: Prisma.ExpenseSplitListRelationFilter
@@ -245,6 +253,7 @@ export type ExpenseOrderByWithRelationInput = {
   groupId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  editedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   paidBy?: Prisma.UserOrderByWithRelationInput
   group?: Prisma.GroupOrderByWithRelationInput
   splits?: Prisma.ExpenseSplitOrderByRelationAggregateInput
@@ -261,6 +270,7 @@ export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
   groupId?: Prisma.StringFilter<"Expense"> | string
   createdAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
+  editedAt?: Prisma.DateTimeNullableFilter<"Expense"> | Date | string | null
   paidBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
   splits?: Prisma.ExpenseSplitListRelationFilter
@@ -274,6 +284,7 @@ export type ExpenseOrderByWithAggregationInput = {
   groupId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  editedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ExpenseCountOrderByAggregateInput
   _avg?: Prisma.ExpenseAvgOrderByAggregateInput
   _max?: Prisma.ExpenseMaxOrderByAggregateInput
@@ -292,6 +303,7 @@ export type ExpenseScalarWhereWithAggregatesInput = {
   groupId?: Prisma.StringWithAggregatesFilter<"Expense"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Expense"> | Date | string
+  editedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Expense"> | Date | string | null
 }
 
 export type ExpenseCreateInput = {
@@ -300,6 +312,7 @@ export type ExpenseCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
   paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
   group: Prisma.GroupCreateNestedOneWithoutExpensesInput
   splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
@@ -313,6 +326,7 @@ export type ExpenseUncheckedCreateInput = {
   groupId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
   splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
 }
 
@@ -322,6 +336,7 @@ export type ExpenseUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
   splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
@@ -335,6 +350,7 @@ export type ExpenseUncheckedUpdateInput = {
   groupId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
 }
 
@@ -346,6 +362,7 @@ export type ExpenseCreateManyInput = {
   groupId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
 }
 
 export type ExpenseUpdateManyMutationInput = {
@@ -354,6 +371,7 @@ export type ExpenseUpdateManyMutationInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ExpenseUncheckedUpdateManyInput = {
@@ -364,6 +382,7 @@ export type ExpenseUncheckedUpdateManyInput = {
   groupId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ExpenseListRelationFilter = {
@@ -384,6 +403,7 @@ export type ExpenseCountOrderByAggregateInput = {
   groupId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  editedAt?: Prisma.SortOrder
 }
 
 export type ExpenseAvgOrderByAggregateInput = {
@@ -398,6 +418,7 @@ export type ExpenseMaxOrderByAggregateInput = {
   groupId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  editedAt?: Prisma.SortOrder
 }
 
 export type ExpenseMinOrderByAggregateInput = {
@@ -408,6 +429,7 @@ export type ExpenseMinOrderByAggregateInput = {
   groupId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  editedAt?: Prisma.SortOrder
 }
 
 export type ExpenseSumOrderByAggregateInput = {
@@ -531,6 +553,7 @@ export type ExpenseCreateWithoutPaidByInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
   group: Prisma.GroupCreateNestedOneWithoutExpensesInput
   splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
 }
@@ -542,6 +565,7 @@ export type ExpenseUncheckedCreateWithoutPaidByInput = {
   groupId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
   splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
 }
 
@@ -582,6 +606,7 @@ export type ExpenseScalarWhereInput = {
   groupId?: Prisma.StringFilter<"Expense"> | string
   createdAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
+  editedAt?: Prisma.DateTimeNullableFilter<"Expense"> | Date | string | null
 }
 
 export type ExpenseCreateWithoutGroupInput = {
@@ -590,6 +615,7 @@ export type ExpenseCreateWithoutGroupInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
   paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
   splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
 }
@@ -601,6 +627,7 @@ export type ExpenseUncheckedCreateWithoutGroupInput = {
   paidById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
   splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
 }
 
@@ -636,6 +663,7 @@ export type ExpenseCreateWithoutSplitsInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
   paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
   group: Prisma.GroupCreateNestedOneWithoutExpensesInput
 }
@@ -648,6 +676,7 @@ export type ExpenseUncheckedCreateWithoutSplitsInput = {
   groupId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
 }
 
 export type ExpenseCreateOrConnectWithoutSplitsInput = {
@@ -672,6 +701,7 @@ export type ExpenseUpdateWithoutSplitsInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
 }
@@ -684,6 +714,7 @@ export type ExpenseUncheckedUpdateWithoutSplitsInput = {
   groupId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ExpenseCreateManyPaidByInput = {
@@ -693,6 +724,7 @@ export type ExpenseCreateManyPaidByInput = {
   groupId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
 }
 
 export type ExpenseUpdateWithoutPaidByInput = {
@@ -701,6 +733,7 @@ export type ExpenseUpdateWithoutPaidByInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
   splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
 }
@@ -712,6 +745,7 @@ export type ExpenseUncheckedUpdateWithoutPaidByInput = {
   groupId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
 }
 
@@ -722,6 +756,7 @@ export type ExpenseUncheckedUpdateManyWithoutPaidByInput = {
   groupId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ExpenseCreateManyGroupInput = {
@@ -731,6 +766,7 @@ export type ExpenseCreateManyGroupInput = {
   paidById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  editedAt?: Date | string | null
 }
 
 export type ExpenseUpdateWithoutGroupInput = {
@@ -739,6 +775,7 @@ export type ExpenseUpdateWithoutGroupInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
   splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
 }
@@ -750,6 +787,7 @@ export type ExpenseUncheckedUpdateWithoutGroupInput = {
   paidById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
 }
 
@@ -760,6 +798,7 @@ export type ExpenseUncheckedUpdateManyWithoutGroupInput = {
   paidById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -801,6 +840,7 @@ export type ExpenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   groupId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  editedAt?: boolean
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   splits?: boolean | Prisma.Expense$splitsArgs<ExtArgs>
@@ -815,6 +855,7 @@ export type ExpenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   groupId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  editedAt?: boolean
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["expense"]>
@@ -827,6 +868,7 @@ export type ExpenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   groupId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  editedAt?: boolean
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["expense"]>
@@ -839,9 +881,10 @@ export type ExpenseSelectScalar = {
   groupId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  editedAt?: boolean
 }
 
-export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "paidById" | "groupId" | "createdAt" | "updatedAt", ExtArgs["result"]["expense"]>
+export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "paidById" | "groupId" | "createdAt" | "updatedAt" | "editedAt", ExtArgs["result"]["expense"]>
 export type ExpenseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
@@ -872,6 +915,7 @@ export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     groupId: string
     createdAt: Date
     updatedAt: Date
+    editedAt: Date | null
   }, ExtArgs["result"]["expense"]>
   composites: {}
 }
@@ -1305,6 +1349,7 @@ export interface ExpenseFieldRefs {
   readonly groupId: Prisma.FieldRef<"Expense", 'String'>
   readonly createdAt: Prisma.FieldRef<"Expense", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Expense", 'DateTime'>
+  readonly editedAt: Prisma.FieldRef<"Expense", 'DateTime'>
 }
     
 

@@ -15,6 +15,7 @@ import {
 
 import { useDeleteExpense, useExpense } from "@/features/expense/useExpenses";
 import { rupees } from "@/lib/money";
+import { formatDateTime } from "@/lib/time";
 import type { ExpenseDetail } from "@/lib/types";
 
 /** Read-only view of one expense; owners of an active group also get Edit / Delete. */
@@ -87,6 +88,7 @@ function ExpenseDetailBody({
             <>
               <UserAvatar user={expense.paidBy} className="size-6" fallbackClassName="bg-card text-xs" />
               {`Paid by ${expense.paidBy.name} on ${new Date(expense.createdAt).toLocaleDateString()}`}
+              {expense.editedAt && ` · Edited ${formatDateTime(expense.editedAt)}`}
             </>
           ) : (
             "Loading…"

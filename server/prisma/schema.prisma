@@ -113,6 +113,8 @@ model Expense {
   groupId     String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  // Set only by an edit; null = never edited. Shown as "Edited" in the app.
+  editedAt    DateTime?
 
   paidBy User @relation(fields: [paidById], references: [id], onDelete: Restrict)
 
