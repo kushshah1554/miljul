@@ -90,6 +90,7 @@ function ExpenseDetailBody({
             <>
               <UserAvatar user={expense.paidBy} className="size-6" fallbackClassName="bg-card text-xs" />
               {`Paid by ${expense.paidBy.name} on ${new Date(expense.createdAt).toLocaleDateString()}`}
+              {expense.createdBy && ` · Added by ${expense.createdBy.name}`}
             </>
           ) : (
             "Loading…"

@@ -98,6 +98,8 @@ export type ExpenseDetail = {
   paidBy: MemberUser;
   /** Who made the latest edit; null if never edited (or edited before this was tracked) */
   editedBy: MemberUser | null;
+  /** Who added it; null for older expenses. Only on the single-expense (detail) responses */
+  createdBy?: MemberUser | null;
   /** Edit history, newest first; only on the single-expense (detail) responses */
   edits?: ExpenseEdit[];
   splits: ExpenseSplit[];

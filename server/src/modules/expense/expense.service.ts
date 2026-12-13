@@ -41,6 +41,7 @@ const expenseDetailSelect = {
   createdById: true,
   paidBy: { select: safeUserSelect },
   editedBy: { select: safeUserSelect },
+  createdBy: { select: safeUserSelect },
   splits: { select: splitSelect },
   edits: {
     select: { id: true, editedAt: true, changes: true, editedBy: { select: safeUserSelect } },
