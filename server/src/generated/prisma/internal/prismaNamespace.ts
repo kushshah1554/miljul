@@ -401,6 +401,7 @@ export const ModelName = {
   Group: 'Group',
   GroupMember: 'GroupMember',
   Expense: 'Expense',
+  ExpenseEdit: 'ExpenseEdit',
   ExpenseSplit: 'ExpenseSplit',
   Chore: 'Chore',
   ChoreParticipant: 'ChoreParticipant',
@@ -429,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "group" | "groupMember" | "expense" | "expenseSplit" | "chore" | "choreParticipant" | "choreCycle" | "choreAssignment" | "choreChecklistItem" | "choreReview" | "choreFine" | "choreFineShare" | "chorePause" | "anonymousMessage" | "anonymousMessageQuota" | "settlement"
+    modelProps: "user" | "group" | "groupMember" | "expense" | "expenseEdit" | "expenseSplit" | "chore" | "choreParticipant" | "choreCycle" | "choreAssignment" | "choreChecklistItem" | "choreReview" | "choreFine" | "choreFineShare" | "chorePause" | "anonymousMessage" | "anonymousMessageQuota" | "settlement"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -726,6 +727,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ExpenseCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ExpenseCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExpenseEdit: {
+      payload: Prisma.$ExpenseEditPayload<ExtArgs>
+      fields: Prisma.ExpenseEditFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExpenseEditFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExpenseEditFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>
+        }
+        findFirst: {
+          args: Prisma.ExpenseEditFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExpenseEditFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>
+        }
+        findMany: {
+          args: Prisma.ExpenseEditFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>[]
+        }
+        create: {
+          args: Prisma.ExpenseEditCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>
+        }
+        createMany: {
+          args: Prisma.ExpenseEditCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExpenseEditCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>[]
+        }
+        delete: {
+          args: Prisma.ExpenseEditDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>
+        }
+        update: {
+          args: Prisma.ExpenseEditUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExpenseEditDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExpenseEditUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExpenseEditUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExpenseEditUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseEditPayload>
+        }
+        aggregate: {
+          args: Prisma.ExpenseEditAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExpenseEdit>
+        }
+        groupBy: {
+          args: Prisma.ExpenseEditGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExpenseEditGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExpenseEditCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExpenseEditCountAggregateOutputType> | number
         }
       }
     }
@@ -1781,10 +1856,23 @@ export const ExpenseScalarFieldEnum = {
   groupId: 'groupId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  editedAt: 'editedAt'
+  editedAt: 'editedAt',
+  createdById: 'createdById',
+  editedById: 'editedById'
 } as const
 
 export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]
+
+
+export const ExpenseEditScalarFieldEnum = {
+  id: 'id',
+  expenseId: 'expenseId',
+  editedById: 'editedById',
+  editedAt: 'editedAt',
+  changes: 'changes'
+} as const
+
+export type ExpenseEditScalarFieldEnum = (typeof ExpenseEditScalarFieldEnum)[keyof typeof ExpenseEditScalarFieldEnum]
 
 
 export const ExpenseSplitScalarFieldEnum = {
@@ -2082,6 +2170,20 @@ export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMo
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -2148,20 +2250,6 @@ export type EnumChoreReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'ChoreReviewDecision[]'
  */
 export type ListEnumChoreReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChoreReviewDecision[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2375,6 +2463,7 @@ export type GlobalOmitConfig = {
   group?: Prisma.GroupOmit
   groupMember?: Prisma.GroupMemberOmit
   expense?: Prisma.ExpenseOmit
+  expenseEdit?: Prisma.ExpenseEditOmit
   expenseSplit?: Prisma.ExpenseSplitOmit
   chore?: Prisma.ChoreOmit
   choreParticipant?: Prisma.ChoreParticipantOmit

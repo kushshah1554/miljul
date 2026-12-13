@@ -43,6 +43,8 @@ export type ExpenseMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   editedAt: Date | null
+  createdById: string | null
+  editedById: string | null
 }
 
 export type ExpenseMaxAggregateOutputType = {
@@ -54,6 +56,8 @@ export type ExpenseMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   editedAt: Date | null
+  createdById: string | null
+  editedById: string | null
 }
 
 export type ExpenseCountAggregateOutputType = {
@@ -65,6 +69,8 @@ export type ExpenseCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   editedAt: number
+  createdById: number
+  editedById: number
   _all: number
 }
 
@@ -86,6 +92,8 @@ export type ExpenseMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   editedAt?: true
+  createdById?: true
+  editedById?: true
 }
 
 export type ExpenseMaxAggregateInputType = {
@@ -97,6 +105,8 @@ export type ExpenseMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   editedAt?: true
+  createdById?: true
+  editedById?: true
 }
 
 export type ExpenseCountAggregateInputType = {
@@ -108,6 +118,8 @@ export type ExpenseCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   editedAt?: true
+  createdById?: true
+  editedById?: true
   _all?: true
 }
 
@@ -206,6 +218,8 @@ export type ExpenseGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   editedAt: Date | null
+  createdById: string | null
+  editedById: string | null
   _count: ExpenseCountAggregateOutputType | null
   _avg: ExpenseAvgAggregateOutputType | null
   _sum: ExpenseSumAggregateOutputType | null
@@ -240,9 +254,14 @@ export type ExpenseWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   editedAt?: Prisma.DateTimeNullableFilter<"Expense"> | Date | string | null
+  createdById?: Prisma.StringNullableFilter<"Expense"> | string | null
+  editedById?: Prisma.StringNullableFilter<"Expense"> | string | null
   paidBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  editedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
   splits?: Prisma.ExpenseSplitListRelationFilter
+  edits?: Prisma.ExpenseEditListRelationFilter
 }
 
 export type ExpenseOrderByWithRelationInput = {
@@ -254,9 +273,14 @@ export type ExpenseOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   editedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  editedById?: Prisma.SortOrderInput | Prisma.SortOrder
   paidBy?: Prisma.UserOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
+  editedBy?: Prisma.UserOrderByWithRelationInput
   group?: Prisma.GroupOrderByWithRelationInput
   splits?: Prisma.ExpenseSplitOrderByRelationAggregateInput
+  edits?: Prisma.ExpenseEditOrderByRelationAggregateInput
 }
 
 export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
@@ -271,9 +295,14 @@ export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   editedAt?: Prisma.DateTimeNullableFilter<"Expense"> | Date | string | null
+  createdById?: Prisma.StringNullableFilter<"Expense"> | string | null
+  editedById?: Prisma.StringNullableFilter<"Expense"> | string | null
   paidBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  editedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
   splits?: Prisma.ExpenseSplitListRelationFilter
+  edits?: Prisma.ExpenseEditListRelationFilter
 }, "id">
 
 export type ExpenseOrderByWithAggregationInput = {
@@ -285,6 +314,8 @@ export type ExpenseOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   editedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  editedById?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ExpenseCountOrderByAggregateInput
   _avg?: Prisma.ExpenseAvgOrderByAggregateInput
   _max?: Prisma.ExpenseMaxOrderByAggregateInput
@@ -304,6 +335,8 @@ export type ExpenseScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Expense"> | Date | string
   editedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Expense"> | Date | string | null
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
+  editedById?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
 }
 
 export type ExpenseCreateInput = {
@@ -314,8 +347,11 @@ export type ExpenseCreateInput = {
   updatedAt?: Date | string
   editedAt?: Date | string | null
   paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutExpensesCreatedInput
+  editedBy?: Prisma.UserCreateNestedOneWithoutExpensesEditedInput
   group: Prisma.GroupCreateNestedOneWithoutExpensesInput
   splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditCreateNestedManyWithoutExpenseInput
 }
 
 export type ExpenseUncheckedCreateInput = {
@@ -327,7 +363,10 @@ export type ExpenseUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   editedAt?: Date | string | null
+  createdById?: string | null
+  editedById?: string | null
   splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutExpenseInput
 }
 
 export type ExpenseUpdateInput = {
@@ -338,8 +377,11 @@ export type ExpenseUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutExpensesCreatedNestedInput
+  editedBy?: Prisma.UserUpdateOneWithoutExpensesEditedNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
   splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUpdateManyWithoutExpenseNestedInput
 }
 
 export type ExpenseUncheckedUpdateInput = {
@@ -351,7 +393,10 @@ export type ExpenseUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutExpenseNestedInput
 }
 
 export type ExpenseCreateManyInput = {
@@ -363,6 +408,8 @@ export type ExpenseCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   editedAt?: Date | string | null
+  createdById?: string | null
+  editedById?: string | null
 }
 
 export type ExpenseUpdateManyMutationInput = {
@@ -383,6 +430,8 @@ export type ExpenseUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ExpenseListRelationFilter = {
@@ -404,6 +453,8 @@ export type ExpenseCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   editedAt?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  editedById?: Prisma.SortOrder
 }
 
 export type ExpenseAvgOrderByAggregateInput = {
@@ -419,6 +470,8 @@ export type ExpenseMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   editedAt?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  editedById?: Prisma.SortOrder
 }
 
 export type ExpenseMinOrderByAggregateInput = {
@@ -430,6 +483,8 @@ export type ExpenseMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   editedAt?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  editedById?: Prisma.SortOrder
 }
 
 export type ExpenseSumOrderByAggregateInput = {
@@ -448,10 +503,38 @@ export type ExpenseCreateNestedManyWithoutPaidByInput = {
   connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
 }
 
+export type ExpenseCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutCreatedByInput, Prisma.ExpenseUncheckedCreateWithoutCreatedByInput> | Prisma.ExpenseCreateWithoutCreatedByInput[] | Prisma.ExpenseUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutCreatedByInput | Prisma.ExpenseCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.ExpenseCreateManyCreatedByInputEnvelope
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+}
+
+export type ExpenseCreateNestedManyWithoutEditedByInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutEditedByInput, Prisma.ExpenseUncheckedCreateWithoutEditedByInput> | Prisma.ExpenseCreateWithoutEditedByInput[] | Prisma.ExpenseUncheckedCreateWithoutEditedByInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutEditedByInput | Prisma.ExpenseCreateOrConnectWithoutEditedByInput[]
+  createMany?: Prisma.ExpenseCreateManyEditedByInputEnvelope
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+}
+
 export type ExpenseUncheckedCreateNestedManyWithoutPaidByInput = {
   create?: Prisma.XOR<Prisma.ExpenseCreateWithoutPaidByInput, Prisma.ExpenseUncheckedCreateWithoutPaidByInput> | Prisma.ExpenseCreateWithoutPaidByInput[] | Prisma.ExpenseUncheckedCreateWithoutPaidByInput[]
   connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutPaidByInput | Prisma.ExpenseCreateOrConnectWithoutPaidByInput[]
   createMany?: Prisma.ExpenseCreateManyPaidByInputEnvelope
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+}
+
+export type ExpenseUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutCreatedByInput, Prisma.ExpenseUncheckedCreateWithoutCreatedByInput> | Prisma.ExpenseCreateWithoutCreatedByInput[] | Prisma.ExpenseUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutCreatedByInput | Prisma.ExpenseCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.ExpenseCreateManyCreatedByInputEnvelope
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+}
+
+export type ExpenseUncheckedCreateNestedManyWithoutEditedByInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutEditedByInput, Prisma.ExpenseUncheckedCreateWithoutEditedByInput> | Prisma.ExpenseCreateWithoutEditedByInput[] | Prisma.ExpenseUncheckedCreateWithoutEditedByInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutEditedByInput | Prisma.ExpenseCreateOrConnectWithoutEditedByInput[]
+  createMany?: Prisma.ExpenseCreateManyEditedByInputEnvelope
   connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
 }
 
@@ -469,6 +552,34 @@ export type ExpenseUpdateManyWithoutPaidByNestedInput = {
   deleteMany?: Prisma.ExpenseScalarWhereInput | Prisma.ExpenseScalarWhereInput[]
 }
 
+export type ExpenseUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutCreatedByInput, Prisma.ExpenseUncheckedCreateWithoutCreatedByInput> | Prisma.ExpenseCreateWithoutCreatedByInput[] | Prisma.ExpenseUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutCreatedByInput | Prisma.ExpenseCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.ExpenseUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.ExpenseUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.ExpenseCreateManyCreatedByInputEnvelope
+  set?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  disconnect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  delete?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  update?: Prisma.ExpenseUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.ExpenseUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.ExpenseUpdateManyWithWhereWithoutCreatedByInput | Prisma.ExpenseUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.ExpenseScalarWhereInput | Prisma.ExpenseScalarWhereInput[]
+}
+
+export type ExpenseUpdateManyWithoutEditedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutEditedByInput, Prisma.ExpenseUncheckedCreateWithoutEditedByInput> | Prisma.ExpenseCreateWithoutEditedByInput[] | Prisma.ExpenseUncheckedCreateWithoutEditedByInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutEditedByInput | Prisma.ExpenseCreateOrConnectWithoutEditedByInput[]
+  upsert?: Prisma.ExpenseUpsertWithWhereUniqueWithoutEditedByInput | Prisma.ExpenseUpsertWithWhereUniqueWithoutEditedByInput[]
+  createMany?: Prisma.ExpenseCreateManyEditedByInputEnvelope
+  set?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  disconnect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  delete?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  update?: Prisma.ExpenseUpdateWithWhereUniqueWithoutEditedByInput | Prisma.ExpenseUpdateWithWhereUniqueWithoutEditedByInput[]
+  updateMany?: Prisma.ExpenseUpdateManyWithWhereWithoutEditedByInput | Prisma.ExpenseUpdateManyWithWhereWithoutEditedByInput[]
+  deleteMany?: Prisma.ExpenseScalarWhereInput | Prisma.ExpenseScalarWhereInput[]
+}
+
 export type ExpenseUncheckedUpdateManyWithoutPaidByNestedInput = {
   create?: Prisma.XOR<Prisma.ExpenseCreateWithoutPaidByInput, Prisma.ExpenseUncheckedCreateWithoutPaidByInput> | Prisma.ExpenseCreateWithoutPaidByInput[] | Prisma.ExpenseUncheckedCreateWithoutPaidByInput[]
   connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutPaidByInput | Prisma.ExpenseCreateOrConnectWithoutPaidByInput[]
@@ -480,6 +591,34 @@ export type ExpenseUncheckedUpdateManyWithoutPaidByNestedInput = {
   connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
   update?: Prisma.ExpenseUpdateWithWhereUniqueWithoutPaidByInput | Prisma.ExpenseUpdateWithWhereUniqueWithoutPaidByInput[]
   updateMany?: Prisma.ExpenseUpdateManyWithWhereWithoutPaidByInput | Prisma.ExpenseUpdateManyWithWhereWithoutPaidByInput[]
+  deleteMany?: Prisma.ExpenseScalarWhereInput | Prisma.ExpenseScalarWhereInput[]
+}
+
+export type ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutCreatedByInput, Prisma.ExpenseUncheckedCreateWithoutCreatedByInput> | Prisma.ExpenseCreateWithoutCreatedByInput[] | Prisma.ExpenseUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutCreatedByInput | Prisma.ExpenseCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.ExpenseUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.ExpenseUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.ExpenseCreateManyCreatedByInputEnvelope
+  set?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  disconnect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  delete?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  update?: Prisma.ExpenseUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.ExpenseUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.ExpenseUpdateManyWithWhereWithoutCreatedByInput | Prisma.ExpenseUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.ExpenseScalarWhereInput | Prisma.ExpenseScalarWhereInput[]
+}
+
+export type ExpenseUncheckedUpdateManyWithoutEditedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutEditedByInput, Prisma.ExpenseUncheckedCreateWithoutEditedByInput> | Prisma.ExpenseCreateWithoutEditedByInput[] | Prisma.ExpenseUncheckedCreateWithoutEditedByInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutEditedByInput | Prisma.ExpenseCreateOrConnectWithoutEditedByInput[]
+  upsert?: Prisma.ExpenseUpsertWithWhereUniqueWithoutEditedByInput | Prisma.ExpenseUpsertWithWhereUniqueWithoutEditedByInput[]
+  createMany?: Prisma.ExpenseCreateManyEditedByInputEnvelope
+  set?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  disconnect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  delete?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  update?: Prisma.ExpenseUpdateWithWhereUniqueWithoutEditedByInput | Prisma.ExpenseUpdateWithWhereUniqueWithoutEditedByInput[]
+  updateMany?: Prisma.ExpenseUpdateManyWithWhereWithoutEditedByInput | Prisma.ExpenseUpdateManyWithWhereWithoutEditedByInput[]
   deleteMany?: Prisma.ExpenseScalarWhereInput | Prisma.ExpenseScalarWhereInput[]
 }
 
@@ -533,6 +672,20 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type ExpenseCreateNestedOneWithoutEditsInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutEditsInput, Prisma.ExpenseUncheckedCreateWithoutEditsInput>
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutEditsInput
+  connect?: Prisma.ExpenseWhereUniqueInput
+}
+
+export type ExpenseUpdateOneRequiredWithoutEditsNestedInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutEditsInput, Prisma.ExpenseUncheckedCreateWithoutEditsInput>
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutEditsInput
+  upsert?: Prisma.ExpenseUpsertWithoutEditsInput
+  connect?: Prisma.ExpenseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ExpenseUpdateToOneWithWhereWithoutEditsInput, Prisma.ExpenseUpdateWithoutEditsInput>, Prisma.ExpenseUncheckedUpdateWithoutEditsInput>
+}
+
 export type ExpenseCreateNestedOneWithoutSplitsInput = {
   create?: Prisma.XOR<Prisma.ExpenseCreateWithoutSplitsInput, Prisma.ExpenseUncheckedCreateWithoutSplitsInput>
   connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutSplitsInput
@@ -554,8 +707,11 @@ export type ExpenseCreateWithoutPaidByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   editedAt?: Date | string | null
+  createdBy?: Prisma.UserCreateNestedOneWithoutExpensesCreatedInput
+  editedBy?: Prisma.UserCreateNestedOneWithoutExpensesEditedInput
   group: Prisma.GroupCreateNestedOneWithoutExpensesInput
   splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditCreateNestedManyWithoutExpenseInput
 }
 
 export type ExpenseUncheckedCreateWithoutPaidByInput = {
@@ -566,7 +722,10 @@ export type ExpenseUncheckedCreateWithoutPaidByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   editedAt?: Date | string | null
+  createdById?: string | null
+  editedById?: string | null
   splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutExpenseInput
 }
 
 export type ExpenseCreateOrConnectWithoutPaidByInput = {
@@ -576,6 +735,82 @@ export type ExpenseCreateOrConnectWithoutPaidByInput = {
 
 export type ExpenseCreateManyPaidByInputEnvelope = {
   data: Prisma.ExpenseCreateManyPaidByInput | Prisma.ExpenseCreateManyPaidByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ExpenseCreateWithoutCreatedByInput = {
+  id?: string
+  description: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  editedAt?: Date | string | null
+  paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
+  editedBy?: Prisma.UserCreateNestedOneWithoutExpensesEditedInput
+  group: Prisma.GroupCreateNestedOneWithoutExpensesInput
+  splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditCreateNestedManyWithoutExpenseInput
+}
+
+export type ExpenseUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  description: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById: string
+  groupId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  editedAt?: Date | string | null
+  editedById?: string | null
+  splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutExpenseInput
+}
+
+export type ExpenseCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExpenseCreateWithoutCreatedByInput, Prisma.ExpenseUncheckedCreateWithoutCreatedByInput>
+}
+
+export type ExpenseCreateManyCreatedByInputEnvelope = {
+  data: Prisma.ExpenseCreateManyCreatedByInput | Prisma.ExpenseCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ExpenseCreateWithoutEditedByInput = {
+  id?: string
+  description: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  editedAt?: Date | string | null
+  paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutExpensesCreatedInput
+  group: Prisma.GroupCreateNestedOneWithoutExpensesInput
+  splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditCreateNestedManyWithoutExpenseInput
+}
+
+export type ExpenseUncheckedCreateWithoutEditedByInput = {
+  id?: string
+  description: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById: string
+  groupId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  editedAt?: Date | string | null
+  createdById?: string | null
+  splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutExpenseInput
+}
+
+export type ExpenseCreateOrConnectWithoutEditedByInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExpenseCreateWithoutEditedByInput, Prisma.ExpenseUncheckedCreateWithoutEditedByInput>
+}
+
+export type ExpenseCreateManyEditedByInputEnvelope = {
+  data: Prisma.ExpenseCreateManyEditedByInput | Prisma.ExpenseCreateManyEditedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -607,6 +842,40 @@ export type ExpenseScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   editedAt?: Prisma.DateTimeNullableFilter<"Expense"> | Date | string | null
+  createdById?: Prisma.StringNullableFilter<"Expense"> | string | null
+  editedById?: Prisma.StringNullableFilter<"Expense"> | string | null
+}
+
+export type ExpenseUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  update: Prisma.XOR<Prisma.ExpenseUpdateWithoutCreatedByInput, Prisma.ExpenseUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.ExpenseCreateWithoutCreatedByInput, Prisma.ExpenseUncheckedCreateWithoutCreatedByInput>
+}
+
+export type ExpenseUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  data: Prisma.XOR<Prisma.ExpenseUpdateWithoutCreatedByInput, Prisma.ExpenseUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type ExpenseUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.ExpenseScalarWhereInput
+  data: Prisma.XOR<Prisma.ExpenseUpdateManyMutationInput, Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type ExpenseUpsertWithWhereUniqueWithoutEditedByInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  update: Prisma.XOR<Prisma.ExpenseUpdateWithoutEditedByInput, Prisma.ExpenseUncheckedUpdateWithoutEditedByInput>
+  create: Prisma.XOR<Prisma.ExpenseCreateWithoutEditedByInput, Prisma.ExpenseUncheckedCreateWithoutEditedByInput>
+}
+
+export type ExpenseUpdateWithWhereUniqueWithoutEditedByInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  data: Prisma.XOR<Prisma.ExpenseUpdateWithoutEditedByInput, Prisma.ExpenseUncheckedUpdateWithoutEditedByInput>
+}
+
+export type ExpenseUpdateManyWithWhereWithoutEditedByInput = {
+  where: Prisma.ExpenseScalarWhereInput
+  data: Prisma.XOR<Prisma.ExpenseUpdateManyMutationInput, Prisma.ExpenseUncheckedUpdateManyWithoutEditedByInput>
 }
 
 export type ExpenseCreateWithoutGroupInput = {
@@ -617,7 +886,10 @@ export type ExpenseCreateWithoutGroupInput = {
   updatedAt?: Date | string
   editedAt?: Date | string | null
   paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutExpensesCreatedInput
+  editedBy?: Prisma.UserCreateNestedOneWithoutExpensesEditedInput
   splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditCreateNestedManyWithoutExpenseInput
 }
 
 export type ExpenseUncheckedCreateWithoutGroupInput = {
@@ -628,7 +900,10 @@ export type ExpenseUncheckedCreateWithoutGroupInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   editedAt?: Date | string | null
+  createdById?: string | null
+  editedById?: string | null
   splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
+  edits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutExpenseInput
 }
 
 export type ExpenseCreateOrConnectWithoutGroupInput = {
@@ -657,6 +932,78 @@ export type ExpenseUpdateManyWithWhereWithoutGroupInput = {
   data: Prisma.XOR<Prisma.ExpenseUpdateManyMutationInput, Prisma.ExpenseUncheckedUpdateManyWithoutGroupInput>
 }
 
+export type ExpenseCreateWithoutEditsInput = {
+  id?: string
+  description: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  editedAt?: Date | string | null
+  paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutExpensesCreatedInput
+  editedBy?: Prisma.UserCreateNestedOneWithoutExpensesEditedInput
+  group: Prisma.GroupCreateNestedOneWithoutExpensesInput
+  splits?: Prisma.ExpenseSplitCreateNestedManyWithoutExpenseInput
+}
+
+export type ExpenseUncheckedCreateWithoutEditsInput = {
+  id?: string
+  description: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById: string
+  groupId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  editedAt?: Date | string | null
+  createdById?: string | null
+  editedById?: string | null
+  splits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutExpenseInput
+}
+
+export type ExpenseCreateOrConnectWithoutEditsInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExpenseCreateWithoutEditsInput, Prisma.ExpenseUncheckedCreateWithoutEditsInput>
+}
+
+export type ExpenseUpsertWithoutEditsInput = {
+  update: Prisma.XOR<Prisma.ExpenseUpdateWithoutEditsInput, Prisma.ExpenseUncheckedUpdateWithoutEditsInput>
+  create: Prisma.XOR<Prisma.ExpenseCreateWithoutEditsInput, Prisma.ExpenseUncheckedCreateWithoutEditsInput>
+  where?: Prisma.ExpenseWhereInput
+}
+
+export type ExpenseUpdateToOneWithWhereWithoutEditsInput = {
+  where?: Prisma.ExpenseWhereInput
+  data: Prisma.XOR<Prisma.ExpenseUpdateWithoutEditsInput, Prisma.ExpenseUncheckedUpdateWithoutEditsInput>
+}
+
+export type ExpenseUpdateWithoutEditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutExpensesCreatedNestedInput
+  editedBy?: Prisma.UserUpdateOneWithoutExpensesEditedNestedInput
+  group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
+  splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
+}
+
+export type ExpenseUncheckedUpdateWithoutEditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById?: Prisma.StringFieldUpdateOperationsInput | string
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
+}
+
 export type ExpenseCreateWithoutSplitsInput = {
   id?: string
   description: string
@@ -665,7 +1012,10 @@ export type ExpenseCreateWithoutSplitsInput = {
   updatedAt?: Date | string
   editedAt?: Date | string | null
   paidBy: Prisma.UserCreateNestedOneWithoutExpensesPaidInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutExpensesCreatedInput
+  editedBy?: Prisma.UserCreateNestedOneWithoutExpensesEditedInput
   group: Prisma.GroupCreateNestedOneWithoutExpensesInput
+  edits?: Prisma.ExpenseEditCreateNestedManyWithoutExpenseInput
 }
 
 export type ExpenseUncheckedCreateWithoutSplitsInput = {
@@ -677,6 +1027,9 @@ export type ExpenseUncheckedCreateWithoutSplitsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   editedAt?: Date | string | null
+  createdById?: string | null
+  editedById?: string | null
+  edits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutExpenseInput
 }
 
 export type ExpenseCreateOrConnectWithoutSplitsInput = {
@@ -703,7 +1056,10 @@ export type ExpenseUpdateWithoutSplitsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutExpensesCreatedNestedInput
+  editedBy?: Prisma.UserUpdateOneWithoutExpensesEditedNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
+  edits?: Prisma.ExpenseEditUpdateManyWithoutExpenseNestedInput
 }
 
 export type ExpenseUncheckedUpdateWithoutSplitsInput = {
@@ -715,6 +1071,9 @@ export type ExpenseUncheckedUpdateWithoutSplitsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutExpenseNestedInput
 }
 
 export type ExpenseCreateManyPaidByInput = {
@@ -725,6 +1084,32 @@ export type ExpenseCreateManyPaidByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   editedAt?: Date | string | null
+  createdById?: string | null
+  editedById?: string | null
+}
+
+export type ExpenseCreateManyCreatedByInput = {
+  id?: string
+  description: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById: string
+  groupId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  editedAt?: Date | string | null
+  editedById?: string | null
+}
+
+export type ExpenseCreateManyEditedByInput = {
+  id?: string
+  description: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById: string
+  groupId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  editedAt?: Date | string | null
+  createdById?: string | null
 }
 
 export type ExpenseUpdateWithoutPaidByInput = {
@@ -734,8 +1119,11 @@ export type ExpenseUpdateWithoutPaidByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneWithoutExpensesCreatedNestedInput
+  editedBy?: Prisma.UserUpdateOneWithoutExpensesEditedNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
   splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUpdateManyWithoutExpenseNestedInput
 }
 
 export type ExpenseUncheckedUpdateWithoutPaidByInput = {
@@ -746,7 +1134,10 @@ export type ExpenseUncheckedUpdateWithoutPaidByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutExpenseNestedInput
 }
 
 export type ExpenseUncheckedUpdateManyWithoutPaidByInput = {
@@ -757,6 +1148,88 @@ export type ExpenseUncheckedUpdateManyWithoutPaidByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ExpenseUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
+  editedBy?: Prisma.UserUpdateOneWithoutExpensesEditedNestedInput
+  group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
+  splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUpdateManyWithoutExpenseNestedInput
+}
+
+export type ExpenseUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById?: Prisma.StringFieldUpdateOperationsInput | string
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutExpenseNestedInput
+}
+
+export type ExpenseUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById?: Prisma.StringFieldUpdateOperationsInput | string
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ExpenseUpdateWithoutEditedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutExpensesCreatedNestedInput
+  group?: Prisma.GroupUpdateOneRequiredWithoutExpensesNestedInput
+  splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUpdateManyWithoutExpenseNestedInput
+}
+
+export type ExpenseUncheckedUpdateWithoutEditedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById?: Prisma.StringFieldUpdateOperationsInput | string
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutExpenseNestedInput
+}
+
+export type ExpenseUncheckedUpdateManyWithoutEditedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidById?: Prisma.StringFieldUpdateOperationsInput | string
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ExpenseCreateManyGroupInput = {
@@ -767,6 +1240,8 @@ export type ExpenseCreateManyGroupInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   editedAt?: Date | string | null
+  createdById?: string | null
+  editedById?: string | null
 }
 
 export type ExpenseUpdateWithoutGroupInput = {
@@ -777,7 +1252,10 @@ export type ExpenseUpdateWithoutGroupInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidBy?: Prisma.UserUpdateOneRequiredWithoutExpensesPaidNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutExpensesCreatedNestedInput
+  editedBy?: Prisma.UserUpdateOneWithoutExpensesEditedNestedInput
   splits?: Prisma.ExpenseSplitUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUpdateManyWithoutExpenseNestedInput
 }
 
 export type ExpenseUncheckedUpdateWithoutGroupInput = {
@@ -788,7 +1266,10 @@ export type ExpenseUncheckedUpdateWithoutGroupInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   splits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutExpenseNestedInput
+  edits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutExpenseNestedInput
 }
 
 export type ExpenseUncheckedUpdateManyWithoutGroupInput = {
@@ -799,6 +1280,8 @@ export type ExpenseUncheckedUpdateManyWithoutGroupInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  editedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -808,10 +1291,12 @@ export type ExpenseUncheckedUpdateManyWithoutGroupInput = {
 
 export type ExpenseCountOutputType = {
   splits: number
+  edits: number
 }
 
 export type ExpenseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   splits?: boolean | ExpenseCountOutputTypeCountSplitsArgs
+  edits?: boolean | ExpenseCountOutputTypeCountEditsArgs
 }
 
 /**
@@ -831,6 +1316,13 @@ export type ExpenseCountOutputTypeCountSplitsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.ExpenseSplitWhereInput
 }
 
+/**
+ * ExpenseCountOutputType without action
+ */
+export type ExpenseCountOutputTypeCountEditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExpenseEditWhereInput
+}
+
 
 export type ExpenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -841,9 +1333,14 @@ export type ExpenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   editedAt?: boolean
+  createdById?: boolean
+  editedById?: boolean
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Expense$createdByArgs<ExtArgs>
+  editedBy?: boolean | Prisma.Expense$editedByArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   splits?: boolean | Prisma.Expense$splitsArgs<ExtArgs>
+  edits?: boolean | Prisma.Expense$editsArgs<ExtArgs>
   _count?: boolean | Prisma.ExpenseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["expense"]>
 
@@ -856,7 +1353,11 @@ export type ExpenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   editedAt?: boolean
+  createdById?: boolean
+  editedById?: boolean
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Expense$createdByArgs<ExtArgs>
+  editedBy?: boolean | Prisma.Expense$editedByArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["expense"]>
 
@@ -869,7 +1370,11 @@ export type ExpenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   editedAt?: boolean
+  createdById?: boolean
+  editedById?: boolean
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Expense$createdByArgs<ExtArgs>
+  editedBy?: boolean | Prisma.Expense$editedByArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["expense"]>
 
@@ -882,21 +1387,30 @@ export type ExpenseSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   editedAt?: boolean
+  createdById?: boolean
+  editedById?: boolean
 }
 
-export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "paidById" | "groupId" | "createdAt" | "updatedAt" | "editedAt", ExtArgs["result"]["expense"]>
+export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "paidById" | "groupId" | "createdAt" | "updatedAt" | "editedAt" | "createdById" | "editedById", ExtArgs["result"]["expense"]>
 export type ExpenseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Expense$createdByArgs<ExtArgs>
+  editedBy?: boolean | Prisma.Expense$editedByArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   splits?: boolean | Prisma.Expense$splitsArgs<ExtArgs>
+  edits?: boolean | Prisma.Expense$editsArgs<ExtArgs>
   _count?: boolean | Prisma.ExpenseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ExpenseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Expense$createdByArgs<ExtArgs>
+  editedBy?: boolean | Prisma.Expense$editedByArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }
 export type ExpenseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   paidBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Expense$createdByArgs<ExtArgs>
+  editedBy?: boolean | Prisma.Expense$editedByArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }
 
@@ -904,8 +1418,11 @@ export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Expense"
   objects: {
     paidBy: Prisma.$UserPayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
+    editedBy: Prisma.$UserPayload<ExtArgs> | null
     group: Prisma.$GroupPayload<ExtArgs>
     splits: Prisma.$ExpenseSplitPayload<ExtArgs>[]
+    edits: Prisma.$ExpenseEditPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -916,6 +1433,8 @@ export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     createdAt: Date
     updatedAt: Date
     editedAt: Date | null
+    createdById: string | null
+    editedById: string | null
   }, ExtArgs["result"]["expense"]>
   composites: {}
 }
@@ -1311,8 +1830,11 @@ readonly fields: ExpenseFieldRefs;
 export interface Prisma__ExpenseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   paidBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.Expense$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Expense$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  editedBy<T extends Prisma.Expense$editedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Expense$editedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   group<T extends Prisma.GroupDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupDefaultArgs<ExtArgs>>): Prisma.Prisma__GroupClient<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   splits<T extends Prisma.Expense$splitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Expense$splitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpenseSplitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  edits<T extends Prisma.Expense$editsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Expense$editsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpenseEditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1350,6 +1872,8 @@ export interface ExpenseFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Expense", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Expense", 'DateTime'>
   readonly editedAt: Prisma.FieldRef<"Expense", 'DateTime'>
+  readonly createdById: Prisma.FieldRef<"Expense", 'String'>
+  readonly editedById: Prisma.FieldRef<"Expense", 'String'>
 }
     
 
@@ -1751,6 +2275,44 @@ export type ExpenseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Expense.createdBy
+ */
+export type Expense$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Expense.editedBy
+ */
+export type Expense$editedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
  * Expense.splits
  */
 export type Expense$splitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1772,6 +2334,30 @@ export type Expense$splitsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ExpenseSplitScalarFieldEnum | Prisma.ExpenseSplitScalarFieldEnum[]
+}
+
+/**
+ * Expense.edits
+ */
+export type Expense$editsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExpenseEdit
+   */
+  select?: Prisma.ExpenseEditSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExpenseEdit
+   */
+  omit?: Prisma.ExpenseEditOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExpenseEditInclude<ExtArgs> | null
+  where?: Prisma.ExpenseEditWhereInput
+  orderBy?: Prisma.ExpenseEditOrderByWithRelationInput | Prisma.ExpenseEditOrderByWithRelationInput[]
+  cursor?: Prisma.ExpenseEditWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExpenseEditScalarFieldEnum | Prisma.ExpenseEditScalarFieldEnum[]
 }
 
 /**

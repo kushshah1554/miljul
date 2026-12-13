@@ -78,3 +78,8 @@ export function dateToInput(date: Date) {
 /** 3 → "March" in the browser's language */
 export const monthName = (month: number) =>
   new Date(2000, month - 1).toLocaleString(undefined, { month: "long" });
+
+/** "Edited by Sudeep · 14 Dec 2026, 14:05"; the name is left out for edits made before editors were tracked. */
+export function editedLabel(editedAt: string, editedBy: { name: string } | null) {
+  return `Edited${editedBy ? ` by ${editedBy.name}` : ""} · ${formatDateTime(editedAt)}`;
+}

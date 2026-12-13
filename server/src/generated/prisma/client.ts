@@ -62,6 +62,11 @@ export type GroupMember = Prisma.GroupMemberModel
  */
 export type Expense = Prisma.ExpenseModel
 /**
+ * Model ExpenseEdit
+ * 
+ */
+export type ExpenseEdit = Prisma.ExpenseEditModel
+/**
  * Model ExpenseSplit
  * 
  */

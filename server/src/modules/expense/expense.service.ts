@@ -38,8 +38,14 @@ const expenseDetailSelect = {
   createdAt: true,
   updatedAt: true,
   editedAt: true,
+  createdById: true,
   paidBy: { select: safeUserSelect },
+  editedBy: { select: safeUserSelect },
   splits: { select: splitSelect },
+  edits: {
+    select: { id: true, editedAt: true, changes: true, editedBy: { select: safeUserSelect } },
+    orderBy: { editedAt: "desc" },
+  },
 } as const satisfies Prisma.ExpenseSelect;
 
 // Lighter expense record for list views (no nested splits for brevity).
@@ -52,7 +58,9 @@ const expenseListSelect = {
   createdAt: true,
   updatedAt: true,
   editedAt: true,
+  createdById: true,
   paidBy: { select: safeUserSelect },
+  editedBy: { select: safeUserSelect },
   splits: { select: splitSelect },
 } as const satisfies Prisma.ExpenseSelect;
 
@@ -207,6 +215,7 @@ export async function createExpense(
         amount: toDecimal(input.amount),
         groupId,
         paidById: input.paidById,
+        createdById: authUserId,
         splits: {
           create: input.splits.map((s) => ({
             userId: s.userId,
@@ -286,8 +295,57 @@ export async function getExpenseById(
   return requireFound(expense, "Expense not found", 404);
 }
 
+/** One changed field in an expense edit, stored in ExpenseEdit.changes. */
+export type ExpenseChange = { field: "description" | "amount" | "payer" | "splits"; from?: string; to?: string };
+
 /**
- * Partially updates an expense.  Authorization: OWNER only.
+ * What an edit actually changes. Fields sent with their current value are not changes.
+ * Pure, exported for testing.
+ */
+export function diffExpense(
+  before: {
+    description: string;
+    amount: Prisma.Decimal;
+    paidBy: { id: string; name: string };
+    splits: Array<{ userId: string; amount: Prisma.Decimal }>;
+  },
+  input: UpdateExpenseInput,
+  newPayerName?: string,
+): ExpenseChange[] {
+  const changes: ExpenseChange[] = [];
+  if (input.description !== undefined && input.description !== before.description) {
+    changes.push({ field: "description", from: before.description, to: input.description });
+  }
+  if (input.amount !== undefined && !toDecimal(input.amount).equals(before.amount)) {
+    changes.push({ field: "amount", from: before.amount.toFixed(2), to: toDecimal(input.amount).toFixed(2) });
+  }
+  if (input.paidById !== undefined && input.paidById !== before.paidBy.id) {
+    changes.push({ field: "payer", from: before.paidBy.name, to: newPayerName });
+  }
+  if (input.splits) {
+    const old = new Map(before.splits.map((sp) => [sp.userId, sp.amount]));
+    const same =
+      input.splits.length === old.size &&
+      input.splits.every((sp) => old.get(sp.userId)?.equals(toDecimal(sp.amount)));
+    if (!same) changes.push({ field: "splits" });
+  }
+  return changes;
+}
+
+/** Only a group owner, the member who paid, or the member who added it may edit or delete an expense. */
+function assertCanManage(
+  role: GroupRole,
+  authUserId: string,
+  expense: { paidById: string; createdById: string | null },
+  action: "edit" | "delete",
+) {
+  if (role !== GroupRole.OWNER && expense.paidById !== authUserId && expense.createdById !== authUserId) {
+    throw new AppError(403, `Only owners, the person who paid, or the person who added it can ${action} this expense`);
+  }
+}
+
+/**
+ * Partially updates an expense.  Authorization: group OWNER, the expense's payer, or its creator.
  *
  * If `splits` are provided they completely replace the old splits and must
  * sum to the final expense amount.  If `amount` changes but `splits` are
@@ -305,21 +363,27 @@ export async function updateExpense(
   }
 
   return prisma.$transaction(async (tx) => {
-    // 1. Verify caller is a member and has OWNER role.
+    // 1. Verify caller is a member.
     const callerRole = await requireMember(tx, authUserId, groupId);
-    if (callerRole !== GroupRole.OWNER) {
-      throw new AppError(403, "Only owners can edit expenses");
-    }
 
     // 2. Verify the group is active.
     await assertGroupActive(tx, groupId);
 
-    // 3. Find the existing expense (must belong to this group).
+    // 3. Find the existing expense (must belong to this group); owner or payer only.
     const existingOrNull = await tx.expense.findFirst({
       where: { id: expenseId, groupId },
-      select: { id: true, amount: true, splits: { select: { userId: true, amount: true } } },
+      select: {
+        id: true,
+        description: true,
+        amount: true,
+        paidById: true,
+        createdById: true,
+        paidBy: { select: { id: true, name: true } },
+        splits: { select: { userId: true, amount: true } },
+      },
     });
     const existing = requireFound(existingOrNull, "Expense not found", 404);
+    assertCanManage(callerRole, authUserId, existing, "edit");
 
     // 4. Determine the final amount (input or existing).
     const finalAmount = input.amount ?? existing.amount.toFixed(2);
@@ -343,18 +407,27 @@ export async function updateExpense(
     }
 
     // 7. If paidById is being changed, verify the new payer is a member.
+    let newPayerName: string | undefined;
     if (input.paidById !== undefined) {
       const payerMembership = await tx.groupMember.findUnique({
         where: { userId_groupId: { userId: input.paidById, groupId } },
-        select: { userId: true },
+        select: { userId: true, user: { select: { name: true } } },
       });
       if (!payerMembership) {
         throw new AppError(400, "Payer is not a member of this group");
       }
+      newPayerName = payerMembership.user.name;
     }
 
-    // 8. Build the scalar update payload.
-    const data: Prisma.ExpenseUpdateInput = { editedAt: new Date() };
+    // 8. Build the scalar update payload. Only a real change counts as an edit and is added to the history.
+    const changes = diffExpense(existing, input, newPayerName);
+    const data: Prisma.ExpenseUpdateInput = {};
+    if (changes.length > 0) {
+      const editedAt = new Date();
+      data.editedAt = editedAt;
+      data.editedBy = { connect: { id: authUserId } };
+      data.edits = { create: { editedById: authUserId, editedAt, changes } };
+    }
     if (input.description !== undefined) data.description = input.description;
     if (input.amount !== undefined) data.amount = toDecimal(input.amount);
     if (input.paidById !== undefined) data.paidBy = { connect: { id: input.paidById } };
@@ -384,7 +457,7 @@ export async function updateExpense(
 
 /**
  * Deletes an expense (and its splits, via cascade).
- * Authorization: OWNER only.
+ * Authorization: group OWNER, the expense's payer, or its creator.
  */
 export async function deleteExpense(
   authUserId: string,
@@ -392,21 +465,18 @@ export async function deleteExpense(
   expenseId: string,
 ): Promise<void> {
   return prisma.$transaction(async (tx) => {
-    // 1. Verify caller is a member and has OWNER role.
+    // 1. Verify caller is a member.
     const callerRole = await requireMember(tx, authUserId, groupId);
-    if (callerRole !== GroupRole.OWNER) {
-      throw new AppError(403, "Only owners can delete expenses");
-    }
 
     // 2. Verify the group is active.
     await assertGroupActive(tx, groupId);
 
-    // 3. Verify the expense belongs to this group.
+    // 3. Verify the expense belongs to this group; owner or payer only.
     const expense = await tx.expense.findFirst({
       where: { id: expenseId, groupId },
-      select: { id: true },
+      select: { id: true, paidById: true, createdById: true },
     });
-    requireFound(expense, "Expense not found", 404);
+    assertCanManage(callerRole, authUserId, requireFound(expense, "Expense not found", 404), "delete");
 
     // 4. Delete the expense; ExpenseSplit rows are removed by ON DELETE CASCADE.
     await tx.expense.delete({ where: { id: expenseId } });

@@ -14,10 +14,11 @@ import { ExpenseFormSheet } from "@/components/expense/ExpenseFormSheet";
 
 import type { ListExpensesQuery } from "@/features/expense/expense.api";
 import { useExpenses, useMyExpenses } from "@/features/expense/useExpenses";
+import { useAuthStore } from "@/features/auth/authStore";
 import { isOwner } from "@/lib/roles";
 import type { ExpenseDetail } from "@/lib/types";
 import { rupees } from "@/lib/money";
-import { formatDateTime } from "@/lib/time";
+import { editedLabel } from "@/lib/time";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
 type Scope = "all" | "mine";
@@ -39,6 +40,7 @@ function dateRange(from: string, to: string): ListExpensesQuery {
 
 export default function GroupExpensesPage() {
   const group = useCurrentGroup();
+  const me = useAuthStore((s) => s.user?.id ?? "");
   const [scope, setScope] = useState<Scope>("all");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -115,7 +117,7 @@ export default function GroupExpensesPage() {
       <ExpenseDetailSheet
         groupId={group.id}
         expenseId={viewingId}
-        canManage={isOwner(group.role) && !group.isArchived}
+        canManage={(e) => !group.isArchived && (isOwner(group.role) || e.paidById === me || e.createdById === me)}
         onClose={() => setViewingId(null)}
         onEdit={(expense) => {
           setViewingId(null);
@@ -187,7 +189,7 @@ function ExpenseList({
                 <div className="flex min-w-0 items-center gap-2">
                   <p className="truncate text-sm font-semibold">{expense.description}</p>
                   {expense.editedAt && (
-                    <Pill title={`Edited ${formatDateTime(expense.editedAt)}`}>Edited</Pill>
+                    <Pill title={editedLabel(expense.editedAt, expense.editedBy)}>Edited</Pill>
                   )}
                 </div>
                 <p className="truncate text-xs text-muted-foreground">

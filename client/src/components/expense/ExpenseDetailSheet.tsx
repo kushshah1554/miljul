@@ -15,10 +15,10 @@ import {
 
 import { useDeleteExpense, useExpense } from "@/features/expense/useExpenses";
 import { rupees } from "@/lib/money";
-import { formatDateTime } from "@/lib/time";
-import type { ExpenseDetail } from "@/lib/types";
+import { editedLabel, formatDateTime } from "@/lib/time";
+import type { ExpenseChange, ExpenseDetail } from "@/lib/types";
 
-/** Read-only view of one expense; owners of an active group also get Edit / Delete. */
+/** Read-only view of one expense; in an active group its payer, its creator and group owners also get Edit / Delete. */
 export function ExpenseDetailSheet({
   groupId,
   expenseId,
@@ -28,7 +28,8 @@ export function ExpenseDetailSheet({
 }: {
   groupId: string;
   expenseId: string | null;
-  canManage: boolean;
+  /** Whether the caller may edit or delete this expense (group owner, its payer or its creator, active group). */
+  canManage: (expense: ExpenseDetail) => boolean;
   onClose: () => void;
   onEdit: (expense: ExpenseDetail) => void;
 }) {
@@ -58,7 +59,8 @@ function ExpenseDetailBody({
 }: {
   groupId: string;
   expenseId: string;
-  canManage: boolean;
+  /** Whether the caller may edit or delete this expense (group owner, its payer or its creator, active group). */
+  canManage: (expense: ExpenseDetail) => boolean;
   onClose: () => void;
   onEdit: (expense: ExpenseDetail) => void;
 }) {
@@ -88,7 +90,6 @@ function ExpenseDetailBody({
             <>
               <UserAvatar user={expense.paidBy} className="size-6" fallbackClassName="bg-card text-xs" />
               {`Paid by ${expense.paidBy.name} on ${new Date(expense.createdAt).toLocaleDateString()}`}
-              {expense.editedAt && ` · Edited ${formatDateTime(expense.editedAt)}`}
             </>
           ) : (
             "Loading…"
@@ -120,11 +121,40 @@ function ExpenseDetailBody({
                 ))}
               </ul>
             </div>
+            {expense.editedAt && (
+              <div className="space-y-2">
+                <h3 className="text-sm font-medium">Edit history</h3>
+                <ul className="space-y-1 rounded-2xl bg-card p-1.5">
+                  {expense.edits?.map((edit) => (
+                    <li key={edit.id} className="flex gap-3 rounded-xl bg-background px-3 py-2.5">
+                      <UserAvatar user={edit.editedBy} className="size-8" fallbackClassName="bg-card" />
+                      <div className="min-w-0 text-sm">
+                        <p>
+                          <span className="font-medium">{edit.editedBy.name}</span>{" "}
+                          <span className="text-muted-foreground">· {formatDateTime(edit.editedAt)}</span>
+                        </p>
+                        <ul className="text-muted-foreground">
+                          {edit.changes.map((c) => (
+                            <li key={c.field} className="break-words">{describeChange(c)}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </li>
+                  ))}
+                  {/* edits made before the history was kept */}
+                  {expense.edits?.length === 0 && (
+                    <li className="rounded-xl bg-background px-3 py-2.5 text-sm text-muted-foreground">
+                      {editedLabel(expense.editedAt, expense.editedBy)}
+                    </li>
+                  )}
+                </ul>
+              </div>
+            )}
           </>
         )}
       </div>
 
-      {expense && canManage && (
+      {expense && canManage(expense) && (
         <SheetFooter>
           <Button variant="outline" onClick={() => onEdit(expense)}>
             <Pencil /> Edit
@@ -136,4 +166,18 @@ function ExpenseDetailBody({
       )}
     </>
   );
+}
+
+/** "Amount रु 100.00 → रु 120.50" */
+function describeChange(c: ExpenseChange) {
+  switch (c.field) {
+    case "description":
+      return `Description "${c.from}" → "${c.to}"`;
+    case "amount":
+      return `Amount ${rupees(c.from ?? "0")} → ${rupees(c.to ?? "0")}`;
+    case "payer":
+      return `Paid by ${c.from} → ${c.to}`;
+    case "splits":
+      return "Split changed";
+  }
 }

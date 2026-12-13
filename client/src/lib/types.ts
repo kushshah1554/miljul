@@ -58,6 +58,21 @@ export type GroupMemberRecord = {
 };
 
 /** Split record embedded in an expense */
+/** One changed field of an expense edit; amounts are decimal strings, payer values are names */
+export type ExpenseChange = {
+  field: "description" | "amount" | "payer" | "splits";
+  from?: string;
+  to?: string;
+};
+
+/** One entry of an expense's edit history */
+export type ExpenseEdit = {
+  id: string;
+  editedAt: string; // ISO date string
+  editedBy: MemberUser;
+  changes: ExpenseChange[];
+};
+
 export type ExpenseSplit = {
   id: string;
   userId: string;
@@ -78,7 +93,13 @@ export type ExpenseDetail = {
   updatedAt: string; // ISO date string
   /** ISO date of the last edit; null = never edited */
   editedAt: string | null;
+  /** Who added it; null for expenses created before this was tracked */
+  createdById: string | null;
   paidBy: MemberUser;
+  /** Who made the latest edit; null if never edited (or edited before this was tracked) */
+  editedBy: MemberUser | null;
+  /** Edit history, newest first; only on the single-expense (detail) responses */
+  edits?: ExpenseEdit[];
   splits: ExpenseSplit[];
 };
 

@@ -30,7 +30,10 @@ model User {
 
   groupsCreated    Group[]        @relation("GroupCreator")
   groupMemberships GroupMember[]
-  expensesPaid     Expense[]
+  expensesPaid     Expense[]      @relation("ExpensePayer")
+  expensesCreated  Expense[]      @relation("ExpenseCreator")
+  expensesEdited   Expense[]      @relation("ExpenseEditor")
+  expenseEdits     ExpenseEdit[]
   expenseSplits    ExpenseSplit[]
 
   choresCreated          Chore[]            @relation("ChoreCreator")
@@ -106,25 +109,51 @@ model GroupMember {
 }
 
 model Expense {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   description String
-  amount      Decimal  @db.Decimal(12, 2)
+  amount      Decimal   @db.Decimal(12, 2)
   paidById    String
   groupId     String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
   // Set only by an edit; null = never edited. Shown as "Edited" in the app.
   editedAt    DateTime?
+  // Who added it; null on expenses created before this was tracked.
+  createdById String?
+  // Who made the latest edit; null = never edited, or edited before this was tracked.
+  editedById  String?
 
-  paidBy User @relation(fields: [paidById], references: [id], onDelete: Restrict)
+  paidBy    User  @relation("ExpensePayer", fields: [paidById], references: [id], onDelete: Restrict)
+  createdBy User? @relation("ExpenseCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  editedBy  User? @relation("ExpenseEditor", fields: [editedById], references: [id], onDelete: Restrict)
 
   group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
 
   splits ExpenseSplit[]
+  edits  ExpenseEdit[]
 
   @@index([groupId, createdAt])
   @@index([paidById])
+  @@index([createdById])
+  @@index([editedById])
   @@map("expenses")
+}
+
+// One row per edit of an expense, kept as its history.
+model ExpenseEdit {
+  id         String   @id @default(cuid())
+  expenseId  String
+  editedById String
+  editedAt   DateTime @default(now())
+  // What changed: [{ field: "description" | "amount" | "payer" | "splits", from?, to? }]
+  changes    Json
+
+  expense  Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  editedBy User    @relation(fields: [editedById], references: [id], onDelete: Restrict)
+
+  @@index([expenseId, editedAt])
+  @@index([editedById])
+  @@map("expense_edits")
 }
 
 model ExpenseSplit {

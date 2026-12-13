@@ -113,6 +113,8 @@ describe("createExpense", () => {
 
     expect(prismaMock.$transaction).toHaveBeenCalledTimes(1);
     expect(prismaMock.expense.create).toHaveBeenCalledTimes(1);
+    // The caller is recorded as the creator, so they can edit it later.
+    expect(prismaMock.expense.create.mock.calls[0]![0].data.createdById).toBe(OWNER_ID);
     expect(result.id).toBe(EXPENSE_ID);
     expect(result.description).toBe("Groceries");
   });
@@ -346,14 +348,29 @@ describe("updateExpense", () => {
     expect(result.description).toBe("Updated desc");
     // An edit stamps editedAt so members can see it was changed.
     expect(prismaMock.expense.update.mock.calls[0]![0].data.editedAt).toBeInstanceOf(Date);
+    expect(prismaMock.expense.update.mock.calls[0]![0].data.editedBy).toEqual({ connect: { id: OWNER_ID } });
+    expect(prismaMock.expense.update.mock.calls[0]![0].data.edits).toEqual({
+      create: {
+        editedById: OWNER_ID,
+        editedAt: expect.any(Date),
+        changes: [expect.objectContaining({ field: "description", to: "Updated desc" })],
+      },
+    });
     // Splits should NOT be touched when not in input.
     expect(prismaMock.expenseSplit.deleteMany).not.toHaveBeenCalled();
   });
 
-  it("forbids a plain MEMBER from updating (403)", async () => {
+  it("forbids a MEMBER who neither paid nor added it from updating (403)", async () => {
     useTransactionPassthrough();
     prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.MEMBER });
     prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
+    prismaMock.expense.findFirst.mockResolvedValue({
+      id: EXPENSE_ID,
+      amount: new Prisma.Decimal("100.00"),
+      paidById: OWNER_ID,
+      createdById: OWNER_ID,
+      splits: [],
+    });
 
     const error = await catchError(
       expenseService.updateExpense(MEMBER_ID, GROUP_ID, EXPENSE_ID, {
@@ -364,6 +381,41 @@ describe("updateExpense", () => {
     expect(error).toBeInstanceOf(AppError);
     expect(error.statusCode).toBe(403);
     expect(prismaMock.expense.update).not.toHaveBeenCalled();
+  });
+
+  it("allows the MEMBER who added the expense to update it, even if someone else paid", async () => {
+    useTransactionPassthrough();
+    prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.MEMBER });
+    prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
+    prismaMock.expense.findFirst.mockResolvedValue({
+      id: EXPENSE_ID,
+      amount: new Prisma.Decimal("100.00"),
+      paidById: OWNER_ID,
+      createdById: MEMBER_ID,
+      splits: [],
+    });
+    prismaMock.expense.update.mockResolvedValue(makeExpenseRow({ description: "Fixed" }));
+
+    const result = await expenseService.updateExpense(MEMBER_ID, GROUP_ID, EXPENSE_ID, { description: "Fixed" });
+
+    expect(result.description).toBe("Fixed");
+  });
+
+  it("allows the MEMBER who paid to update their own expense", async () => {
+    useTransactionPassthrough();
+    prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.MEMBER });
+    prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
+    prismaMock.expense.findFirst.mockResolvedValue({
+      id: EXPENSE_ID,
+      amount: new Prisma.Decimal("100.00"),
+      paidById: MEMBER_ID,
+      splits: [],
+    });
+    prismaMock.expense.update.mockResolvedValue(makeExpenseRow({ description: "Fixed typo" }));
+
+    const result = await expenseService.updateExpense(MEMBER_ID, GROUP_ID, EXPENSE_ID, { description: "Fixed typo" });
+
+    expect(result.description).toBe("Fixed typo");
   });
 
   it("rejects when amount changes but splits are omitted and amounts differ (400)", async () => {
@@ -473,10 +525,11 @@ describe("deleteExpense", () => {
     });
   });
 
-  it("forbids a MEMBER from deleting (403)", async () => {
+  it("forbids a MEMBER who neither paid nor added it from deleting (403)", async () => {
     useTransactionPassthrough();
     prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.MEMBER });
     prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
+    prismaMock.expense.findFirst.mockResolvedValue({ id: EXPENSE_ID, paidById: OWNER_ID, createdById: OWNER_ID });
 
     const error = await catchError(
       expenseService.deleteExpense(MEMBER_ID, GROUP_ID, EXPENSE_ID),
@@ -485,6 +538,28 @@ describe("deleteExpense", () => {
     expect(error).toBeInstanceOf(AppError);
     expect(error.statusCode).toBe(403);
     expect(prismaMock.expense.delete).not.toHaveBeenCalled();
+  });
+
+  it("allows the MEMBER who added the expense to delete it, even if someone else paid", async () => {
+    useTransactionPassthrough();
+    prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.MEMBER });
+    prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
+    prismaMock.expense.findFirst.mockResolvedValue({ id: EXPENSE_ID, paidById: OWNER_ID, createdById: MEMBER_ID });
+
+    await expenseService.deleteExpense(MEMBER_ID, GROUP_ID, EXPENSE_ID);
+
+    expect(prismaMock.expense.delete).toHaveBeenCalledWith({ where: { id: EXPENSE_ID } });
+  });
+
+  it("allows the MEMBER who paid to delete their own expense", async () => {
+    useTransactionPassthrough();
+    prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.MEMBER });
+    prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
+    prismaMock.expense.findFirst.mockResolvedValue({ id: EXPENSE_ID, paidById: MEMBER_ID });
+
+    await expenseService.deleteExpense(MEMBER_ID, GROUP_ID, EXPENSE_ID);
+
+    expect(prismaMock.expense.delete).toHaveBeenCalledWith({ where: { id: EXPENSE_ID } });
   });
 
   it("returns 404 when expense does not belong to the group", async () => {
@@ -683,5 +758,76 @@ d("listExpensesQuerySchema", () => {
       to: "2026-12-31",
     });
     ex(result.success).toBe(true);
+  });
+});
+
+// ─── diffExpense (pure) ───────────────────────────────────────────────────────
+
+describe("diffExpense", () => {
+  const before = {
+    description: "Groceries",
+    amount: new Prisma.Decimal("100.00"),
+    paidBy: { id: OWNER_ID, name: "Owner" },
+    splits: [
+      { userId: OWNER_ID, amount: new Prisma.Decimal("50.00") },
+      { userId: MEMBER_ID, amount: new Prisma.Decimal("50.00") },
+    ],
+  };
+
+  it("records old and new values of description, amount and payer", () => {
+    const changes = expenseService.diffExpense(
+      before,
+      {
+        description: "Veg",
+        amount: "120.5",
+        paidById: MEMBER_ID,
+        splits: [
+          { userId: OWNER_ID, amount: "60.25" },
+          { userId: MEMBER_ID, amount: "60.25" },
+        ],
+      },
+      "Member",
+    );
+    expect(changes).toEqual([
+      { field: "description", from: "Groceries", to: "Veg" },
+      { field: "amount", from: "100.00", to: "120.50" },
+      { field: "payer", from: "Owner", to: "Member" },
+      { field: "splits" },
+    ]);
+  });
+
+  it("ignores fields sent with their current value", () => {
+    const changes = expenseService.diffExpense(before, {
+      description: "Groceries",
+      amount: "100",
+      paidById: OWNER_ID,
+      splits: [
+        { userId: MEMBER_ID, amount: "50" },
+        { userId: OWNER_ID, amount: "50.00" },
+      ],
+    });
+    expect(changes).toEqual([]);
+  });
+});
+
+describe("updateExpense without real changes", () => {
+  it("does not mark the expense edited or add history", async () => {
+    useTransactionPassthrough();
+    prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.OWNER });
+    prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
+    prismaMock.expense.findFirst.mockResolvedValue({
+      id: EXPENSE_ID,
+      description: "Groceries",
+      amount: new Prisma.Decimal("100.00"),
+      paidById: OWNER_ID,
+      createdById: OWNER_ID,
+      paidBy: { id: OWNER_ID, name: "Owner" },
+      splits: [],
+    });
+    prismaMock.expense.update.mockResolvedValue(makeExpenseRow());
+
+    await expenseService.updateExpense(OWNER_ID, GROUP_ID, EXPENSE_ID, { description: "Groceries" });
+
+    expect(prismaMock.expense.update.mock.calls[0]![0].data).toEqual({ description: "Groceries" });
   });
 });

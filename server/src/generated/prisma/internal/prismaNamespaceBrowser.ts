@@ -55,6 +55,7 @@ export const ModelName = {
   Group: 'Group',
   GroupMember: 'GroupMember',
   Expense: 'Expense',
+  ExpenseEdit: 'ExpenseEdit',
   ExpenseSplit: 'ExpenseSplit',
   Chore: 'Chore',
   ChoreParticipant: 'ChoreParticipant',
@@ -137,10 +138,23 @@ export const ExpenseScalarFieldEnum = {
   groupId: 'groupId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  editedAt: 'editedAt'
+  editedAt: 'editedAt',
+  createdById: 'createdById',
+  editedById: 'editedById'
 } as const
 
 export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]
+
+
+export const ExpenseEditScalarFieldEnum = {
+  id: 'id',
+  expenseId: 'expenseId',
+  editedById: 'editedById',
+  editedAt: 'editedAt',
+  changes: 'changes'
+} as const
+
+export type ExpenseEditScalarFieldEnum = (typeof ExpenseEditScalarFieldEnum)[keyof typeof ExpenseEditScalarFieldEnum]
 
 
 export const ExpenseSplitScalarFieldEnum = {
