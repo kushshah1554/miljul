@@ -18,6 +18,8 @@ const { prismaMock, debtsMock, assertGroupActiveMock } = vi.hoisted(() => ({
       create: vi.fn(),
       update: vi.fn(),
       findFirst: vi.fn(),
+      findMany: vi.fn(),
+      count: vi.fn(),
     },
   },
   debtsMock: vi.fn(),
@@ -199,5 +201,17 @@ describe("deleteSettlement", () => {
     const err = await catchError(settlementService.deleteSettlement(SITA, GROUP_ID, SETTLEMENT_ID));
     expect(err.statusCode).toBe(403);
     expect(prismaMock.settlement.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("listSettlements", () => {
+  it("filters to settlements the chosen member paid or received", async () => {
+    prismaMock.settlement.findMany.mockResolvedValue([]);
+    prismaMock.settlement.count.mockResolvedValue(0);
+    await settlementService.listSettlements(RAM, GROUP_ID, { page: 1, limit: 8, deleted: false, userId: SITA });
+    expect(prismaMock.settlement.findMany.mock.calls[0]![0].where).toMatchObject({
+      groupId: GROUP_ID,
+      OR: [{ fromUserId: SITA }, { toUserId: SITA }],
+    });
   });
 });

@@ -28,6 +28,8 @@ export const createSettlementSchema = z
 export const listSettlementsQuerySchema = z.object({
   ...paginationQueryShape,
   status: z.enum(["PENDING", "CONFIRMED", "REJECTED"]).optional(),
+  // only settlements this member paid or received
+  userId: userIdSchema.optional(),
   // "true" = only deleted settlements (read-only audit trail)
   deleted: z
     .enum(["true", "false"])

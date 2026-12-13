@@ -183,6 +183,7 @@ export async function listSettlements(authUserId: string, groupId: string, query
     groupId,
     deletedAt: query.deleted ? { not: null } : null,
     ...(query.status && { status: query.status }),
+    ...(query.userId && { OR: [{ fromUserId: query.userId }, { toUserId: query.userId }] }),
   };
   const [settlements, total] = await Promise.all([
     prisma.settlement.findMany({

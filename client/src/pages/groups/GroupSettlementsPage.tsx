@@ -53,11 +53,12 @@ export default function GroupSettlementsPage() {
   const [settling, setSettling] = useState<Debt | null>(null);
   const [tab, setTab] = useState<Tab | null>(null);
   const [statusFilter, setStatusFilter] = useState<SettlementStatus | undefined>(undefined);
+  const [memberFilter, setMemberFilter] = useState<string | undefined>(undefined);
 
   const balances = useGroupBalances(group.id);
   // shortcut: assumes ≤100 pending payments per group (server max page size); paginate if that ever grows.
   const pending = useSettlements(group.id, { status: "PENDING", limit: 100 });
-  const history = useSettlements(group.id, { page, limit: PAGE_SIZE, status: statusFilter });
+  const history = useSettlements(group.id, { page, limit: PAGE_SIZE, status: statusFilter, userId: memberFilter });
   const [deletedPage, setDeletedPage] = useState(1);
   const deleted = useSettlements(group.id, { page: deletedPage, limit: PAGE_SIZE, deleted: true });
 
@@ -190,7 +191,27 @@ export default function GroupSettlementsPage() {
         </TabsContent>
 
         <TabsContent value="history" className="surface space-y-3">
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <Label htmlFor="settlement-member" className="whitespace-nowrap">Member</Label>
+            <Select
+              value={memberFilter ?? "all"}
+              onValueChange={(v) => {
+                setMemberFilter(v === "all" ? undefined : v);
+                setPage(1); // a new filter may have fewer pages
+              }}
+            >
+              <SelectTrigger id="settlement-member" className="w-48">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Everyone</SelectItem>
+                {balances.data?.balances.map((b) => (
+                  <SelectItem key={b.userId} value={b.userId}>
+                    {b.userId === me ? `${b.name} (you)` : b.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <Label htmlFor="settlement-status" className="whitespace-nowrap">Status</Label>
             <Select
               value={statusFilter ?? "all"}
@@ -216,7 +237,11 @@ export default function GroupSettlementsPage() {
           {history.isError && <p className="text-sm text-destructive">{history.error.message}</p>}
           {history.data?.settlements.length === 0 && (
             <p className="text-sm text-muted-foreground">
-              {statusFilter ? `No ${STATUS[statusFilter][0].toLowerCase()} settlements.` : "No settlements yet."}
+              {memberFilter
+                ? "No settlements match these filters."
+                : statusFilter
+                  ? `No ${STATUS[statusFilter][0].toLowerCase()} settlements.`
+                  : "No settlements yet."}
             </p>
           )}
           <ul className="divide-y divide-border">

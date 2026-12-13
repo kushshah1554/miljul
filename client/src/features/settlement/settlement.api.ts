@@ -13,6 +13,8 @@ export interface ListSettlementsQuery {
   page?: number;
   limit?: number;
   status?: SettlementStatus;
+  /** only settlements this member paid or received */
+  userId?: string;
   /** true = only deleted settlements (read-only) */
   deleted?: boolean;
 }

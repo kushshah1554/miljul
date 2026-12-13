@@ -1,6 +1,8 @@
 import { useState } from "react";
 
 import { PersonPair } from "@/components/settlement/PersonPair";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { UserAvatar } from "@/components/ui/user-avatar";
@@ -26,12 +28,17 @@ const TABS: Array<{ value: Tab; label: string }> = [
 export default function GroupBalancesPage() {
   const group = useCurrentGroup();
   const [tab, setTab] = useState<Tab>("suggested");
+  const [member, setMember] = useState("all");
   const myUserId = useAuthStore((s) => s.user?.id ?? "");
   const mine = useMyBalance(group.id);
   const all = useGroupBalances(group.id);
 
   const net = mine.data ? Number(mine.data.netBalance) : 0;
   const pictures = new Map(all.data?.balances.map((b) => [b.userId, b.profileUrl]));
+  const debts = (all.data?.suggestedSettlements ?? []).filter(
+    (s) => member === "all" || s.fromUserId === member || s.toUserId === member,
+  );
+  const memberName = member === myUserId ? "You are" : `${all.data?.balances.find((b) => b.userId === member)?.name ?? "This member"} is`;
 
   return (
     <>
@@ -58,11 +65,31 @@ export default function GroupBalancesPage() {
         <TabsContent value="suggested" className="surface space-y-3">
           {all.isPending && <Skeleton className="h-12 w-full" />}
           {all.isError && <p className="text-sm text-destructive">{all.error.message}</p>}
-          {all.data?.suggestedSettlements.length === 0 && (
-            <p className="text-sm text-muted-foreground">Everyone is settled up.</p>
+          {all.data && (
+            <div className="flex items-center justify-end gap-3">
+              <Label htmlFor="debt-member" className="whitespace-nowrap">Member</Label>
+              <Select value={member} onValueChange={setMember}>
+                <SelectTrigger id="debt-member" className="w-48">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Everyone</SelectItem>
+                  {all.data.balances.map((b) => (
+                    <SelectItem key={b.userId} value={b.userId}>
+                      {b.userId === myUserId ? `${b.name} (you)` : b.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+          {all.data && debts.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              {member === "all" ? "Everyone is settled up." : `${memberName} settled up with everyone.`}
+            </p>
           )}
           <ul className="divide-y divide-border">
-            {all.data?.suggestedSettlements.map((s) => (
+            {debts.map((s) => (
               <li key={`${s.fromUserId}-${s.toUserId}`} className="flex items-center gap-2 rounded-2xl px-3 py-3 text-sm hover:bg-background/60">
                 <PersonPair
                   from={{ id: s.fromUserId, name: s.fromName, profileUrl: pictures.get(s.fromUserId) ?? null }}
