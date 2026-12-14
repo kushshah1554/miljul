@@ -220,18 +220,16 @@ export async function catchUpGroup(tx: Tx, groupId: string, timezone: string, no
 }
 
 /**
- * Group archive: like archiving each chore, but statuses are kept. Open
- * turns of every non-archived chore (paused ones too) are waived and the
+ * Group archive: like archiving each chore, but statuses are kept. PENDING
+ * turns of every non-archived chore (paused ones too) are waived (SUBMITTED
+ * ones are kept, to be reviewed after a restore) and the
  * open cycle ends, so a group restore starts fresh from the original queue.
  * Call catchUpGroup first so turns that ended before the archive keep their fines.
  */
 export async function resetChoresForGroupArchive(tx: Tx, groupId: string, userId: string, now: Date) {
   const chore = { groupId, status: { not: ChoreStatus.ARCHIVED } };
   await tx.choreAssignment.updateMany({
-    where: {
-      chore,
-      status: { in: [ChoreAssignmentStatus.PENDING, ChoreAssignmentStatus.SUBMITTED] },
-    },
+    where: { chore, status: ChoreAssignmentStatus.PENDING },
     data: {
       status: ChoreAssignmentStatus.WAIVED,
       closedById: userId,

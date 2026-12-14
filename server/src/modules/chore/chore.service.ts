@@ -203,7 +203,7 @@ export function updateChore(
 /**
  * Archives a chore: blocks all mutations (edit, participants, checklist, skip,
  * swap, pause). Cannot archive a PAUSED chore — owner must resume it first.
- * Open assignments are closed and the open cycle ends, so a restore starts
+ * PENDING turns are waived (SUBMITTED ones are kept for review) and the open cycle ends, so a restore starts
  * fresh from the original queue.
  */
 export function archiveChore(
@@ -224,11 +224,9 @@ export function archiveChore(
     }
 
     // withChores already fined overdue turns through catchUpGroup; those fines stay.
+    // Only unstarted work is waived: SUBMITTED turns keep their record and stay reviewable.
     await tx.choreAssignment.updateMany({
-      where: {
-        choreId,
-        status: { in: [ChoreAssignmentStatus.PENDING, ChoreAssignmentStatus.SUBMITTED] },
-      },
+      where: { choreId, status: ChoreAssignmentStatus.PENDING },
       data: {
         status: ChoreAssignmentStatus.WAIVED,
         closedById: userId,

@@ -67,11 +67,15 @@ describe("archiveChore", () => {
     expect(tx.choreAssignment.updateMany).not.toHaveBeenCalled();
   });
 
-  it("waives open turns with the owner's reason, ends the cycle and adds no fine", async () => {
+  it("waives pending turns only with the owner's reason, ends the cycle and adds no fine", async () => {
     tx.chore.findFirst.mockResolvedValue(choreRow(ChoreStatus.ACTIVE));
 
     await archiveChore("owner", "group", "chore", { reason: "Bought a dishwasher" });
 
+    expect(tx.choreAssignment.updateMany.mock.calls[0][0].where).toEqual({
+      choreId: "chore",
+      status: "PENDING",
+    });
     expect(tx.choreAssignment.updateMany.mock.calls[0][0].data).toMatchObject({
       status: "WAIVED",
       closeReason: "Chore archived: Bought a dishwasher",
@@ -114,13 +118,13 @@ describe("restoreChore", () => {
 });
 
 describe("group archive / restore", () => {
-  it("archive waives open turns of every non-archived chore and ends their cycles", async () => {
+  it("archive waives pending turns of every non-archived chore and ends their cycles", async () => {
     const now = new Date();
     await resetChoresForGroupArchive(tx as never, "group", "owner", now);
 
     const notArchived = { groupId: "group", status: { not: ChoreStatus.ARCHIVED } };
     expect(tx.choreAssignment.updateMany.mock.calls[0][0]).toMatchObject({
-      where: { chore: notArchived },
+      where: { chore: notArchived, status: "PENDING" },
       data: { status: "WAIVED", closeReason: "Group archived", closedById: "owner" },
     });
     expect(tx.choreCycle.updateMany.mock.calls[0][0]).toEqual({
