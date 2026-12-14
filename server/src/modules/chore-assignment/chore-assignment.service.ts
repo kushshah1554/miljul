@@ -286,11 +286,11 @@ export function reviewAssignment(
       }
     }
 
-    assertStatus(assignment, [
-      ChoreAssignmentStatus.SUBMITTED,
-      ChoreAssignmentStatus.APPROVED,
-      ChoreAssignmentStatus.REJECTED,
-    ]);
+    // APPROVED is final; a REJECTED turn can still be approved (once).
+    if (assignment.status === ChoreAssignmentStatus.APPROVED) {
+      throw new AppError(409, "An approved turn cannot be reviewed again");
+    }
+    assertStatus(assignment, [ChoreAssignmentStatus.SUBMITTED, ChoreAssignmentStatus.REJECTED]);
     if (assignment.status === input.decision) {
       throw new AppError(409, `Assignment is already ${input.decision}`);
     }
@@ -324,20 +324,15 @@ export function reviewAssignment(
 
     const fine = await tx.choreFine.findUnique({
       where: { assignmentId },
-      select: { id: true, reasons: true, status: true, voidedById: true },
+      select: { id: true, reasons: true, status: true },
     });
     if (input.decision === ChoreReviewDecision.REJECTED) {
       if (!fine) {
         await createFine(tx, groupId, assignment, ChoreFineReason.QUALITY, chore.finePerMember);
       } else if (!fine.reasons.includes(ChoreFineReason.QUALITY)) {
-        // Re-activate a fine that an earlier approval voided (never one the owner voided).
-        const autoVoided = fine.status === ChoreFineStatus.VOIDED && !fine.voidedById;
         await tx.choreFine.update({
           where: { id: fine.id },
-          data: {
-            reasons: [...fine.reasons, ChoreFineReason.QUALITY],
-            ...(autoVoided ? { status: ChoreFineStatus.ACTIVE, voidReason: null } : {}),
-          },
+          data: { reasons: [...fine.reasons, ChoreFineReason.QUALITY] },
         });
       }
     } else if (fine?.reasons.includes(ChoreFineReason.QUALITY)) {

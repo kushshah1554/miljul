@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ChoreStatus, GroupRole, Prisma } from "../../generated/prisma/client";
 import { AppError } from "../../utils/AppError";
-import { submitAssignment, waiveAssignment } from "./chore-assignment.service";
+import { reviewAssignment, submitAssignment, waiveAssignment } from "./chore-assignment.service";
 
 const { tx } = vi.hoisted(() => ({
   tx: {
@@ -100,6 +100,22 @@ describe("submitAssignment", () => {
     const err = await submitAssignment("cuser2", "cgroup", "chore", CURRENT, {}).catch((e) => e);
 
     expect((err as AppError).statusCode).toBe(403);
+    expect(tx.choreAssignment.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("reviewAssignment", () => {
+  it("refuses to reject an approved turn (409)", async () => {
+    tx.choreAssignment.findFirst.mockResolvedValue({ ...openTurn(CURRENT), status: "APPROVED" });
+
+    const err = await reviewAssignment("cowner", "cgroup", "chore", CURRENT, {
+      decision: "REJECTED",
+      results: [],
+      feedback: "Not clean",
+    }).catch((e) => e);
+
+    expect((err as AppError).statusCode).toBe(409);
+    expect((err as AppError).message).toBe("An approved turn cannot be reviewed again");
     expect(tx.choreAssignment.update).not.toHaveBeenCalled();
   });
 });

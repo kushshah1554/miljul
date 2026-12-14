@@ -80,7 +80,8 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
     waive: writable && owner && isCurrent && (a.status === "PENDING" || a.status === "SUBMITTED"),
     review:
       writable &&
-      ["SUBMITTED", "APPROVED", "REJECTED"].includes(a.status) &&
+      // approval is final; a rejected turn can still be approved
+      ["SUBMITTED", "REJECTED"].includes(a.status) &&
       canReviewChore(group.role, myUserId, a.userId, ownerId),
   };
 
