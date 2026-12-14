@@ -319,6 +319,8 @@ model ChoreAssignment {
   firstSubmittedAt DateTime?
   submittedAt      DateTime?
   submissionNote   String?
+  // True when the system submitted it at the deadline because the assignee did not.
+  autoSubmitted    Boolean   @default(false)
 
   skipRequestedAt   DateTime?
   skipRequestReason String?

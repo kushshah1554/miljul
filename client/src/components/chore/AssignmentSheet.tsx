@@ -76,7 +76,7 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
     submit: writable && isMine && a.status === "PENDING",
     skipRequest: writable && isMine && isCurrent && a.status === "PENDING" && !a.skipRequestedAt,
     skip: writable && owner && isCurrent && a.status === "PENDING" && !chore?.isFrozen,
-    waive: writable && owner && (a.status === "PENDING" || a.status === "SUBMITTED"),
+    waive: writable && owner && isCurrent && (a.status === "PENDING" || a.status === "SUBMITTED"),
     review:
       writable &&
       ["SUBMITTED", "APPROVED", "REJECTED"].includes(a.status) &&
@@ -106,7 +106,9 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
             <div className="flex flex-wrap items-center gap-2">
               <AssignmentStatusBadge assignment={a} />
               {isCurrent && <Pill tone="info">Current turn</Pill>}
-              {a.wasLate && a.firstSubmittedAt && <Pill tone="danger">Submitted late</Pill>}
+              {/* the status badge already says "Submitted late" while awaiting review */}
+              {a.wasLate && a.firstSubmittedAt && a.status !== "SUBMITTED" && <Pill tone="danger">Submitted late</Pill>}
+              {a.autoSubmitted && <Pill title="The assignee did not submit by the deadline">Auto-submitted</Pill>}
             </div>
 
             <dl className="space-y-1 rounded-2xl bg-card p-1.5 text-sm">

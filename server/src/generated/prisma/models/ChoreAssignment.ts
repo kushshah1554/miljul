@@ -36,6 +36,7 @@ export type ChoreAssignmentMinAggregateOutputType = {
   firstSubmittedAt: Date | null
   submittedAt: Date | null
   submissionNote: string | null
+  autoSubmitted: boolean | null
   skipRequestedAt: Date | null
   skipRequestReason: string | null
   skipMode: $Enums.ChoreSkipMode | null
@@ -59,6 +60,7 @@ export type ChoreAssignmentMaxAggregateOutputType = {
   firstSubmittedAt: Date | null
   submittedAt: Date | null
   submissionNote: string | null
+  autoSubmitted: boolean | null
   skipRequestedAt: Date | null
   skipRequestReason: string | null
   skipMode: $Enums.ChoreSkipMode | null
@@ -82,6 +84,7 @@ export type ChoreAssignmentCountAggregateOutputType = {
   firstSubmittedAt: number
   submittedAt: number
   submissionNote: number
+  autoSubmitted: number
   skipRequestedAt: number
   skipRequestReason: number
   skipMode: number
@@ -107,6 +110,7 @@ export type ChoreAssignmentMinAggregateInputType = {
   firstSubmittedAt?: true
   submittedAt?: true
   submissionNote?: true
+  autoSubmitted?: true
   skipRequestedAt?: true
   skipRequestReason?: true
   skipMode?: true
@@ -130,6 +134,7 @@ export type ChoreAssignmentMaxAggregateInputType = {
   firstSubmittedAt?: true
   submittedAt?: true
   submissionNote?: true
+  autoSubmitted?: true
   skipRequestedAt?: true
   skipRequestReason?: true
   skipMode?: true
@@ -153,6 +158,7 @@ export type ChoreAssignmentCountAggregateInputType = {
   firstSubmittedAt?: true
   submittedAt?: true
   submissionNote?: true
+  autoSubmitted?: true
   skipRequestedAt?: true
   skipRequestReason?: true
   skipMode?: true
@@ -249,6 +255,7 @@ export type ChoreAssignmentGroupByOutputType = {
   firstSubmittedAt: Date | null
   submittedAt: Date | null
   submissionNote: string | null
+  autoSubmitted: boolean
   skipRequestedAt: Date | null
   skipRequestReason: string | null
   skipMode: $Enums.ChoreSkipMode | null
@@ -293,6 +300,7 @@ export type ChoreAssignmentWhereInput = {
   firstSubmittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submissionNote?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
+  autoSubmitted?: Prisma.BoolFilter<"ChoreAssignment"> | boolean
   skipRequestedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   skipRequestReason?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
   skipMode?: Prisma.EnumChoreSkipModeNullableFilter<"ChoreAssignment"> | $Enums.ChoreSkipMode | null
@@ -325,6 +333,7 @@ export type ChoreAssignmentOrderByWithRelationInput = {
   firstSubmittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submissionNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrderInput | Prisma.SortOrder
   skipMode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -361,6 +370,7 @@ export type ChoreAssignmentWhereUniqueInput = Prisma.AtLeast<{
   firstSubmittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submissionNote?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
+  autoSubmitted?: Prisma.BoolFilter<"ChoreAssignment"> | boolean
   skipRequestedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   skipRequestReason?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
   skipMode?: Prisma.EnumChoreSkipModeNullableFilter<"ChoreAssignment"> | $Enums.ChoreSkipMode | null
@@ -392,6 +402,7 @@ export type ChoreAssignmentOrderByWithAggregationInput = {
   firstSubmittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submissionNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrderInput | Prisma.SortOrder
   skipMode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -421,6 +432,7 @@ export type ChoreAssignmentScalarWhereWithAggregatesInput = {
   firstSubmittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChoreAssignment"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChoreAssignment"> | Date | string | null
   submissionNote?: Prisma.StringNullableWithAggregatesFilter<"ChoreAssignment"> | string | null
+  autoSubmitted?: Prisma.BoolWithAggregatesFilter<"ChoreAssignment"> | boolean
   skipRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChoreAssignment"> | Date | string | null
   skipRequestReason?: Prisma.StringNullableWithAggregatesFilter<"ChoreAssignment"> | string | null
   skipMode?: Prisma.EnumChoreSkipModeNullableWithAggregatesFilter<"ChoreAssignment"> | $Enums.ChoreSkipMode | null
@@ -441,6 +453,7 @@ export type ChoreAssignmentCreateInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -471,6 +484,7 @@ export type ChoreAssignmentUncheckedCreateInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -495,6 +509,7 @@ export type ChoreAssignmentUpdateInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -525,6 +540,7 @@ export type ChoreAssignmentUncheckedUpdateInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -552,6 +568,7 @@ export type ChoreAssignmentCreateManyInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -572,6 +589,7 @@ export type ChoreAssignmentUpdateManyMutationInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -593,6 +611,7 @@ export type ChoreAssignmentUncheckedUpdateManyInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -631,6 +650,7 @@ export type ChoreAssignmentCountOrderByAggregateInput = {
   firstSubmittedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionNote?: Prisma.SortOrder
+  autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrder
   skipMode?: Prisma.SortOrder
@@ -654,6 +674,7 @@ export type ChoreAssignmentMaxOrderByAggregateInput = {
   firstSubmittedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionNote?: Prisma.SortOrder
+  autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrder
   skipMode?: Prisma.SortOrder
@@ -677,6 +698,7 @@ export type ChoreAssignmentMinOrderByAggregateInput = {
   firstSubmittedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionNote?: Prisma.SortOrder
+  autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrder
   skipMode?: Prisma.SortOrder
@@ -970,6 +992,7 @@ export type ChoreAssignmentCreateWithoutUserInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -998,6 +1021,7 @@ export type ChoreAssignmentUncheckedCreateWithoutUserInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1032,6 +1056,7 @@ export type ChoreAssignmentCreateWithoutClosedByInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1061,6 +1086,7 @@ export type ChoreAssignmentUncheckedCreateWithoutClosedByInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1116,6 +1142,7 @@ export type ChoreAssignmentScalarWhereInput = {
   firstSubmittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submissionNote?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
+  autoSubmitted?: Prisma.BoolFilter<"ChoreAssignment"> | boolean
   skipRequestedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   skipRequestReason?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
   skipMode?: Prisma.EnumChoreSkipModeNullableFilter<"ChoreAssignment"> | $Enums.ChoreSkipMode | null
@@ -1152,6 +1179,7 @@ export type ChoreAssignmentCreateWithoutCurrentOfInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1181,6 +1209,7 @@ export type ChoreAssignmentUncheckedCreateWithoutCurrentOfInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1209,6 +1238,7 @@ export type ChoreAssignmentCreateWithoutChoreInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1237,6 +1267,7 @@ export type ChoreAssignmentUncheckedCreateWithoutChoreInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1282,6 +1313,7 @@ export type ChoreAssignmentUpdateWithoutCurrentOfInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1311,6 +1343,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutCurrentOfInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1350,6 +1383,7 @@ export type ChoreAssignmentCreateWithoutCycleInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1378,6 +1412,7 @@ export type ChoreAssignmentUncheckedCreateWithoutCycleInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1428,6 +1463,7 @@ export type ChoreAssignmentCreateWithoutReplacesInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1457,6 +1493,7 @@ export type ChoreAssignmentUncheckedCreateWithoutReplacesInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1485,6 +1522,7 @@ export type ChoreAssignmentCreateWithoutReplacedByInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1514,6 +1552,7 @@ export type ChoreAssignmentUncheckedCreateWithoutReplacedByInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1553,6 +1592,7 @@ export type ChoreAssignmentUpdateWithoutReplacesInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1582,6 +1622,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutReplacesInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1616,6 +1657,7 @@ export type ChoreAssignmentUpdateWithoutReplacedByInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1645,6 +1687,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutReplacedByInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1668,6 +1711,7 @@ export type ChoreAssignmentCreateWithoutReviewsInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1697,6 +1741,7 @@ export type ChoreAssignmentUncheckedCreateWithoutReviewsInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1736,6 +1781,7 @@ export type ChoreAssignmentUpdateWithoutReviewsInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1765,6 +1811,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutReviewsInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1788,6 +1835,7 @@ export type ChoreAssignmentCreateWithoutFineInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1817,6 +1865,7 @@ export type ChoreAssignmentUncheckedCreateWithoutFineInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1856,6 +1905,7 @@ export type ChoreAssignmentUpdateWithoutFineInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1885,6 +1935,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutFineInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1910,6 +1961,7 @@ export type ChoreAssignmentCreateManyUserInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1933,6 +1985,7 @@ export type ChoreAssignmentCreateManyClosedByInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -1952,6 +2005,7 @@ export type ChoreAssignmentUpdateWithoutUserInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -1980,6 +2034,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutUserInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2006,6 +2061,7 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutUserInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2026,6 +2082,7 @@ export type ChoreAssignmentUpdateWithoutClosedByInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2055,6 +2112,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutClosedByInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2081,6 +2139,7 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutClosedByInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2102,6 +2161,7 @@ export type ChoreAssignmentCreateManyChoreInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -2122,6 +2182,7 @@ export type ChoreAssignmentUpdateWithoutChoreInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2150,6 +2211,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutChoreInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2176,6 +2238,7 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutChoreInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2198,6 +2261,7 @@ export type ChoreAssignmentCreateManyCycleInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
@@ -2218,6 +2282,7 @@ export type ChoreAssignmentUpdateWithoutCycleInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2246,6 +2311,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutCycleInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2272,6 +2338,7 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutCycleInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
@@ -2326,6 +2393,7 @@ export type ChoreAssignmentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   firstSubmittedAt?: boolean
   submittedAt?: boolean
   submissionNote?: boolean
+  autoSubmitted?: boolean
   skipRequestedAt?: boolean
   skipRequestReason?: boolean
   skipMode?: boolean
@@ -2359,6 +2427,7 @@ export type ChoreAssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   firstSubmittedAt?: boolean
   submittedAt?: boolean
   submissionNote?: boolean
+  autoSubmitted?: boolean
   skipRequestedAt?: boolean
   skipRequestReason?: boolean
   skipMode?: boolean
@@ -2387,6 +2456,7 @@ export type ChoreAssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   firstSubmittedAt?: boolean
   submittedAt?: boolean
   submissionNote?: boolean
+  autoSubmitted?: boolean
   skipRequestedAt?: boolean
   skipRequestReason?: boolean
   skipMode?: boolean
@@ -2415,6 +2485,7 @@ export type ChoreAssignmentSelectScalar = {
   firstSubmittedAt?: boolean
   submittedAt?: boolean
   submissionNote?: boolean
+  autoSubmitted?: boolean
   skipRequestedAt?: boolean
   skipRequestReason?: boolean
   skipMode?: boolean
@@ -2426,7 +2497,7 @@ export type ChoreAssignmentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChoreAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "choreId" | "cycleId" | "userId" | "startsAt" | "endsAt" | "deadlineAt" | "status" | "firstSubmittedAt" | "submittedAt" | "submissionNote" | "skipRequestedAt" | "skipRequestReason" | "skipMode" | "closedById" | "closedAt" | "closeReason" | "replacedById" | "createdAt" | "updatedAt", ExtArgs["result"]["choreAssignment"]>
+export type ChoreAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "choreId" | "cycleId" | "userId" | "startsAt" | "endsAt" | "deadlineAt" | "status" | "firstSubmittedAt" | "submittedAt" | "submissionNote" | "autoSubmitted" | "skipRequestedAt" | "skipRequestReason" | "skipMode" | "closedById" | "closedAt" | "closeReason" | "replacedById" | "createdAt" | "updatedAt", ExtArgs["result"]["choreAssignment"]>
 export type ChoreAssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chore?: boolean | Prisma.ChoreDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.ChoreCycleDefaultArgs<ExtArgs>
@@ -2479,6 +2550,7 @@ export type $ChoreAssignmentPayload<ExtArgs extends runtime.Types.Extensions.Int
     firstSubmittedAt: Date | null
     submittedAt: Date | null
     submissionNote: string | null
+    autoSubmitted: boolean
     skipRequestedAt: Date | null
     skipRequestReason: string | null
     skipMode: $Enums.ChoreSkipMode | null
@@ -2931,6 +3003,7 @@ export interface ChoreAssignmentFieldRefs {
   readonly firstSubmittedAt: Prisma.FieldRef<"ChoreAssignment", 'DateTime'>
   readonly submittedAt: Prisma.FieldRef<"ChoreAssignment", 'DateTime'>
   readonly submissionNote: Prisma.FieldRef<"ChoreAssignment", 'String'>
+  readonly autoSubmitted: Prisma.FieldRef<"ChoreAssignment", 'Boolean'>
   readonly skipRequestedAt: Prisma.FieldRef<"ChoreAssignment", 'DateTime'>
   readonly skipRequestReason: Prisma.FieldRef<"ChoreAssignment", 'String'>
   readonly skipMode: Prisma.FieldRef<"ChoreAssignment", 'ChoreSkipMode'>

@@ -234,7 +234,7 @@ function ChoreView({ group, chore }: { group: Group; chore: ChoreDetail }) {
             <section className="surface space-y-3">
               <h2 className="text-lg font-semibold">Still open</h2>
               <p className="text-xs text-muted-foreground">
-                Earlier turns not yet done or reviewed. Late work can still be submitted.
+                Earlier turns not yet reviewed. Turns not submitted by their deadline are submitted automatically.
               </p>
               <ul className="divide-y divide-border">
                 {pastOpen.map((a) => (
@@ -346,7 +346,7 @@ const FILTERS: Array<{
   overdue?: true;
 }> = [
   { value: "all", label: "All" },
-  { value: "overdue", label: "Overdue", overdue: true },
+  { value: "late", label: "Late", overdue: true },
   { value: "done", label: "Done", status: "APPROVED" },
   { value: "rejected", label: "Rejected", status: "REJECTED" },
   { value: "skipped", label: "Skipped", status: "SKIPPED" },

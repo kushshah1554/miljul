@@ -31,6 +31,7 @@ export const assignmentSelect = {
   firstSubmittedAt: true,
   submittedAt: true,
   submissionNote: true,
+  autoSubmitted: true,
   skipRequestedAt: true,
   skipRequestReason: true,
   skipMode: true,

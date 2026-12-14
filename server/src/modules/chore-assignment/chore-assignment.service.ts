@@ -108,11 +108,13 @@ export function listChoreAssignments(
       choreId,
       userId: query.userId,
       status: query.status,
+      // "overdue" = late: still PENDING past the deadline, or first submitted after it
+      // (which includes turns submitted automatically at the deadline).
       ...(query.overdue
         ? {
-            AND: [
-              { status: ChoreAssignmentStatus.PENDING },
-              { deadlineAt: { lt: chore.frozenAt ?? ctx.now } },
+            OR: [
+              { status: ChoreAssignmentStatus.PENDING, deadlineAt: { lt: chore.frozenAt ?? ctx.now } },
+              { firstSubmittedAt: { gt: ctx.tx.choreAssignment.fields.deadlineAt } },
             ],
           }
         : {}),
@@ -402,7 +404,10 @@ export function skipAssignment(
   });
 }
 
-/** Excuses an assignment; the rotation and any existing fine are untouched. */
+/**
+ * Excuses the current turn; the rotation and any existing fine are untouched.
+ * Once the turn has moved on to the next member it can no longer be waived.
+ */
 export function waiveAssignment(
   userId: string,
   groupId: string,
@@ -412,7 +417,10 @@ export function waiveAssignment(
 ) {
   return withChores(userId, groupId, { owner: "waive assignments" }, async (ctx) => {
     const { tx, now } = ctx;
-    const { assignment } = await findAssignment(ctx, choreId, assignmentId);
+    const { chore, assignment } = await findAssignment(ctx, choreId, assignmentId);
+    if (chore.currentAssignmentId !== assignmentId) {
+      throw new AppError(409, "Only the current turn can be waived");
+    }
     assertStatus(assignment, OPEN_STATUSES);
 
     if (input.coveredByAssignmentId) {

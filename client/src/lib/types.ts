@@ -208,6 +208,8 @@ export type ChoreAssignment = {
   firstSubmittedAt: string | null;
   submittedAt: string | null;
   submissionNote: string | null;
+  /** Submitted by the system at the deadline because the assignee did not */
+  autoSubmitted: boolean;
   skipRequestedAt: string | null;
   skipRequestReason: string | null;
   skipMode: ChoreSkipMode | null;

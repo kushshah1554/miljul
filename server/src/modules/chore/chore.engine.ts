@@ -168,12 +168,17 @@ export async function createFine(
   });
 }
 
-/** Records OVERDUE fines; a frozen chore's clock stopped at frozenAt. */
-async function recordOverdueFines(tx: Tx, groupId: string, now: Date) {
+export const AUTO_SUBMIT_NOTE = "Automatically submitted";
+
+/**
+ * Turns still PENDING after their deadline get the OVERDUE fine (once) and are
+ * submitted automatically, so they go to review like a late submission.
+ * A frozen chore's clock stopped at frozenAt.
+ */
+async function handleOverdue(tx: Tx, groupId: string, now: Date) {
   const due = await tx.choreAssignment.findMany({
     where: {
       status: ChoreAssignmentStatus.PENDING,
-      fine: null,
       deadlineAt: { lt: now },
       chore: { groupId },
     },
@@ -181,12 +186,24 @@ async function recordOverdueFines(tx: Tx, groupId: string, now: Date) {
       id: true,
       userId: true,
       deadlineAt: true,
+      firstSubmittedAt: true,
+      fine: { select: { id: true } },
       chore: { select: { finePerMember: true, frozenAt: true } },
     },
   });
   for (const a of due) {
     if (a.chore.frozenAt && a.deadlineAt >= a.chore.frozenAt) continue;
-    await createFine(tx, groupId, a, ChoreFineReason.OVERDUE, a.chore.finePerMember);
+    if (!a.fine) await createFine(tx, groupId, a, ChoreFineReason.OVERDUE, a.chore.finePerMember);
+    await tx.choreAssignment.update({
+      where: { id: a.id },
+      data: {
+        status: ChoreAssignmentStatus.SUBMITTED,
+        firstSubmittedAt: a.firstSubmittedAt ?? now, // after the deadline, so it shows as late
+        submittedAt: now,
+        submissionNote: AUTO_SUBMIT_NOTE,
+        autoSubmitted: true,
+      },
+    });
   }
 }
 
@@ -199,7 +216,7 @@ export async function catchUpGroup(tx: Tx, groupId: string, timezone: string, no
   for (const chore of chores) {
     await catchUpChore(tx, chore.id, timezone, now);
   }
-  await recordOverdueFines(tx, groupId, now);
+  await handleOverdue(tx, groupId, now);
 }
 
 /**

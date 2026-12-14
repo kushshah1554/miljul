@@ -42,9 +42,16 @@ const ASSIGNMENT_LABELS: Record<ChoreAssignment["status"], [string, keyof typeof
   WAIVED: ["Waived", "neutral"],
 };
 
-/** Overdue is derived, not a status, so it takes precedence over "To do". */
+/** Overdue is derived, not a status, so it takes precedence over "To do". Late work awaiting review shows as "Submitted late". */
 export function AssignmentStatusBadge({ assignment }: { assignment: ChoreAssignment }) {
   if (assignment.isOverdue) return <Pill tone="danger">Overdue</Pill>;
+  if (assignment.status === "SUBMITTED" && assignment.wasLate) {
+    return (
+      <Pill tone="danger" title={assignment.autoSubmitted ? "Submitted automatically at the deadline" : undefined}>
+        Submitted late
+      </Pill>
+    );
+  }
   const [label, tone] = ASSIGNMENT_LABELS[assignment.status];
   return <Pill tone={tone}>{label}</Pill>;
 }
