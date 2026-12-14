@@ -401,6 +401,7 @@ export const ModelName = {
   Group: 'Group',
   GroupMember: 'GroupMember',
   Expense: 'Expense',
+  DeletedExpense: 'DeletedExpense',
   ExpenseEdit: 'ExpenseEdit',
   ExpenseSplit: 'ExpenseSplit',
   Chore: 'Chore',
@@ -430,7 +431,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "group" | "groupMember" | "expense" | "expenseEdit" | "expenseSplit" | "chore" | "choreParticipant" | "choreCycle" | "choreAssignment" | "choreChecklistItem" | "choreReview" | "choreFine" | "choreFineShare" | "chorePause" | "anonymousMessage" | "anonymousMessageQuota" | "settlement"
+    modelProps: "user" | "group" | "groupMember" | "expense" | "deletedExpense" | "expenseEdit" | "expenseSplit" | "chore" | "choreParticipant" | "choreCycle" | "choreAssignment" | "choreChecklistItem" | "choreReview" | "choreFine" | "choreFineShare" | "chorePause" | "anonymousMessage" | "anonymousMessageQuota" | "settlement"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -727,6 +728,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ExpenseCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ExpenseCountAggregateOutputType> | number
+        }
+      }
+    }
+    DeletedExpense: {
+      payload: Prisma.$DeletedExpensePayload<ExtArgs>
+      fields: Prisma.DeletedExpenseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DeletedExpenseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DeletedExpenseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>
+        }
+        findFirst: {
+          args: Prisma.DeletedExpenseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DeletedExpenseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>
+        }
+        findMany: {
+          args: Prisma.DeletedExpenseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>[]
+        }
+        create: {
+          args: Prisma.DeletedExpenseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>
+        }
+        createMany: {
+          args: Prisma.DeletedExpenseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DeletedExpenseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>[]
+        }
+        delete: {
+          args: Prisma.DeletedExpenseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>
+        }
+        update: {
+          args: Prisma.DeletedExpenseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>
+        }
+        deleteMany: {
+          args: Prisma.DeletedExpenseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DeletedExpenseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DeletedExpenseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>[]
+        }
+        upsert: {
+          args: Prisma.DeletedExpenseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeletedExpensePayload>
+        }
+        aggregate: {
+          args: Prisma.DeletedExpenseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDeletedExpense>
+        }
+        groupBy: {
+          args: Prisma.DeletedExpenseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeletedExpenseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DeletedExpenseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeletedExpenseCountAggregateOutputType> | number
         }
       }
     }
@@ -1864,6 +1939,18 @@ export const ExpenseScalarFieldEnum = {
 export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]
 
 
+export const DeletedExpenseScalarFieldEnum = {
+  id: 'id',
+  groupId: 'groupId',
+  expenseId: 'expenseId',
+  snapshot: 'snapshot',
+  deletedById: 'deletedById',
+  deletedAt: 'deletedAt'
+} as const
+
+export type DeletedExpenseScalarFieldEnum = (typeof DeletedExpenseScalarFieldEnum)[keyof typeof DeletedExpenseScalarFieldEnum]
+
+
 export const ExpenseEditScalarFieldEnum = {
   id: 'id',
   expenseId: 'expenseId',
@@ -2463,6 +2550,7 @@ export type GlobalOmitConfig = {
   group?: Prisma.GroupOmit
   groupMember?: Prisma.GroupMemberOmit
   expense?: Prisma.ExpenseOmit
+  deletedExpense?: Prisma.DeletedExpenseOmit
   expenseEdit?: Prisma.ExpenseEditOmit
   expenseSplit?: Prisma.ExpenseSplitOmit
   chore?: Prisma.ChoreOmit

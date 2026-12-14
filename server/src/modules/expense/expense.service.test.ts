@@ -35,6 +35,11 @@ const { prismaMock } = vi.hoisted(() => ({
       deleteMany: vi.fn(),
       createMany: vi.fn(),
     },
+    deletedExpense: {
+      create: vi.fn(),
+      findMany: vi.fn(),
+      count: vi.fn(),
+    },
     $transaction: vi.fn(),
   },
 }));
@@ -515,7 +520,9 @@ describe("deleteExpense", () => {
     useTransactionPassthrough();
     prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.OWNER });
     prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
-    prismaMock.expense.findFirst.mockResolvedValue({ id: EXPENSE_ID });
+    prismaMock.expense.findFirst.mockResolvedValue(
+      makeExpenseRow({ amount: new Prisma.Decimal("100.00"), paidById: MEMBER_ID, createdById: MEMBER_ID }),
+    );
     prismaMock.expense.delete.mockResolvedValue({ id: EXPENSE_ID });
 
     await expenseService.deleteExpense(OWNER_ID, GROUP_ID, EXPENSE_ID);
@@ -523,6 +530,22 @@ describe("deleteExpense", () => {
     expect(prismaMock.expense.delete).toHaveBeenCalledWith({
       where: { id: EXPENSE_ID },
     });
+    // A read-only copy is kept for the "Deleted" history, with plain JSON values.
+    const archived = prismaMock.deletedExpense.create.mock.calls[0]![0].data;
+    expect(archived).toMatchObject({ groupId: GROUP_ID, expenseId: EXPENSE_ID, deletedById: OWNER_ID });
+    expect(archived.snapshot).toMatchObject({ id: EXPENSE_ID, description: "Groceries", amount: "100" });
+  });
+
+  it("keeps nothing and deletes nothing when the caller may not delete", async () => {
+    useTransactionPassthrough();
+    prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.MEMBER });
+    prismaMock.group.findUnique.mockResolvedValue({ isArchived: false });
+    prismaMock.expense.findFirst.mockResolvedValue({ id: EXPENSE_ID, paidById: OWNER_ID, createdById: OWNER_ID });
+
+    await catchError(expenseService.deleteExpense(MEMBER_ID, GROUP_ID, EXPENSE_ID));
+
+    expect(prismaMock.deletedExpense.create).not.toHaveBeenCalled();
+    expect(prismaMock.expense.delete).not.toHaveBeenCalled();
   });
 
   it("forbids a MEMBER who neither paid nor added it from deleting (403)", async () => {
@@ -829,5 +852,29 @@ describe("updateExpense without real changes", () => {
     await expenseService.updateExpense(OWNER_ID, GROUP_ID, EXPENSE_ID, { description: "Groceries" });
 
     expect(prismaMock.expense.update.mock.calls[0]![0].data).toEqual({ description: "Groceries" });
+  });
+});
+
+// ─── listDeletedExpenses ──────────────────────────────────────────────────────
+
+describe("listDeletedExpenses", () => {
+  it("returns the group's deleted expenses newest first, paginated", async () => {
+    prismaMock.groupMember.findUnique.mockResolvedValue({ role: GroupRole.MEMBER });
+    prismaMock.deletedExpense.findMany.mockResolvedValue([{ id: "d1" }]);
+    prismaMock.deletedExpense.count.mockResolvedValue(9);
+
+    const result = await expenseService.listDeletedExpenses(MEMBER_ID, GROUP_ID, { page: 2, limit: 8 });
+
+    expect(result).toEqual({ deletedExpenses: [{ id: "d1" }], total: 9, page: 2, limit: 8 });
+    const args = prismaMock.deletedExpense.findMany.mock.calls[0]![0];
+    expect(args.where).toEqual({ groupId: GROUP_ID });
+    expect(args.orderBy).toEqual([{ deletedAt: "desc" }, { id: "desc" }]);
+    expect(args.skip).toBe(8);
+  });
+
+  it("returns 404 to non-members", async () => {
+    prismaMock.groupMember.findUnique.mockResolvedValue(null);
+    const error = await catchError(expenseService.listDeletedExpenses(OUTSIDER_ID, GROUP_ID, { page: 1, limit: 8 }));
+    expect(error.statusCode).toBe(404);
   });
 });

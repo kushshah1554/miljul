@@ -220,6 +220,7 @@ export type UserWhereInput = {
   expensesCreated?: Prisma.ExpenseListRelationFilter
   expensesEdited?: Prisma.ExpenseListRelationFilter
   expenseEdits?: Prisma.ExpenseEditListRelationFilter
+  expensesDeleted?: Prisma.DeletedExpenseListRelationFilter
   expenseSplits?: Prisma.ExpenseSplitListRelationFilter
   choresCreated?: Prisma.ChoreListRelationFilter
   choreParticipations?: Prisma.ChoreParticipantListRelationFilter
@@ -254,6 +255,7 @@ export type UserOrderByWithRelationInput = {
   expensesCreated?: Prisma.ExpenseOrderByRelationAggregateInput
   expensesEdited?: Prisma.ExpenseOrderByRelationAggregateInput
   expenseEdits?: Prisma.ExpenseEditOrderByRelationAggregateInput
+  expensesDeleted?: Prisma.DeletedExpenseOrderByRelationAggregateInput
   expenseSplits?: Prisma.ExpenseSplitOrderByRelationAggregateInput
   choresCreated?: Prisma.ChoreOrderByRelationAggregateInput
   choreParticipations?: Prisma.ChoreParticipantOrderByRelationAggregateInput
@@ -291,6 +293,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   expensesCreated?: Prisma.ExpenseListRelationFilter
   expensesEdited?: Prisma.ExpenseListRelationFilter
   expenseEdits?: Prisma.ExpenseEditListRelationFilter
+  expensesDeleted?: Prisma.DeletedExpenseListRelationFilter
   expenseSplits?: Prisma.ExpenseSplitListRelationFilter
   choresCreated?: Prisma.ChoreListRelationFilter
   choreParticipations?: Prisma.ChoreParticipantListRelationFilter
@@ -355,6 +358,7 @@ export type UserCreateInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -389,6 +393,7 @@ export type UserUncheckedCreateInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -423,6 +428,7 @@ export type UserUpdateInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -457,6 +463,7 @@ export type UserUncheckedUpdateInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -641,6 +648,20 @@ export type UserUpdateOneWithoutExpensesEditedNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExpensesEditedInput, Prisma.UserUpdateWithoutExpensesEditedInput>, Prisma.UserUncheckedUpdateWithoutExpensesEditedInput>
+}
+
+export type UserCreateNestedOneWithoutExpensesDeletedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExpensesDeletedInput, Prisma.UserUncheckedCreateWithoutExpensesDeletedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExpensesDeletedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutExpensesDeletedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExpensesDeletedInput, Prisma.UserUncheckedCreateWithoutExpensesDeletedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExpensesDeletedInput
+  upsert?: Prisma.UserUpsertWithoutExpensesDeletedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExpensesDeletedInput, Prisma.UserUpdateWithoutExpensesDeletedInput>, Prisma.UserUncheckedUpdateWithoutExpensesDeletedInput>
 }
 
 export type UserCreateNestedOneWithoutExpenseEditsInput = {
@@ -904,6 +925,7 @@ export type UserCreateWithoutGroupsCreatedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -937,6 +959,7 @@ export type UserUncheckedCreateWithoutGroupsCreatedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -986,6 +1009,7 @@ export type UserUpdateWithoutGroupsCreatedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -1019,6 +1043,7 @@ export type UserUncheckedUpdateWithoutGroupsCreatedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -1052,6 +1077,7 @@ export type UserCreateWithoutGroupMembershipsInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -1085,6 +1111,7 @@ export type UserUncheckedCreateWithoutGroupMembershipsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -1134,6 +1161,7 @@ export type UserUpdateWithoutGroupMembershipsInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -1167,6 +1195,7 @@ export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -1200,6 +1229,7 @@ export type UserCreateWithoutExpensesPaidInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -1233,6 +1263,7 @@ export type UserUncheckedCreateWithoutExpensesPaidInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -1271,6 +1302,7 @@ export type UserCreateWithoutExpensesCreatedInput = {
   expensesPaid?: Prisma.ExpenseCreateNestedManyWithoutPaidByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -1304,6 +1336,7 @@ export type UserUncheckedCreateWithoutExpensesCreatedInput = {
   expensesPaid?: Prisma.ExpenseUncheckedCreateNestedManyWithoutPaidByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -1342,6 +1375,7 @@ export type UserCreateWithoutExpensesEditedInput = {
   expensesPaid?: Prisma.ExpenseCreateNestedManyWithoutPaidByInput
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -1375,6 +1409,7 @@ export type UserUncheckedCreateWithoutExpensesEditedInput = {
   expensesPaid?: Prisma.ExpenseUncheckedCreateNestedManyWithoutPaidByInput
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -1424,6 +1459,7 @@ export type UserUpdateWithoutExpensesPaidInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -1457,6 +1493,7 @@ export type UserUncheckedUpdateWithoutExpensesPaidInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -1501,6 +1538,7 @@ export type UserUpdateWithoutExpensesCreatedInput = {
   expensesPaid?: Prisma.ExpenseUpdateManyWithoutPaidByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -1534,6 +1572,7 @@ export type UserUncheckedUpdateWithoutExpensesCreatedInput = {
   expensesPaid?: Prisma.ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -1578,6 +1617,7 @@ export type UserUpdateWithoutExpensesEditedInput = {
   expensesPaid?: Prisma.ExpenseUpdateManyWithoutPaidByNestedInput
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -1610,6 +1650,159 @@ export type UserUncheckedUpdateWithoutExpensesEditedInput = {
   groupMemberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
   expensesPaid?: Prisma.ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
+  settlementsDeleted?: Prisma.SettlementUncheckedUpdateManyWithoutDeletedByNestedInput
+}
+
+export type UserCreateWithoutExpensesDeletedInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseCreateNestedManyWithoutPaidByInput
+  expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
+  expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
+  expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
+  settlementsDeleted?: Prisma.SettlementCreateNestedManyWithoutDeletedByInput
+}
+
+export type UserUncheckedCreateWithoutExpensesDeletedInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseUncheckedCreateNestedManyWithoutPaidByInput
+  expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
+  expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
+  settlementsDeleted?: Prisma.SettlementUncheckedCreateNestedManyWithoutDeletedByInput
+}
+
+export type UserCreateOrConnectWithoutExpensesDeletedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExpensesDeletedInput, Prisma.UserUncheckedCreateWithoutExpensesDeletedInput>
+}
+
+export type UserUpsertWithoutExpensesDeletedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExpensesDeletedInput, Prisma.UserUncheckedUpdateWithoutExpensesDeletedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExpensesDeletedInput, Prisma.UserUncheckedCreateWithoutExpensesDeletedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExpensesDeletedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExpensesDeletedInput, Prisma.UserUncheckedUpdateWithoutExpensesDeletedInput>
+}
+
+export type UserUpdateWithoutExpensesDeletedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUpdateManyWithoutPaidByNestedInput
+  expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
+  expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
+  expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
+  settlementsDeleted?: Prisma.SettlementUpdateManyWithoutDeletedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExpensesDeletedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
+  expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1644,6 +1837,7 @@ export type UserCreateWithoutExpenseEditsInput = {
   expensesPaid?: Prisma.ExpenseCreateNestedManyWithoutPaidByInput
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -1677,6 +1871,7 @@ export type UserUncheckedCreateWithoutExpenseEditsInput = {
   expensesPaid?: Prisma.ExpenseUncheckedCreateNestedManyWithoutPaidByInput
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -1726,6 +1921,7 @@ export type UserUpdateWithoutExpenseEditsInput = {
   expensesPaid?: Prisma.ExpenseUpdateManyWithoutPaidByNestedInput
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -1759,6 +1955,7 @@ export type UserUncheckedUpdateWithoutExpenseEditsInput = {
   expensesPaid?: Prisma.ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -1793,6 +1990,7 @@ export type UserCreateWithoutExpenseSplitsInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
@@ -1826,6 +2024,7 @@ export type UserUncheckedCreateWithoutExpenseSplitsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -1875,6 +2074,7 @@ export type UserUpdateWithoutExpenseSplitsInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
@@ -1908,6 +2108,7 @@ export type UserUncheckedUpdateWithoutExpenseSplitsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1941,6 +2142,7 @@ export type UserCreateWithoutChoresCreatedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
@@ -1974,6 +2176,7 @@ export type UserUncheckedCreateWithoutChoresCreatedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -2023,6 +2226,7 @@ export type UserUpdateWithoutChoresCreatedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
@@ -2056,6 +2260,7 @@ export type UserUncheckedUpdateWithoutChoresCreatedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -2089,6 +2294,7 @@ export type UserCreateWithoutChoreParticipationsInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
@@ -2122,6 +2328,7 @@ export type UserUncheckedCreateWithoutChoreParticipationsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
@@ -2171,6 +2378,7 @@ export type UserUpdateWithoutChoreParticipationsInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
@@ -2204,6 +2412,7 @@ export type UserUncheckedUpdateWithoutChoreParticipationsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
@@ -2237,6 +2446,7 @@ export type UserCreateWithoutChoreAssignmentsInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -2270,6 +2480,7 @@ export type UserUncheckedCreateWithoutChoreAssignmentsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -2308,6 +2519,7 @@ export type UserCreateWithoutChoreAssignmentsClosedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -2341,6 +2553,7 @@ export type UserUncheckedCreateWithoutChoreAssignmentsClosedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -2390,6 +2603,7 @@ export type UserUpdateWithoutChoreAssignmentsInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -2423,6 +2637,7 @@ export type UserUncheckedUpdateWithoutChoreAssignmentsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -2467,6 +2682,7 @@ export type UserUpdateWithoutChoreAssignmentsClosedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -2500,6 +2716,7 @@ export type UserUncheckedUpdateWithoutChoreAssignmentsClosedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -2533,6 +2750,7 @@ export type UserCreateWithoutChoreReviewsInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -2566,6 +2784,7 @@ export type UserUncheckedCreateWithoutChoreReviewsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -2615,6 +2834,7 @@ export type UserUpdateWithoutChoreReviewsInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -2648,6 +2868,7 @@ export type UserUncheckedUpdateWithoutChoreReviewsInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -2681,6 +2902,7 @@ export type UserCreateWithoutChoreFinesOwedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -2714,6 +2936,7 @@ export type UserUncheckedCreateWithoutChoreFinesOwedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -2752,6 +2975,7 @@ export type UserCreateWithoutChoreFinesVoidedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -2785,6 +3009,7 @@ export type UserUncheckedCreateWithoutChoreFinesVoidedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -2834,6 +3059,7 @@ export type UserUpdateWithoutChoreFinesOwedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -2867,6 +3093,7 @@ export type UserUncheckedUpdateWithoutChoreFinesOwedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -2911,6 +3138,7 @@ export type UserUpdateWithoutChoreFinesVoidedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -2944,6 +3172,7 @@ export type UserUncheckedUpdateWithoutChoreFinesVoidedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -2977,6 +3206,7 @@ export type UserCreateWithoutChoreFineSharesInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -3010,6 +3240,7 @@ export type UserUncheckedCreateWithoutChoreFineSharesInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -3059,6 +3290,7 @@ export type UserUpdateWithoutChoreFineSharesInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -3092,6 +3324,7 @@ export type UserUncheckedUpdateWithoutChoreFineSharesInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -3125,6 +3358,7 @@ export type UserCreateWithoutChorePausesStartedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -3158,6 +3392,7 @@ export type UserUncheckedCreateWithoutChorePausesStartedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -3196,6 +3431,7 @@ export type UserCreateWithoutChorePausesEndedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -3229,6 +3465,7 @@ export type UserUncheckedCreateWithoutChorePausesEndedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -3278,6 +3515,7 @@ export type UserUpdateWithoutChorePausesStartedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -3311,6 +3549,7 @@ export type UserUncheckedUpdateWithoutChorePausesStartedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -3355,6 +3594,7 @@ export type UserUpdateWithoutChorePausesEndedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -3388,6 +3628,7 @@ export type UserUncheckedUpdateWithoutChorePausesEndedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -3421,6 +3662,7 @@ export type UserCreateWithoutAnonymousMessageQuotasInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -3454,6 +3696,7 @@ export type UserUncheckedCreateWithoutAnonymousMessageQuotasInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -3503,6 +3746,7 @@ export type UserUpdateWithoutAnonymousMessageQuotasInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -3536,6 +3780,7 @@ export type UserUncheckedUpdateWithoutAnonymousMessageQuotasInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -3569,6 +3814,7 @@ export type UserCreateWithoutSettlementsPaidInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -3602,6 +3848,7 @@ export type UserUncheckedCreateWithoutSettlementsPaidInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -3640,6 +3887,7 @@ export type UserCreateWithoutSettlementsReceivedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -3673,6 +3921,7 @@ export type UserUncheckedCreateWithoutSettlementsReceivedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -3711,6 +3960,7 @@ export type UserCreateWithoutSettlementsRecordedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -3744,6 +3994,7 @@ export type UserUncheckedCreateWithoutSettlementsRecordedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -3782,6 +4033,7 @@ export type UserCreateWithoutSettlementsDeletedInput = {
   expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
@@ -3815,6 +4067,7 @@ export type UserUncheckedCreateWithoutSettlementsDeletedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
   expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -3864,6 +4117,7 @@ export type UserUpdateWithoutSettlementsPaidInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -3897,6 +4151,7 @@ export type UserUncheckedUpdateWithoutSettlementsPaidInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -3941,6 +4196,7 @@ export type UserUpdateWithoutSettlementsReceivedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -3974,6 +4230,7 @@ export type UserUncheckedUpdateWithoutSettlementsReceivedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -4018,6 +4275,7 @@ export type UserUpdateWithoutSettlementsRecordedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -4051,6 +4309,7 @@ export type UserUncheckedUpdateWithoutSettlementsRecordedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -4095,6 +4354,7 @@ export type UserUpdateWithoutSettlementsDeletedInput = {
   expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
@@ -4128,6 +4388,7 @@ export type UserUncheckedUpdateWithoutSettlementsDeletedInput = {
   expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
   expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
   expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -4157,6 +4418,7 @@ export type UserCountOutputType = {
   expensesCreated: number
   expensesEdited: number
   expenseEdits: number
+  expensesDeleted: number
   expenseSplits: number
   choresCreated: number
   choreParticipations: number
@@ -4182,6 +4444,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   expensesCreated?: boolean | UserCountOutputTypeCountExpensesCreatedArgs
   expensesEdited?: boolean | UserCountOutputTypeCountExpensesEditedArgs
   expenseEdits?: boolean | UserCountOutputTypeCountExpenseEditsArgs
+  expensesDeleted?: boolean | UserCountOutputTypeCountExpensesDeletedArgs
   expenseSplits?: boolean | UserCountOutputTypeCountExpenseSplitsArgs
   choresCreated?: boolean | UserCountOutputTypeCountChoresCreatedArgs
   choreParticipations?: boolean | UserCountOutputTypeCountChoreParticipationsArgs
@@ -4250,6 +4513,13 @@ export type UserCountOutputTypeCountExpensesEditedArgs<ExtArgs extends runtime.T
  */
 export type UserCountOutputTypeCountExpenseEditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ExpenseEditWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExpensesDeletedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DeletedExpenseWhereInput
 }
 
 /**
@@ -4381,6 +4651,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   expensesCreated?: boolean | Prisma.User$expensesCreatedArgs<ExtArgs>
   expensesEdited?: boolean | Prisma.User$expensesEditedArgs<ExtArgs>
   expenseEdits?: boolean | Prisma.User$expenseEditsArgs<ExtArgs>
+  expensesDeleted?: boolean | Prisma.User$expensesDeletedArgs<ExtArgs>
   expenseSplits?: boolean | Prisma.User$expenseSplitsArgs<ExtArgs>
   choresCreated?: boolean | Prisma.User$choresCreatedArgs<ExtArgs>
   choreParticipations?: boolean | Prisma.User$choreParticipationsArgs<ExtArgs>
@@ -4444,6 +4715,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   expensesCreated?: boolean | Prisma.User$expensesCreatedArgs<ExtArgs>
   expensesEdited?: boolean | Prisma.User$expensesEditedArgs<ExtArgs>
   expenseEdits?: boolean | Prisma.User$expenseEditsArgs<ExtArgs>
+  expensesDeleted?: boolean | Prisma.User$expensesDeletedArgs<ExtArgs>
   expenseSplits?: boolean | Prisma.User$expenseSplitsArgs<ExtArgs>
   choresCreated?: boolean | Prisma.User$choresCreatedArgs<ExtArgs>
   choreParticipations?: boolean | Prisma.User$choreParticipationsArgs<ExtArgs>
@@ -4474,6 +4746,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     expensesCreated: Prisma.$ExpensePayload<ExtArgs>[]
     expensesEdited: Prisma.$ExpensePayload<ExtArgs>[]
     expenseEdits: Prisma.$ExpenseEditPayload<ExtArgs>[]
+    expensesDeleted: Prisma.$DeletedExpensePayload<ExtArgs>[]
     expenseSplits: Prisma.$ExpenseSplitPayload<ExtArgs>[]
     choresCreated: Prisma.$ChorePayload<ExtArgs>[]
     choreParticipations: Prisma.$ChoreParticipantPayload<ExtArgs>[]
@@ -4901,6 +5174,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   expensesCreated<T extends Prisma.User$expensesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$expensesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expensesEdited<T extends Prisma.User$expensesEditedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$expensesEditedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expenseEdits<T extends Prisma.User$expenseEditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$expenseEditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpenseEditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  expensesDeleted<T extends Prisma.User$expensesDeletedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$expensesDeletedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeletedExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expenseSplits<T extends Prisma.User$expenseSplitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$expenseSplitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpenseSplitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   choresCreated<T extends Prisma.User$choresCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choresCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   choreParticipations<T extends Prisma.User$choreParticipationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choreParticipationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoreParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5489,6 +5763,30 @@ export type User$expenseEditsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.ExpenseEditScalarFieldEnum | Prisma.ExpenseEditScalarFieldEnum[]
+}
+
+/**
+ * User.expensesDeleted
+ */
+export type User$expensesDeletedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeletedExpense
+   */
+  select?: Prisma.DeletedExpenseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeletedExpense
+   */
+  omit?: Prisma.DeletedExpenseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeletedExpenseInclude<ExtArgs> | null
+  where?: Prisma.DeletedExpenseWhereInput
+  orderBy?: Prisma.DeletedExpenseOrderByWithRelationInput | Prisma.DeletedExpenseOrderByWithRelationInput[]
+  cursor?: Prisma.DeletedExpenseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DeletedExpenseScalarFieldEnum | Prisma.DeletedExpenseScalarFieldEnum[]
 }
 
 /**

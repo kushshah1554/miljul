@@ -28,12 +28,13 @@ model User {
   updatedAt    DateTime @updatedAt
   refreshToken String?  @unique
 
-  groupsCreated    Group[]        @relation("GroupCreator")
+  groupsCreated    Group[]          @relation("GroupCreator")
   groupMemberships GroupMember[]
-  expensesPaid     Expense[]      @relation("ExpensePayer")
-  expensesCreated  Expense[]      @relation("ExpenseCreator")
-  expensesEdited   Expense[]      @relation("ExpenseEditor")
+  expensesPaid     Expense[]        @relation("ExpensePayer")
+  expensesCreated  Expense[]        @relation("ExpenseCreator")
+  expensesEdited   Expense[]        @relation("ExpenseEditor")
   expenseEdits     ExpenseEdit[]
+  expensesDeleted  DeletedExpense[]
   expenseSplits    ExpenseSplit[]
 
   choresCreated          Chore[]            @relation("ChoreCreator")
@@ -66,10 +67,11 @@ model Group {
   createdById String
   createdBy   User   @relation("GroupCreator", fields: [createdById], references: [id], onDelete: Restrict)
 
-  expenses  Expense[]
-  members   GroupMember[]
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  expenses        Expense[]
+  deletedExpenses DeletedExpense[]
+  members         GroupMember[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
 
   // Lifecycle: active by default; archived groups keep all historical
   // records (memberships, expenses, splits) and are read-only until
@@ -137,6 +139,25 @@ model Expense {
   @@index([createdById])
   @@index([editedById])
   @@map("expenses")
+}
+
+// Read-only archive of deleted expenses: the expense itself is hard-deleted, so
+// balances and every other query are unaffected; this keeps what it was.
+model DeletedExpense {
+  id          String   @id @default(cuid())
+  groupId     String
+  expenseId   String // id the expense had; it no longer exists
+  // The expense as the API returned it at deletion (ExpenseDetail: splits, creator, edit history)
+  snapshot    Json
+  deletedById String
+  deletedAt   DateTime @default(now())
+
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  deletedBy User  @relation(fields: [deletedById], references: [id], onDelete: Restrict)
+
+  @@index([groupId, deletedAt])
+  @@index([deletedById])
+  @@map("deleted_expenses")
 }
 
 // One row per edit of an expense, kept as its history.

@@ -1,5 +1,5 @@
 import { apiDelete, apiGet, apiGetWithMeta, apiPatch, apiPost } from "@/lib/api";
-import type { ExpenseDetail, ExpenseListItem, PaginationMeta } from "@/lib/types";
+import type { DeletedExpense, ExpenseDetail, ExpenseListItem, PaginationMeta } from "@/lib/types";
 
 // ─── Response shapes (matches API_DOCS.md) ───────────────────────────────────
 interface ExpensePayload {
@@ -8,6 +8,10 @@ interface ExpensePayload {
 
 interface ExpensesPayload {
   expenses: ExpenseListItem[];
+}
+
+interface DeletedExpensesPayload {
+  deletedExpenses: DeletedExpense[];
 }
 
 // ─── Request body / query types ───────────────────────────────────────────────
@@ -65,7 +69,7 @@ export function getExpense(groupId: string, expenseId: string) {
   return apiGet<ExpensePayload>(`${expensesUrl(groupId)}/${expenseId}`);
 }
 
-/** PATCH /api/groups/:groupId/expenses/:expenseId — OWNER */
+/** PATCH /api/groups/:groupId/expenses/:expenseId — owner, payer or creator */
 export function updateExpense(groupId: string, expenseId: string, body: UpdateExpenseBody) {
   return apiPatch<ExpensePayload, UpdateExpenseBody>(
     `${expensesUrl(groupId)}/${expenseId}`,
@@ -73,7 +77,14 @@ export function updateExpense(groupId: string, expenseId: string, body: UpdateEx
   );
 }
 
-/** DELETE /api/groups/:groupId/expenses/:expenseId — OWNER, 204 */
+/** DELETE /api/groups/:groupId/expenses/:expenseId — owner, payer or creator, 204 */
 export function deleteExpense(groupId: string, expenseId: string) {
   return apiDelete(`${expensesUrl(groupId)}/${expenseId}`);
+}
+
+/** GET /api/groups/:groupId/expenses/deleted — read-only history, newest first */
+export function listDeletedExpenses(groupId: string, query: { page?: number; limit?: number } = {}) {
+  return apiGetWithMeta<DeletedExpensesPayload, PaginationMeta>(`${expensesUrl(groupId)}/deleted`, {
+    params: query,
+  });
 }

@@ -8,6 +8,7 @@ export const expenseRouter = Router();
 //   POST   /api/groups/:groupId/expenses
 //   GET    /api/groups/:groupId/expenses
 //   GET    /api/groups/:groupId/expenses/mine   ← registered BEFORE /:expenseId
+//   GET    /api/groups/:groupId/expenses/deleted ← registered BEFORE /:expenseId
 //   GET    /api/groups/:groupId/expenses/:expenseId
 //   PATCH  /api/groups/:groupId/expenses/:expenseId
 //   DELETE /api/groups/:groupId/expenses/:expenseId
@@ -32,6 +33,12 @@ expenseRouter.get(
   "/:groupId/expenses/mine",
   requireAuth,
   expenseController.mine,
+);
+
+expenseRouter.get(
+  "/:groupId/expenses/deleted",
+  requireAuth,
+  expenseController.deleted,
 );
 
 expenseRouter.get(

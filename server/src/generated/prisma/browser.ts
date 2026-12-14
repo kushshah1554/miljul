@@ -38,6 +38,11 @@ export type GroupMember = Prisma.GroupMemberModel
  */
 export type Expense = Prisma.ExpenseModel
 /**
+ * Model DeletedExpense
+ * 
+ */
+export type DeletedExpense = Prisma.DeletedExpenseModel
+/**
  * Model ExpenseEdit
  * 
  */

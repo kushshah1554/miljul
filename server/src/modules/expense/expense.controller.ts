@@ -10,6 +10,7 @@ import {
   updateExpenseSchema,
   expenseIdParamSchema,
   listExpensesQuerySchema,
+  listDeletedExpensesQuerySchema,
 } from "./expense.validation";
 import * as expenseService from "./expense.service";
 
@@ -50,6 +51,22 @@ export const mine = asyncHandler(async (req: Request, res: Response) => {
   res.json(
     ok(
       { expenses: result.expenses },
+      pageMeta(result.total, result.page, result.limit),
+    ),
+  );
+});
+
+// GET /api/groups/:groupId/expenses/deleted (registered before /:expenseId)
+export const deleted = asyncHandler(async (req: Request, res: Response) => {
+  const authUser = requireFound(req.user, "Authentication required", 401);
+  const { groupId } = parseBody(groupIdParamSchema, req.params);
+  const query = parseBody(listDeletedExpensesQuerySchema, req.query);
+
+  const result = await expenseService.listDeletedExpenses(authUser.id, groupId, query);
+
+  res.json(
+    ok(
+      { deletedExpenses: result.deletedExpenses },
       pageMeta(result.total, result.page, result.limit),
     ),
   );

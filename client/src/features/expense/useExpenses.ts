@@ -4,6 +4,7 @@ import {
   createExpense,
   deleteExpense,
   getExpense,
+  listDeletedExpenses,
   listExpenses,
   listMyExpenses,
   updateExpense,
@@ -24,6 +25,8 @@ export const expenseKeys = {
     [...expenseKeys.all(groupId), "list", scope, query] as const,
   detail: (groupId: string, expenseId: string) =>
     [...expenseKeys.all(groupId), "detail", expenseId] as const,
+  // under `all`, so deleting an expense refreshes this list too
+  deleted: (groupId: string, page: number) => [...expenseKeys.all(groupId), "deleted", page] as const,
 };
 
 /** Any expense change moves balances too, so refetch both subtrees. */
@@ -50,6 +53,15 @@ export function useMyExpenses(groupId: string, query: ListExpensesQuery = {}) {
     queryKey: expenseKeys.list(groupId, "mine", query),
     queryFn: () => listMyExpenses(groupId, query),
     select: ({ data, meta }) => ({ expenses: data.expenses, meta }),
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useDeletedExpenses(groupId: string, page: number, limit: number) {
+  return useQuery({
+    queryKey: expenseKeys.deleted(groupId, page),
+    queryFn: () => listDeletedExpenses(groupId, { page, limit }),
+    select: ({ data, meta }) => ({ deletedExpenses: data.deletedExpenses, meta }),
     placeholderData: keepPreviousData,
   });
 }

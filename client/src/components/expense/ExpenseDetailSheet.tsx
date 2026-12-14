@@ -72,7 +72,7 @@ function ExpenseDetailBody({
       expense &&
       (await confirm({
         title: `Delete "${expense.description}"?`,
-        description: "This cannot be undone.",
+        description: "It will still be visible, read-only, in the Deleted tab.",
         confirmText: "Delete",
         destructive: true,
       }))
@@ -102,57 +102,7 @@ function ExpenseDetailBody({
         {isPending && <Skeleton className="h-24 w-full" />}
         {isError && <p className="text-sm text-destructive">{error.message}</p>}
 
-        {expense && (
-          <>
-            <p className="font-mono text-3xl font-bold">{rupees(expense.amount)}</p>
-            <div className="space-y-2">
-              <h3 className="text-sm font-medium">
-                Split between {expense.splits.length}{" "}
-                {expense.splits.length === 1 ? "person" : "people"}
-              </h3>
-              <ul className="space-y-1 rounded-2xl bg-card p-1.5">
-                {expense.splits.map((split) => (
-                  <li key={split.id} className="flex items-center justify-between gap-3 rounded-xl bg-background px-3 py-2.5">
-                    <span className="flex min-w-0 items-center gap-3">
-                      <UserAvatar user={split.user} className="size-8" fallbackClassName="bg-card" />
-                      <span className="truncate text-sm">{split.user.name}</span>
-                    </span>
-                    <span className="font-mono text-sm">{rupees(split.amount)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {expense.editedAt && (
-              <div className="space-y-2">
-                <h3 className="text-sm font-medium">Edit history</h3>
-                <ul className="space-y-1 rounded-2xl bg-card p-1.5">
-                  {expense.edits?.map((edit) => (
-                    <li key={edit.id} className="flex gap-3 rounded-xl bg-background px-3 py-2.5">
-                      <UserAvatar user={edit.editedBy} className="size-8" fallbackClassName="bg-card" />
-                      <div className="min-w-0 text-sm">
-                        <p>
-                          <span className="font-medium">{edit.editedBy.name}</span>{" "}
-                          <span className="text-muted-foreground">· {formatDateTime(edit.editedAt)}</span>
-                        </p>
-                        <ul className="text-muted-foreground">
-                          {edit.changes.map((c) => (
-                            <li key={c.field} className="break-words">{describeChange(c)}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </li>
-                  ))}
-                  {/* edits made before the history was kept */}
-                  {expense.edits?.length === 0 && (
-                    <li className="rounded-xl bg-background px-3 py-2.5 text-sm text-muted-foreground">
-                      {editedLabel(expense.editedAt, expense.editedBy)}
-                    </li>
-                  )}
-                </ul>
-              </div>
-            )}
-          </>
-        )}
+        {expense && <ExpenseDetailView expense={expense} />}
       </div>
 
       {expense && canManage(expense) && (
@@ -164,6 +114,61 @@ function ExpenseDetailBody({
             <Trash2 /> {remove.isPending ? "Deleting…" : "Delete"}
           </Button>
         </SheetFooter>
+      )}
+    </>
+  );
+}
+
+/** Amount, split and edit history of an expense; read-only, also used for deleted expenses. */
+export function ExpenseDetailView({ expense }: { expense: ExpenseDetail }) {
+  return (
+    <>
+      <p className="font-mono text-3xl font-bold">{rupees(expense.amount)}</p>
+      <div className="space-y-2">
+        <h3 className="text-sm font-medium">
+          Split between {expense.splits.length}{" "}
+          {expense.splits.length === 1 ? "person" : "people"}
+        </h3>
+        <ul className="space-y-1 rounded-2xl bg-card p-1.5">
+          {expense.splits.map((split) => (
+            <li key={split.id} className="flex items-center justify-between gap-3 rounded-xl bg-background px-3 py-2.5">
+              <span className="flex min-w-0 items-center gap-3">
+                <UserAvatar user={split.user} className="size-8" fallbackClassName="bg-card" />
+                <span className="truncate text-sm">{split.user.name}</span>
+              </span>
+              <span className="font-mono text-sm">{rupees(split.amount)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {expense.editedAt && (
+        <div className="space-y-2">
+          <h3 className="text-sm font-medium">Edit history</h3>
+          <ul className="space-y-1 rounded-2xl bg-card p-1.5">
+            {expense.edits?.map((edit) => (
+              <li key={edit.id} className="flex gap-3 rounded-xl bg-background px-3 py-2.5">
+                <UserAvatar user={edit.editedBy} className="size-8" fallbackClassName="bg-card" />
+                <div className="min-w-0 text-sm">
+                  <p>
+                    <span className="font-medium">{edit.editedBy.name}</span>{" "}
+                    <span className="text-muted-foreground">· {formatDateTime(edit.editedAt)}</span>
+                  </p>
+                  <ul className="text-muted-foreground">
+                    {edit.changes.map((c) => (
+                      <li key={c.field} className="break-words">{describeChange(c)}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+            {/* edits made before the history was kept */}
+            {expense.edits?.length === 0 && (
+              <li className="rounded-xl bg-background px-3 py-2.5 text-sm text-muted-foreground">
+                {editedLabel(expense.editedAt, expense.editedBy)}
+              </li>
+            )}
+          </ul>
+        </div>
       )}
     </>
   );

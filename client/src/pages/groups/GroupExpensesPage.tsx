@@ -7,8 +7,9 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsList, TabsPanels } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsPanels } from "@/components/ui/tabs";
 import { UserAvatar } from "@/components/ui/user-avatar";
+import { DeletedExpenses } from "@/components/expense/DeletedExpenses";
 import { ExpenseDetailSheet } from "@/components/expense/ExpenseDetailSheet";
 import { ExpenseFormSheet } from "@/components/expense/ExpenseFormSheet";
 
@@ -28,6 +29,13 @@ const TABS: Array<{ value: Scope; label: string }> = [
   { value: "mine", label: "Mine" },
 ];
 
+type View = "expenses" | "deleted";
+
+const VIEWS: Array<{ value: View; label: string }> = [
+  { value: "expenses", label: "Expenses" },
+  { value: "deleted", label: "Deleted" },
+];
+
 const PAGE_SIZE = 8;
 
 /** Picked dates are local days; send their local start/end so the whole `to` day is included. */
@@ -41,6 +49,7 @@ function dateRange(from: string, to: string): ListExpensesQuery {
 export default function GroupExpensesPage() {
   const group = useCurrentGroup();
   const me = useAuthStore((s) => s.user?.id ?? "");
+  const [view, setView] = useState<View>("expenses");
   const [scope, setScope] = useState<Scope>("all");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -49,69 +58,77 @@ export default function GroupExpensesPage() {
   const [editing, setEditing] = useState<ExpenseDetail | null | undefined>(undefined);
 
   return (
-    <section className="surface space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Expenses</h2>
-        {!group.isArchived && (
-          <Button size="sm" onClick={() => setEditing(null)}>
-            <Plus /> Add expense
-          </Button>
-        )}
-      </div>
-
-      <Tabs items={TABS} value={scope} onValueChange={setScope} className="space-y-3">
-        <div className="flex flex-wrap items-end gap-2">
-          <TabsList label="Which expenses" className="bg-background" />
-
-          <div className="ml-auto flex flex-wrap items-end gap-2">
-            <div className="space-y-1">
-              <Label htmlFor="expense-from" className="text-xs">From</Label>
-              <DatePicker
-                id="expense-from"
-                placeholder="From date"
-                className="w-40"
-                value={from}
-                max={to || undefined}
-                onChange={setFrom}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="expense-to" className="text-xs">To</Label>
-              <DatePicker
-                id="expense-to"
-                placeholder="To date"
-                className="w-40"
-                value={to}
-                min={from || undefined}
-                onChange={setTo}
-              />
-            </div>
-            {(from || to) && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setFrom("");
-                  setTo("");
-                }}
-              >
-                <X /> Clear
-              </Button>
-            )}
-          </div>
+    <>
+      <Tabs items={VIEWS} value={view} onValueChange={setView} className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <TabsList label="Expense sections" />
+          {!group.isArchived && (
+            <Button size="sm" className="ml-auto" onClick={() => setEditing(null)}>
+              <Plus /> Add expense
+            </Button>
+          )}
         </div>
 
-        <TabsPanels className="space-y-3">
-          {/* key: a new scope or date range remounts the list, resetting it to page 1 */}
-          <ExpenseList
-            key={`${scope}|${from}|${to}`}
-            groupId={group.id}
-            scope={scope}
-            range={dateRange(from, to)}
-            filtered={!!(from || to)}
-            onSelect={setViewingId}
-          />
-        </TabsPanels>
+        <TabsContent value="expenses" className="surface space-y-3">
+          <Tabs items={TABS} value={scope} onValueChange={setScope} className="space-y-3">
+            <div className="flex flex-wrap items-end gap-2">
+              <TabsList label="Which expenses" className="bg-background" />
+
+              <div className="ml-auto flex flex-wrap items-end gap-2">
+                <div className="space-y-1">
+                  <Label htmlFor="expense-from" className="text-xs">From</Label>
+                  <DatePicker
+                    id="expense-from"
+                    placeholder="From date"
+                    className="w-40"
+                    value={from}
+                    max={to || undefined}
+                    onChange={setFrom}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="expense-to" className="text-xs">To</Label>
+                  <DatePicker
+                    id="expense-to"
+                    placeholder="To date"
+                    className="w-40"
+                    value={to}
+                    min={from || undefined}
+                    onChange={setTo}
+                  />
+                </div>
+                {(from || to) && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setFrom("");
+                      setTo("");
+                    }}
+                  >
+                    <X /> Clear
+                  </Button>
+                )}
+              </div>
+            </div>
+
+            <TabsPanels className="space-y-3">
+              {/* key: a new scope or date range remounts the list, resetting it to page 1 */}
+              <ExpenseList
+                key={`${scope}|${from}|${to}`}
+                groupId={group.id}
+                scope={scope}
+                range={dateRange(from, to)}
+                filtered={!!(from || to)}
+                onSelect={setViewingId}
+              />
+            </TabsPanels>
+          </Tabs>
+        </TabsContent>
+
+        <TabsContent value="deleted" className="surface space-y-3">
+          <DeletedExpenses groupId={group.id} />
+        </TabsContent>
       </Tabs>
 
       <ExpenseDetailSheet
@@ -130,7 +147,7 @@ export default function GroupExpensesPage() {
         onOpenChange={(open) => !open && setEditing(undefined)}
         expense={editing ?? undefined}
       />
-    </section>
+    </>
   );
 }
 

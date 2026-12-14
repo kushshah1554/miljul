@@ -232,6 +232,7 @@ export type GroupWhereInput = {
   choresPausedAt?: Prisma.DateTimeNullableFilter<"Group"> | Date | string | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   expenses?: Prisma.ExpenseListRelationFilter
+  deletedExpenses?: Prisma.DeletedExpenseListRelationFilter
   members?: Prisma.GroupMemberListRelationFilter
   chores?: Prisma.ChoreListRelationFilter
   chorePauses?: Prisma.ChorePauseListRelationFilter
@@ -254,6 +255,7 @@ export type GroupOrderByWithRelationInput = {
   choresPausedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdBy?: Prisma.UserOrderByWithRelationInput
   expenses?: Prisma.ExpenseOrderByRelationAggregateInput
+  deletedExpenses?: Prisma.DeletedExpenseOrderByRelationAggregateInput
   members?: Prisma.GroupMemberOrderByRelationAggregateInput
   chores?: Prisma.ChoreOrderByRelationAggregateInput
   chorePauses?: Prisma.ChorePauseOrderByRelationAggregateInput
@@ -279,6 +281,7 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   choresPausedAt?: Prisma.DateTimeNullableFilter<"Group"> | Date | string | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   expenses?: Prisma.ExpenseListRelationFilter
+  deletedExpenses?: Prisma.DeletedExpenseListRelationFilter
   members?: Prisma.GroupMemberListRelationFilter
   chores?: Prisma.ChoreListRelationFilter
   chorePauses?: Prisma.ChorePauseListRelationFilter
@@ -334,6 +337,7 @@ export type GroupCreateInput = {
   choresPausedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
@@ -355,6 +359,7 @@ export type GroupUncheckedCreateInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
@@ -376,6 +381,7 @@ export type GroupUpdateInput = {
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
@@ -397,6 +403,7 @@ export type GroupUncheckedUpdateInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
@@ -581,6 +588,20 @@ export type GroupUpdateOneRequiredWithoutExpensesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutExpensesInput, Prisma.GroupUpdateWithoutExpensesInput>, Prisma.GroupUncheckedUpdateWithoutExpensesInput>
 }
 
+export type GroupCreateNestedOneWithoutDeletedExpensesInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutDeletedExpensesInput, Prisma.GroupUncheckedCreateWithoutDeletedExpensesInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutDeletedExpensesInput
+  connect?: Prisma.GroupWhereUniqueInput
+}
+
+export type GroupUpdateOneRequiredWithoutDeletedExpensesNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutDeletedExpensesInput, Prisma.GroupUncheckedCreateWithoutDeletedExpensesInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutDeletedExpensesInput
+  upsert?: Prisma.GroupUpsertWithoutDeletedExpensesInput
+  connect?: Prisma.GroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutDeletedExpensesInput, Prisma.GroupUpdateWithoutDeletedExpensesInput>, Prisma.GroupUncheckedUpdateWithoutDeletedExpensesInput>
+}
+
 export type GroupCreateNestedOneWithoutChoresInput = {
   create?: Prisma.XOR<Prisma.GroupCreateWithoutChoresInput, Prisma.GroupUncheckedCreateWithoutChoresInput>
   connectOrCreate?: Prisma.GroupCreateOrConnectWithoutChoresInput
@@ -663,6 +684,7 @@ export type GroupCreateWithoutCreatedByInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
@@ -683,6 +705,7 @@ export type GroupUncheckedCreateWithoutCreatedByInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
@@ -747,6 +770,7 @@ export type GroupCreateWithoutMembersInput = {
   choresPausedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
@@ -767,6 +791,7 @@ export type GroupUncheckedCreateWithoutMembersInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
@@ -803,6 +828,7 @@ export type GroupUpdateWithoutMembersInput = {
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
@@ -823,6 +849,7 @@ export type GroupUncheckedUpdateWithoutMembersInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
@@ -842,6 +869,7 @@ export type GroupCreateWithoutExpensesInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
@@ -862,6 +890,7 @@ export type GroupUncheckedCreateWithoutExpensesInput = {
   archivedAt?: Date | string | null
   timezone?: string
   choresPausedAt?: Date | string | null
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
@@ -898,6 +927,7 @@ export type GroupUpdateWithoutExpensesInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
@@ -918,6 +948,107 @@ export type GroupUncheckedUpdateWithoutExpensesInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
+  chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
+  chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
+  anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUncheckedUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupCreateWithoutDeletedExpensesInput = {
+  id?: string
+  name: string
+  description?: string | null
+  joinCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isArchived?: boolean
+  archivedAt?: Date | string | null
+  timezone?: string
+  choresPausedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
+  chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
+  chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
+  anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementCreateNestedManyWithoutGroupInput
+}
+
+export type GroupUncheckedCreateWithoutDeletedExpensesInput = {
+  id?: string
+  name: string
+  description?: string | null
+  joinCode?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isArchived?: boolean
+  archivedAt?: Date | string | null
+  timezone?: string
+  choresPausedAt?: Date | string | null
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
+  chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
+  chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
+  anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutGroupInput
+  settlements?: Prisma.SettlementUncheckedCreateNestedManyWithoutGroupInput
+}
+
+export type GroupCreateOrConnectWithoutDeletedExpensesInput = {
+  where: Prisma.GroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupCreateWithoutDeletedExpensesInput, Prisma.GroupUncheckedCreateWithoutDeletedExpensesInput>
+}
+
+export type GroupUpsertWithoutDeletedExpensesInput = {
+  update: Prisma.XOR<Prisma.GroupUpdateWithoutDeletedExpensesInput, Prisma.GroupUncheckedUpdateWithoutDeletedExpensesInput>
+  create: Prisma.XOR<Prisma.GroupCreateWithoutDeletedExpensesInput, Prisma.GroupUncheckedCreateWithoutDeletedExpensesInput>
+  where?: Prisma.GroupWhereInput
+}
+
+export type GroupUpdateToOneWithWhereWithoutDeletedExpensesInput = {
+  where?: Prisma.GroupWhereInput
+  data: Prisma.XOR<Prisma.GroupUpdateWithoutDeletedExpensesInput, Prisma.GroupUncheckedUpdateWithoutDeletedExpensesInput>
+}
+
+export type GroupUpdateWithoutDeletedExpensesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
+  chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
+  chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
+  anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutGroupNestedInput
+  settlements?: Prisma.SettlementUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupUncheckedUpdateWithoutDeletedExpensesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
@@ -939,6 +1070,7 @@ export type GroupCreateWithoutChoresInput = {
   choresPausedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
@@ -959,6 +1091,7 @@ export type GroupUncheckedCreateWithoutChoresInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
@@ -995,6 +1128,7 @@ export type GroupUpdateWithoutChoresInput = {
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
@@ -1015,6 +1149,7 @@ export type GroupUncheckedUpdateWithoutChoresInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
@@ -1035,6 +1170,7 @@ export type GroupCreateWithoutChorePausesInput = {
   choresPausedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageCreateNestedManyWithoutGroupInput
@@ -1055,6 +1191,7 @@ export type GroupUncheckedCreateWithoutChorePausesInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedCreateNestedManyWithoutGroupInput
@@ -1091,6 +1228,7 @@ export type GroupUpdateWithoutChorePausesInput = {
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUpdateManyWithoutGroupNestedInput
@@ -1111,6 +1249,7 @@ export type GroupUncheckedUpdateWithoutChorePausesInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   anonymousMessages?: Prisma.AnonymousMessageUncheckedUpdateManyWithoutGroupNestedInput
@@ -1131,6 +1270,7 @@ export type GroupCreateWithoutAnonymousMessagesInput = {
   choresPausedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
@@ -1151,6 +1291,7 @@ export type GroupUncheckedCreateWithoutAnonymousMessagesInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
@@ -1187,6 +1328,7 @@ export type GroupUpdateWithoutAnonymousMessagesInput = {
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
@@ -1207,6 +1349,7 @@ export type GroupUncheckedUpdateWithoutAnonymousMessagesInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
@@ -1227,6 +1370,7 @@ export type GroupCreateWithoutAnonymousMessageQuotasInput = {
   choresPausedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
@@ -1247,6 +1391,7 @@ export type GroupUncheckedCreateWithoutAnonymousMessageQuotasInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
@@ -1283,6 +1428,7 @@ export type GroupUpdateWithoutAnonymousMessageQuotasInput = {
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
@@ -1303,6 +1449,7 @@ export type GroupUncheckedUpdateWithoutAnonymousMessageQuotasInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
@@ -1323,6 +1470,7 @@ export type GroupCreateWithoutSettlementsInput = {
   choresPausedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutGroupsCreatedInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseCreateNestedManyWithoutGroupInput
@@ -1343,6 +1491,7 @@ export type GroupUncheckedCreateWithoutSettlementsInput = {
   timezone?: string
   choresPausedAt?: Date | string | null
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutGroupInput
   members?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   chores?: Prisma.ChoreUncheckedCreateNestedManyWithoutGroupInput
   chorePauses?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutGroupInput
@@ -1379,6 +1528,7 @@ export type GroupUpdateWithoutSettlementsInput = {
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutGroupsCreatedNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
@@ -1399,6 +1549,7 @@ export type GroupUncheckedUpdateWithoutSettlementsInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
@@ -1431,6 +1582,7 @@ export type GroupUpdateWithoutCreatedByInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUpdateManyWithoutGroupNestedInput
@@ -1451,6 +1603,7 @@ export type GroupUncheckedUpdateWithoutCreatedByInput = {
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   choresPausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  deletedExpenses?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutGroupNestedInput
   members?: Prisma.GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   chores?: Prisma.ChoreUncheckedUpdateManyWithoutGroupNestedInput
   chorePauses?: Prisma.ChorePauseUncheckedUpdateManyWithoutGroupNestedInput
@@ -1479,6 +1632,7 @@ export type GroupUncheckedUpdateManyWithoutCreatedByInput = {
 
 export type GroupCountOutputType = {
   expenses: number
+  deletedExpenses: number
   members: number
   chores: number
   chorePauses: number
@@ -1489,6 +1643,7 @@ export type GroupCountOutputType = {
 
 export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   expenses?: boolean | GroupCountOutputTypeCountExpensesArgs
+  deletedExpenses?: boolean | GroupCountOutputTypeCountDeletedExpensesArgs
   members?: boolean | GroupCountOutputTypeCountMembersArgs
   chores?: boolean | GroupCountOutputTypeCountChoresArgs
   chorePauses?: boolean | GroupCountOutputTypeCountChorePausesArgs
@@ -1512,6 +1667,13 @@ export type GroupCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
  */
 export type GroupCountOutputTypeCountExpensesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ExpenseWhereInput
+}
+
+/**
+ * GroupCountOutputType without action
+ */
+export type GroupCountOutputTypeCountDeletedExpensesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DeletedExpenseWhereInput
 }
 
 /**
@@ -1571,6 +1733,7 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   choresPausedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   expenses?: boolean | Prisma.Group$expensesArgs<ExtArgs>
+  deletedExpenses?: boolean | Prisma.Group$deletedExpensesArgs<ExtArgs>
   members?: boolean | Prisma.Group$membersArgs<ExtArgs>
   chores?: boolean | Prisma.Group$choresArgs<ExtArgs>
   chorePauses?: boolean | Prisma.Group$chorePausesArgs<ExtArgs>
@@ -1628,6 +1791,7 @@ export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   expenses?: boolean | Prisma.Group$expensesArgs<ExtArgs>
+  deletedExpenses?: boolean | Prisma.Group$deletedExpensesArgs<ExtArgs>
   members?: boolean | Prisma.Group$membersArgs<ExtArgs>
   chores?: boolean | Prisma.Group$choresArgs<ExtArgs>
   chorePauses?: boolean | Prisma.Group$chorePausesArgs<ExtArgs>
@@ -1648,6 +1812,7 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     createdBy: Prisma.$UserPayload<ExtArgs>
     expenses: Prisma.$ExpensePayload<ExtArgs>[]
+    deletedExpenses: Prisma.$DeletedExpensePayload<ExtArgs>[]
     members: Prisma.$GroupMemberPayload<ExtArgs>[]
     chores: Prisma.$ChorePayload<ExtArgs>[]
     chorePauses: Prisma.$ChorePausePayload<ExtArgs>[]
@@ -2063,6 +2228,7 @@ export interface Prisma__GroupClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   expenses<T extends Prisma.Group$expensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$expensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deletedExpenses<T extends Prisma.Group$deletedExpensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$deletedExpensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeletedExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   members<T extends Prisma.Group$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chores<T extends Prisma.Group$choresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$choresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chorePauses<T extends Prisma.Group$chorePausesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$chorePausesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChorePausePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2531,6 +2697,30 @@ export type Group$expensesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ExpenseScalarFieldEnum | Prisma.ExpenseScalarFieldEnum[]
+}
+
+/**
+ * Group.deletedExpenses
+ */
+export type Group$deletedExpensesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeletedExpense
+   */
+  select?: Prisma.DeletedExpenseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeletedExpense
+   */
+  omit?: Prisma.DeletedExpenseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeletedExpenseInclude<ExtArgs> | null
+  where?: Prisma.DeletedExpenseWhereInput
+  orderBy?: Prisma.DeletedExpenseOrderByWithRelationInput | Prisma.DeletedExpenseOrderByWithRelationInput[]
+  cursor?: Prisma.DeletedExpenseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DeletedExpenseScalarFieldEnum | Prisma.DeletedExpenseScalarFieldEnum[]
 }
 
 /**

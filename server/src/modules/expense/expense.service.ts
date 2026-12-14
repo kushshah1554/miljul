@@ -457,7 +457,7 @@ export async function updateExpense(
 }
 
 /**
- * Deletes an expense (and its splits, via cascade).
+ * Deletes an expense (and its splits, via cascade), keeping a read-only copy in DeletedExpense.
  * Authorization: group OWNER, the expense's payer, or its creator.
  */
 export async function deleteExpense(
@@ -472,14 +472,26 @@ export async function deleteExpense(
     // 2. Verify the group is active.
     await assertGroupActive(tx, groupId);
 
-    // 3. Verify the expense belongs to this group; owner or payer only.
-    const expense = await tx.expense.findFirst({
-      where: { id: expenseId, groupId },
-      select: { id: true, paidById: true, createdById: true },
-    });
-    assertCanManage(callerRole, authUserId, requireFound(expense, "Expense not found", 404), "delete");
+    // 3. Verify the expense belongs to this group; owner, payer or creator only.
+    const expense = requireFound(
+      await tx.expense.findFirst({ where: { id: expenseId, groupId }, select: expenseDetailSelect }),
+      "Expense not found",
+      404,
+    );
+    assertCanManage(callerRole, authUserId, expense, "delete");
 
-    // 4. Delete the expense; ExpenseSplit rows are removed by ON DELETE CASCADE.
+    // 4. Keep a read-only copy for the "Deleted" history, in the same transaction as the delete.
+    //    JSON round-trip: Decimals and Dates become the strings the API returns.
+    await tx.deletedExpense.create({
+      data: {
+        groupId,
+        expenseId,
+        snapshot: JSON.parse(JSON.stringify(expense)) as Prisma.InputJsonValue,
+        deletedById: authUserId,
+      },
+    });
+
+    // 5. Delete the expense; splits and edit history are removed by ON DELETE CASCADE.
     await tx.expense.delete({ where: { id: expenseId } });
   });
 }
@@ -536,4 +548,35 @@ export async function getMyExpenses(
   ]);
 
   return { expenses, total, page, limit };
+}
+
+/**
+ * Deleted expenses of a group, newest first: read-only history of what was
+ * deleted, by whom and when. Any member may read it.
+ */
+export async function listDeletedExpenses(
+  authUserId: string,
+  groupId: string,
+  query: { page: number; limit: number },
+) {
+  await requireMember(prisma, authUserId, groupId);
+
+  const [deletedExpenses, total] = await Promise.all([
+    prisma.deletedExpense.findMany({
+      where: { groupId },
+      select: {
+        id: true,
+        expenseId: true,
+        snapshot: true,
+        deletedAt: true,
+        deletedBy: { select: safeUserSelect },
+      },
+      orderBy: [{ deletedAt: "desc" }, { id: "desc" }],
+      skip: (query.page - 1) * query.limit,
+      take: query.limit,
+    }),
+    prisma.deletedExpense.count({ where: { groupId } }),
+  ]);
+
+  return { deletedExpenses, total, page: query.page, limit: query.limit };
 }

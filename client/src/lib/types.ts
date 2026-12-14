@@ -58,6 +58,15 @@ export type GroupMemberRecord = {
 };
 
 /** Split record embedded in an expense */
+/** A deleted expense, kept read-only: `snapshot` is the expense as it was when deleted */
+export type DeletedExpense = {
+  id: string;
+  expenseId: string;
+  snapshot: ExpenseDetail;
+  deletedAt: string; // ISO date string
+  deletedBy: MemberUser;
+};
+
 /** One changed field of an expense edit; amounts are decimal strings, payer values are names */
 export type ExpenseChange = {
   field: "description" | "amount" | "payer" | "splits";
