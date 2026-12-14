@@ -40,6 +40,7 @@ export const assignmentSelect = {
   replacedById: true,
   user: { select: choreUserSelect },
   closedBy: { select: choreUserSelect },
+  submittedBy: { select: choreUserSelect },
   replacedBy: { select: { user: { select: choreUserSelect } } },
   // Needed to derive isOverdue (a frozen clock stops deadlines) and choreName.
   chore: { select: { name: true, frozenAt: true } },

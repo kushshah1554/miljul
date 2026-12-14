@@ -191,7 +191,10 @@ export function getAssignment(
 
 // ─── Assignee actions ─────────────────────────────────────────────────────────
 
-/** Marks work done; allowed after the deadline (an OVERDUE fine stays). */
+/**
+ * Marks work done; allowed after the deadline (an OVERDUE fine stays).
+ * The assignee, or the owner on their behalf; the usual review rules then apply.
+ */
 export function submitAssignment(
   userId: string,
   groupId: string,
@@ -201,7 +204,9 @@ export function submitAssignment(
 ) {
   return withChores(userId, groupId, { write: true }, async (ctx) => {
     const { assignment } = await findAssignment(ctx, choreId, assignmentId);
-    assertAssignee(assignment, userId);
+    if (assignment.userId !== userId && ctx.role !== GroupRole.OWNER) {
+      throw new AppError(403, "Only the assignee or the group owner can submit this turn");
+    }
     assertStatus(assignment, [ChoreAssignmentStatus.PENDING]);
 
     const first = await ctx.tx.choreAssignment.findUniqueOrThrow({
@@ -215,6 +220,7 @@ export function submitAssignment(
         firstSubmittedAt: first.firstSubmittedAt ?? ctx.now,
         submittedAt: ctx.now,
         submissionNote: input.note ?? null,
+        submittedById: userId,
       },
     });
     return { assignment: await loadAssignment(ctx, assignmentId) };

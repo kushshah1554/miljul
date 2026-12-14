@@ -2029,6 +2029,7 @@ export const ChoreAssignmentScalarFieldEnum = {
   firstSubmittedAt: 'firstSubmittedAt',
   submittedAt: 'submittedAt',
   submissionNote: 'submissionNote',
+  submittedById: 'submittedById',
   autoSubmitted: 'autoSubmitted',
   skipRequestedAt: 'skipRequestedAt',
   skipRequestReason: 'skipRequestReason',

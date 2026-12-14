@@ -226,6 +226,7 @@ export type UserWhereInput = {
   choreParticipations?: Prisma.ChoreParticipantListRelationFilter
   choreAssignments?: Prisma.ChoreAssignmentListRelationFilter
   choreAssignmentsClosed?: Prisma.ChoreAssignmentListRelationFilter
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentListRelationFilter
   choreReviews?: Prisma.ChoreReviewListRelationFilter
   choreFinesOwed?: Prisma.ChoreFineListRelationFilter
   choreFinesVoided?: Prisma.ChoreFineListRelationFilter
@@ -261,6 +262,7 @@ export type UserOrderByWithRelationInput = {
   choreParticipations?: Prisma.ChoreParticipantOrderByRelationAggregateInput
   choreAssignments?: Prisma.ChoreAssignmentOrderByRelationAggregateInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentOrderByRelationAggregateInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentOrderByRelationAggregateInput
   choreReviews?: Prisma.ChoreReviewOrderByRelationAggregateInput
   choreFinesOwed?: Prisma.ChoreFineOrderByRelationAggregateInput
   choreFinesVoided?: Prisma.ChoreFineOrderByRelationAggregateInput
@@ -299,6 +301,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   choreParticipations?: Prisma.ChoreParticipantListRelationFilter
   choreAssignments?: Prisma.ChoreAssignmentListRelationFilter
   choreAssignmentsClosed?: Prisma.ChoreAssignmentListRelationFilter
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentListRelationFilter
   choreReviews?: Prisma.ChoreReviewListRelationFilter
   choreFinesOwed?: Prisma.ChoreFineListRelationFilter
   choreFinesVoided?: Prisma.ChoreFineListRelationFilter
@@ -364,6 +367,7 @@ export type UserCreateInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -399,6 +403,7 @@ export type UserUncheckedCreateInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -434,6 +439,7 @@ export type UserUpdateInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -469,6 +475,7 @@ export type UserUncheckedUpdateInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -732,6 +739,12 @@ export type UserCreateNestedOneWithoutChoreAssignmentsClosedInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChoreAssignmentsSubmittedInput, Prisma.UserUncheckedCreateWithoutChoreAssignmentsSubmittedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChoreAssignmentsSubmittedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutChoreAssignmentsInput, Prisma.UserUncheckedCreateWithoutChoreAssignmentsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutChoreAssignmentsInput
@@ -748,6 +761,16 @@ export type UserUpdateOneWithoutChoreAssignmentsClosedNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChoreAssignmentsClosedInput, Prisma.UserUpdateWithoutChoreAssignmentsClosedInput>, Prisma.UserUncheckedUpdateWithoutChoreAssignmentsClosedInput>
+}
+
+export type UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChoreAssignmentsSubmittedInput, Prisma.UserUncheckedCreateWithoutChoreAssignmentsSubmittedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChoreAssignmentsSubmittedInput
+  upsert?: Prisma.UserUpsertWithoutChoreAssignmentsSubmittedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChoreAssignmentsSubmittedInput, Prisma.UserUpdateWithoutChoreAssignmentsSubmittedInput>, Prisma.UserUncheckedUpdateWithoutChoreAssignmentsSubmittedInput>
 }
 
 export type UserCreateNestedOneWithoutChoreReviewsInput = {
@@ -931,6 +954,7 @@ export type UserCreateWithoutGroupsCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -965,6 +989,7 @@ export type UserUncheckedCreateWithoutGroupsCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -1015,6 +1040,7 @@ export type UserUpdateWithoutGroupsCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -1049,6 +1075,7 @@ export type UserUncheckedUpdateWithoutGroupsCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -1083,6 +1110,7 @@ export type UserCreateWithoutGroupMembershipsInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -1117,6 +1145,7 @@ export type UserUncheckedCreateWithoutGroupMembershipsInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -1167,6 +1196,7 @@ export type UserUpdateWithoutGroupMembershipsInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -1201,6 +1231,7 @@ export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -1235,6 +1266,7 @@ export type UserCreateWithoutExpensesPaidInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -1269,6 +1301,7 @@ export type UserUncheckedCreateWithoutExpensesPaidInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -1308,6 +1341,7 @@ export type UserCreateWithoutExpensesCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -1342,6 +1376,7 @@ export type UserUncheckedCreateWithoutExpensesCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -1381,6 +1416,7 @@ export type UserCreateWithoutExpensesEditedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -1415,6 +1451,7 @@ export type UserUncheckedCreateWithoutExpensesEditedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -1465,6 +1502,7 @@ export type UserUpdateWithoutExpensesPaidInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -1499,6 +1537,7 @@ export type UserUncheckedUpdateWithoutExpensesPaidInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -1544,6 +1583,7 @@ export type UserUpdateWithoutExpensesCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -1578,6 +1618,7 @@ export type UserUncheckedUpdateWithoutExpensesCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -1623,6 +1664,7 @@ export type UserUpdateWithoutExpensesEditedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -1657,6 +1699,7 @@ export type UserUncheckedUpdateWithoutExpensesEditedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -1691,6 +1734,7 @@ export type UserCreateWithoutExpensesDeletedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -1725,6 +1769,7 @@ export type UserUncheckedCreateWithoutExpensesDeletedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -1775,6 +1820,7 @@ export type UserUpdateWithoutExpensesDeletedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -1809,6 +1855,7 @@ export type UserUncheckedUpdateWithoutExpensesDeletedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -1843,6 +1890,7 @@ export type UserCreateWithoutExpenseEditsInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -1877,6 +1925,7 @@ export type UserUncheckedCreateWithoutExpenseEditsInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -1927,6 +1976,7 @@ export type UserUpdateWithoutExpenseEditsInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -1961,6 +2011,7 @@ export type UserUncheckedUpdateWithoutExpenseEditsInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -1995,6 +2046,7 @@ export type UserCreateWithoutExpenseSplitsInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -2029,6 +2081,7 @@ export type UserUncheckedCreateWithoutExpenseSplitsInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -2079,6 +2132,7 @@ export type UserUpdateWithoutExpenseSplitsInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -2113,6 +2167,7 @@ export type UserUncheckedUpdateWithoutExpenseSplitsInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -2147,6 +2202,7 @@ export type UserCreateWithoutChoresCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -2181,6 +2237,7 @@ export type UserUncheckedCreateWithoutChoresCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -2231,6 +2288,7 @@ export type UserUpdateWithoutChoresCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -2265,6 +2323,7 @@ export type UserUncheckedUpdateWithoutChoresCreatedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -2299,6 +2358,7 @@ export type UserCreateWithoutChoreParticipationsInput = {
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -2333,6 +2393,7 @@ export type UserUncheckedCreateWithoutChoreParticipationsInput = {
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -2383,6 +2444,7 @@ export type UserUpdateWithoutChoreParticipationsInput = {
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -2417,6 +2479,7 @@ export type UserUncheckedUpdateWithoutChoreParticipationsInput = {
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -2451,6 +2514,7 @@ export type UserCreateWithoutChoreAssignmentsInput = {
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -2485,6 +2549,7 @@ export type UserUncheckedCreateWithoutChoreAssignmentsInput = {
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -2524,6 +2589,7 @@ export type UserCreateWithoutChoreAssignmentsClosedInput = {
   choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -2558,6 +2624,7 @@ export type UserUncheckedCreateWithoutChoreAssignmentsClosedInput = {
   choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -2574,6 +2641,81 @@ export type UserUncheckedCreateWithoutChoreAssignmentsClosedInput = {
 export type UserCreateOrConnectWithoutChoreAssignmentsClosedInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutChoreAssignmentsClosedInput, Prisma.UserUncheckedCreateWithoutChoreAssignmentsClosedInput>
+}
+
+export type UserCreateWithoutChoreAssignmentsSubmittedInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseCreateNestedManyWithoutPaidByInput
+  expensesCreated?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
+  expensesEdited?: Prisma.ExpenseCreateNestedManyWithoutEditedByInput
+  expenseEdits?: Prisma.ExpenseEditCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseCreateNestedManyWithoutDeletedByInput
+  expenseSplits?: Prisma.ExpenseSplitCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementCreateNestedManyWithoutCreatedByInput
+  settlementsDeleted?: Prisma.SettlementCreateNestedManyWithoutDeletedByInput
+}
+
+export type UserUncheckedCreateWithoutChoreAssignmentsSubmittedInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  googleId?: string | null
+  profileUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  groupsCreated?: Prisma.GroupUncheckedCreateNestedManyWithoutCreatedByInput
+  groupMemberships?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutUserInput
+  expensesPaid?: Prisma.ExpenseUncheckedCreateNestedManyWithoutPaidByInput
+  expensesCreated?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  expensesEdited?: Prisma.ExpenseUncheckedCreateNestedManyWithoutEditedByInput
+  expenseEdits?: Prisma.ExpenseEditUncheckedCreateNestedManyWithoutEditedByInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedCreateNestedManyWithoutDeletedByInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedCreateNestedManyWithoutUserInput
+  choresCreated?: Prisma.ChoreUncheckedCreateNestedManyWithoutCreatedByInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutPausedByInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedCreateNestedManyWithoutResumedByInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedCreateNestedManyWithoutUserInput
+  settlementsPaid?: Prisma.SettlementUncheckedCreateNestedManyWithoutFromUserInput
+  settlementsReceived?: Prisma.SettlementUncheckedCreateNestedManyWithoutToUserInput
+  settlementsRecorded?: Prisma.SettlementUncheckedCreateNestedManyWithoutCreatedByInput
+  settlementsDeleted?: Prisma.SettlementUncheckedCreateNestedManyWithoutDeletedByInput
+}
+
+export type UserCreateOrConnectWithoutChoreAssignmentsSubmittedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChoreAssignmentsSubmittedInput, Prisma.UserUncheckedCreateWithoutChoreAssignmentsSubmittedInput>
 }
 
 export type UserUpsertWithoutChoreAssignmentsInput = {
@@ -2608,6 +2750,7 @@ export type UserUpdateWithoutChoreAssignmentsInput = {
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -2642,6 +2785,7 @@ export type UserUncheckedUpdateWithoutChoreAssignmentsInput = {
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -2687,6 +2831,7 @@ export type UserUpdateWithoutChoreAssignmentsClosedInput = {
   choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -2721,6 +2866,88 @@ export type UserUncheckedUpdateWithoutChoreAssignmentsClosedInput = {
   choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUncheckedUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUncheckedUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUncheckedUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUncheckedUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUncheckedUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUncheckedUpdateManyWithoutCreatedByNestedInput
+  settlementsDeleted?: Prisma.SettlementUncheckedUpdateManyWithoutDeletedByNestedInput
+}
+
+export type UserUpsertWithoutChoreAssignmentsSubmittedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChoreAssignmentsSubmittedInput, Prisma.UserUncheckedUpdateWithoutChoreAssignmentsSubmittedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChoreAssignmentsSubmittedInput, Prisma.UserUncheckedCreateWithoutChoreAssignmentsSubmittedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChoreAssignmentsSubmittedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChoreAssignmentsSubmittedInput, Prisma.UserUncheckedUpdateWithoutChoreAssignmentsSubmittedInput>
+}
+
+export type UserUpdateWithoutChoreAssignmentsSubmittedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUpdateManyWithoutPaidByNestedInput
+  expensesCreated?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
+  expensesEdited?: Prisma.ExpenseUpdateManyWithoutEditedByNestedInput
+  expenseEdits?: Prisma.ExpenseEditUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUpdateManyWithoutDeletedByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
+  choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
+  choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
+  choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
+  chorePausesStarted?: Prisma.ChorePauseUpdateManyWithoutPausedByNestedInput
+  chorePausesEnded?: Prisma.ChorePauseUpdateManyWithoutResumedByNestedInput
+  anonymousMessageQuotas?: Prisma.AnonymousMessageQuotaUpdateManyWithoutUserNestedInput
+  settlementsPaid?: Prisma.SettlementUpdateManyWithoutFromUserNestedInput
+  settlementsReceived?: Prisma.SettlementUpdateManyWithoutToUserNestedInput
+  settlementsRecorded?: Prisma.SettlementUpdateManyWithoutCreatedByNestedInput
+  settlementsDeleted?: Prisma.SettlementUpdateManyWithoutDeletedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChoreAssignmentsSubmittedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupsCreated?: Prisma.GroupUncheckedUpdateManyWithoutCreatedByNestedInput
+  groupMemberships?: Prisma.GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+  expensesPaid?: Prisma.ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
+  expensesCreated?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  expensesEdited?: Prisma.ExpenseUncheckedUpdateManyWithoutEditedByNestedInput
+  expenseEdits?: Prisma.ExpenseEditUncheckedUpdateManyWithoutEditedByNestedInput
+  expensesDeleted?: Prisma.DeletedExpenseUncheckedUpdateManyWithoutDeletedByNestedInput
+  expenseSplits?: Prisma.ExpenseSplitUncheckedUpdateManyWithoutUserNestedInput
+  choresCreated?: Prisma.ChoreUncheckedUpdateManyWithoutCreatedByNestedInput
+  choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -2756,6 +2983,7 @@ export type UserCreateWithoutChoreReviewsInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
   choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
@@ -2790,6 +3018,7 @@ export type UserUncheckedCreateWithoutChoreReviewsInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
   choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
@@ -2840,6 +3069,7 @@ export type UserUpdateWithoutChoreReviewsInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
   choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
@@ -2874,6 +3104,7 @@ export type UserUncheckedUpdateWithoutChoreReviewsInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
   choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
@@ -2908,6 +3139,7 @@ export type UserCreateWithoutChoreFinesOwedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
   choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
@@ -2942,6 +3174,7 @@ export type UserUncheckedCreateWithoutChoreFinesOwedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
   choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
@@ -2981,6 +3214,7 @@ export type UserCreateWithoutChoreFinesVoidedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFineShares?: Prisma.ChoreFineShareCreateNestedManyWithoutRecipientInput
@@ -3015,6 +3249,7 @@ export type UserUncheckedCreateWithoutChoreFinesVoidedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFineShares?: Prisma.ChoreFineShareUncheckedCreateNestedManyWithoutRecipientInput
@@ -3065,6 +3300,7 @@ export type UserUpdateWithoutChoreFinesOwedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
   choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
@@ -3099,6 +3335,7 @@ export type UserUncheckedUpdateWithoutChoreFinesOwedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
   choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
@@ -3144,6 +3381,7 @@ export type UserUpdateWithoutChoreFinesVoidedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFineShares?: Prisma.ChoreFineShareUpdateManyWithoutRecipientNestedInput
@@ -3178,6 +3416,7 @@ export type UserUncheckedUpdateWithoutChoreFinesVoidedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFineShares?: Prisma.ChoreFineShareUncheckedUpdateManyWithoutRecipientNestedInput
@@ -3212,6 +3451,7 @@ export type UserCreateWithoutChoreFineSharesInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -3246,6 +3486,7 @@ export type UserUncheckedCreateWithoutChoreFineSharesInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -3296,6 +3537,7 @@ export type UserUpdateWithoutChoreFineSharesInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -3330,6 +3572,7 @@ export type UserUncheckedUpdateWithoutChoreFineSharesInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -3364,6 +3607,7 @@ export type UserCreateWithoutChorePausesStartedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -3398,6 +3642,7 @@ export type UserUncheckedCreateWithoutChorePausesStartedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -3437,6 +3682,7 @@ export type UserCreateWithoutChorePausesEndedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -3471,6 +3717,7 @@ export type UserUncheckedCreateWithoutChorePausesEndedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -3521,6 +3768,7 @@ export type UserUpdateWithoutChorePausesStartedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -3555,6 +3803,7 @@ export type UserUncheckedUpdateWithoutChorePausesStartedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -3600,6 +3849,7 @@ export type UserUpdateWithoutChorePausesEndedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -3634,6 +3884,7 @@ export type UserUncheckedUpdateWithoutChorePausesEndedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -3668,6 +3919,7 @@ export type UserCreateWithoutAnonymousMessageQuotasInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -3702,6 +3954,7 @@ export type UserUncheckedCreateWithoutAnonymousMessageQuotasInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -3752,6 +4005,7 @@ export type UserUpdateWithoutAnonymousMessageQuotasInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -3786,6 +4040,7 @@ export type UserUncheckedUpdateWithoutAnonymousMessageQuotasInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -3820,6 +4075,7 @@ export type UserCreateWithoutSettlementsPaidInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -3854,6 +4110,7 @@ export type UserUncheckedCreateWithoutSettlementsPaidInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -3893,6 +4150,7 @@ export type UserCreateWithoutSettlementsReceivedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -3927,6 +4185,7 @@ export type UserUncheckedCreateWithoutSettlementsReceivedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -3966,6 +4225,7 @@ export type UserCreateWithoutSettlementsRecordedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -4000,6 +4260,7 @@ export type UserUncheckedCreateWithoutSettlementsRecordedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -4039,6 +4300,7 @@ export type UserCreateWithoutSettlementsDeletedInput = {
   choreParticipations?: Prisma.ChoreParticipantCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineCreateNestedManyWithoutVoidedByInput
@@ -4073,6 +4335,7 @@ export type UserUncheckedCreateWithoutSettlementsDeletedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedCreateNestedManyWithoutUserInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput
   choreReviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutReviewerInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutPayerInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedCreateNestedManyWithoutVoidedByInput
@@ -4123,6 +4386,7 @@ export type UserUpdateWithoutSettlementsPaidInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -4157,6 +4421,7 @@ export type UserUncheckedUpdateWithoutSettlementsPaidInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -4202,6 +4467,7 @@ export type UserUpdateWithoutSettlementsReceivedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -4236,6 +4502,7 @@ export type UserUncheckedUpdateWithoutSettlementsReceivedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -4281,6 +4548,7 @@ export type UserUpdateWithoutSettlementsRecordedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -4315,6 +4583,7 @@ export type UserUncheckedUpdateWithoutSettlementsRecordedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -4360,6 +4629,7 @@ export type UserUpdateWithoutSettlementsDeletedInput = {
   choreParticipations?: Prisma.ChoreParticipantUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUpdateManyWithoutVoidedByNestedInput
@@ -4394,6 +4664,7 @@ export type UserUncheckedUpdateWithoutSettlementsDeletedInput = {
   choreParticipations?: Prisma.ChoreParticipantUncheckedUpdateManyWithoutUserNestedInput
   choreAssignments?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput
   choreAssignmentsClosed?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput
+  choreAssignmentsSubmitted?: Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput
   choreReviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutReviewerNestedInput
   choreFinesOwed?: Prisma.ChoreFineUncheckedUpdateManyWithoutPayerNestedInput
   choreFinesVoided?: Prisma.ChoreFineUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -4424,6 +4695,7 @@ export type UserCountOutputType = {
   choreParticipations: number
   choreAssignments: number
   choreAssignmentsClosed: number
+  choreAssignmentsSubmitted: number
   choreReviews: number
   choreFinesOwed: number
   choreFinesVoided: number
@@ -4450,6 +4722,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   choreParticipations?: boolean | UserCountOutputTypeCountChoreParticipationsArgs
   choreAssignments?: boolean | UserCountOutputTypeCountChoreAssignmentsArgs
   choreAssignmentsClosed?: boolean | UserCountOutputTypeCountChoreAssignmentsClosedArgs
+  choreAssignmentsSubmitted?: boolean | UserCountOutputTypeCountChoreAssignmentsSubmittedArgs
   choreReviews?: boolean | UserCountOutputTypeCountChoreReviewsArgs
   choreFinesOwed?: boolean | UserCountOutputTypeCountChoreFinesOwedArgs
   choreFinesVoided?: boolean | UserCountOutputTypeCountChoreFinesVoidedArgs
@@ -4560,6 +4833,13 @@ export type UserCountOutputTypeCountChoreAssignmentsClosedArgs<ExtArgs extends r
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountChoreAssignmentsSubmittedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChoreAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountChoreReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ChoreReviewWhereInput
 }
@@ -4657,6 +4937,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   choreParticipations?: boolean | Prisma.User$choreParticipationsArgs<ExtArgs>
   choreAssignments?: boolean | Prisma.User$choreAssignmentsArgs<ExtArgs>
   choreAssignmentsClosed?: boolean | Prisma.User$choreAssignmentsClosedArgs<ExtArgs>
+  choreAssignmentsSubmitted?: boolean | Prisma.User$choreAssignmentsSubmittedArgs<ExtArgs>
   choreReviews?: boolean | Prisma.User$choreReviewsArgs<ExtArgs>
   choreFinesOwed?: boolean | Prisma.User$choreFinesOwedArgs<ExtArgs>
   choreFinesVoided?: boolean | Prisma.User$choreFinesVoidedArgs<ExtArgs>
@@ -4721,6 +5002,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   choreParticipations?: boolean | Prisma.User$choreParticipationsArgs<ExtArgs>
   choreAssignments?: boolean | Prisma.User$choreAssignmentsArgs<ExtArgs>
   choreAssignmentsClosed?: boolean | Prisma.User$choreAssignmentsClosedArgs<ExtArgs>
+  choreAssignmentsSubmitted?: boolean | Prisma.User$choreAssignmentsSubmittedArgs<ExtArgs>
   choreReviews?: boolean | Prisma.User$choreReviewsArgs<ExtArgs>
   choreFinesOwed?: boolean | Prisma.User$choreFinesOwedArgs<ExtArgs>
   choreFinesVoided?: boolean | Prisma.User$choreFinesVoidedArgs<ExtArgs>
@@ -4752,6 +5034,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     choreParticipations: Prisma.$ChoreParticipantPayload<ExtArgs>[]
     choreAssignments: Prisma.$ChoreAssignmentPayload<ExtArgs>[]
     choreAssignmentsClosed: Prisma.$ChoreAssignmentPayload<ExtArgs>[]
+    choreAssignmentsSubmitted: Prisma.$ChoreAssignmentPayload<ExtArgs>[]
     choreReviews: Prisma.$ChoreReviewPayload<ExtArgs>[]
     choreFinesOwed: Prisma.$ChoreFinePayload<ExtArgs>[]
     choreFinesVoided: Prisma.$ChoreFinePayload<ExtArgs>[]
@@ -5180,6 +5463,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   choreParticipations<T extends Prisma.User$choreParticipationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choreParticipationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoreParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   choreAssignments<T extends Prisma.User$choreAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choreAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoreAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   choreAssignmentsClosed<T extends Prisma.User$choreAssignmentsClosedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choreAssignmentsClosedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoreAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  choreAssignmentsSubmitted<T extends Prisma.User$choreAssignmentsSubmittedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choreAssignmentsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoreAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   choreReviews<T extends Prisma.User$choreReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choreReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoreReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   choreFinesOwed<T extends Prisma.User$choreFinesOwedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choreFinesOwedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoreFinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   choreFinesVoided<T extends Prisma.User$choreFinesVoidedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$choreFinesVoidedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChoreFinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5889,6 +6173,30 @@ export type User$choreAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.I
  * User.choreAssignmentsClosed
  */
 export type User$choreAssignmentsClosedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChoreAssignment
+   */
+  select?: Prisma.ChoreAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChoreAssignment
+   */
+  omit?: Prisma.ChoreAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChoreAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ChoreAssignmentWhereInput
+  orderBy?: Prisma.ChoreAssignmentOrderByWithRelationInput | Prisma.ChoreAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ChoreAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChoreAssignmentScalarFieldEnum | Prisma.ChoreAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.choreAssignmentsSubmitted
+ */
+export type User$choreAssignmentsSubmittedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the ChoreAssignment
    */

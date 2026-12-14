@@ -41,6 +41,7 @@ describe("overdue turns (catchUpGroup)", () => {
         submittedAt: NOW,
         submissionNote: AUTO_SUBMIT_NOTE,
         autoSubmitted: true,
+        submittedById: null,
       },
     });
     // Only PENDING turns past their deadline are picked up.

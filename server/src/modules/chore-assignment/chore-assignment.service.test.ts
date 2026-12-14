@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ChoreStatus, GroupRole, Prisma } from "../../generated/prisma/client";
 import { AppError } from "../../utils/AppError";
-import { waiveAssignment } from "./chore-assignment.service";
+import { submitAssignment, waiveAssignment } from "./chore-assignment.service";
 
 const { tx } = vi.hoisted(() => ({
   tx: {
@@ -72,6 +72,34 @@ describe("waiveAssignment", () => {
     expect(err).toBeInstanceOf(AppError);
     expect((err as AppError).statusCode).toBe(409);
     expect((err as AppError).message).toBe("Only the current turn can be waived");
+    expect(tx.choreAssignment.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("submitAssignment", () => {
+  const pending = { id: CURRENT, userId: "cuser1", status: "PENDING", endsAt: new Date(), deadlineAt: new Date() };
+
+  it("lets the owner submit a member's turn and records who submitted it", async () => {
+    tx.choreAssignment.findFirst.mockResolvedValue(pending);
+
+    await submitAssignment("cowner", "cgroup", "chore", CURRENT, { note: "Done for them" });
+
+    expect(tx.choreAssignment.update.mock.calls[0]![0].data).toMatchObject({
+      status: "SUBMITTED",
+      submittedById: "cowner",
+    });
+  });
+
+  it("refuses a member submitting someone else's turn (403)", async () => {
+    tx.groupMember.findUnique.mockResolvedValue({
+      role: GroupRole.MEMBER,
+      group: { isArchived: false, timezone: "UTC" },
+    });
+    tx.choreAssignment.findFirst.mockResolvedValue(pending);
+
+    const err = await submitAssignment("cuser2", "cgroup", "chore", CURRENT, {}).catch((e) => e);
+
+    expect((err as AppError).statusCode).toBe(403);
     expect(tx.choreAssignment.update).not.toHaveBeenCalled();
   });
 });

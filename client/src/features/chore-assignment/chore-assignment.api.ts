@@ -104,7 +104,7 @@ export function getAssignment(groupId: string, choreId: string, assignmentId: st
 
 // ─── Actions ──────────────────────────────────────────────────────────────────
 
-/** POST …/submit — assignee; allowed after the deadline */
+/** POST …/submit — assignee or group owner; allowed after the deadline */
 export function submitAssignment(
   groupId: string,
   choreId: string,

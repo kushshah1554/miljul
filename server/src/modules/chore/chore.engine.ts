@@ -202,6 +202,7 @@ async function handleOverdue(tx: Tx, groupId: string, now: Date) {
         submittedAt: now,
         submissionNote: AUTO_SUBMIT_NOTE,
         autoSubmitted: true,
+        submittedById: null,
       },
     });
   }

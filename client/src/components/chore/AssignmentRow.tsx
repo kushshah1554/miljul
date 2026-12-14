@@ -39,6 +39,8 @@ export function AssignmentRow({
           <p className="truncate text-xs text-muted-foreground">
             {formatDay(assignment.startsAt, timeZone)} · due{" "}
             {formatDateTime(assignment.deadlineAt, timeZone)}
+            {assignment.submittedBy && assignment.submittedBy.id !== assignment.userId &&
+              ` · submitted by ${assignment.submittedBy.name}`}
           </p>
         </div>
         <AssignmentStatusBadge assignment={assignment} />

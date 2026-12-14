@@ -37,16 +37,17 @@ model User {
   expensesDeleted  DeletedExpense[]
   expenseSplits    ExpenseSplit[]
 
-  choresCreated          Chore[]            @relation("ChoreCreator")
-  choreParticipations    ChoreParticipant[]
-  choreAssignments       ChoreAssignment[]  @relation("ChoreAssignee")
-  choreAssignmentsClosed ChoreAssignment[]  @relation("ChoreAssignmentCloser")
-  choreReviews           ChoreReview[]      @relation("ChoreReviewer")
-  choreFinesOwed         ChoreFine[]        @relation("ChoreFinePayer")
-  choreFinesVoided       ChoreFine[]        @relation("ChoreFineVoider")
-  choreFineShares        ChoreFineShare[]   @relation("ChoreFineRecipient")
-  chorePausesStarted     ChorePause[]       @relation("ChorePausedBy")
-  chorePausesEnded       ChorePause[]       @relation("ChoreResumedBy")
+  choresCreated             Chore[]            @relation("ChoreCreator")
+  choreParticipations       ChoreParticipant[]
+  choreAssignments          ChoreAssignment[]  @relation("ChoreAssignee")
+  choreAssignmentsClosed    ChoreAssignment[]  @relation("ChoreAssignmentCloser")
+  choreAssignmentsSubmitted ChoreAssignment[]  @relation("ChoreAssignmentSubmitter")
+  choreReviews              ChoreReview[]      @relation("ChoreReviewer")
+  choreFinesOwed            ChoreFine[]        @relation("ChoreFinePayer")
+  choreFinesVoided          ChoreFine[]        @relation("ChoreFineVoider")
+  choreFineShares           ChoreFineShare[]   @relation("ChoreFineRecipient")
+  chorePausesStarted        ChorePause[]       @relation("ChorePausedBy")
+  chorePausesEnded          ChorePause[]       @relation("ChoreResumedBy")
 
   anonymousMessageQuotas AnonymousMessageQuota[]
 
@@ -319,6 +320,8 @@ model ChoreAssignment {
   firstSubmittedAt DateTime?
   submittedAt      DateTime?
   submissionNote   String?
+  // Who marked it done: the assignee, or the owner on their behalf. Null when auto-submitted.
+  submittedById    String?
   // True when the system submitted it at the deadline because the assignee did not.
   autoSubmitted    Boolean   @default(false)
 
@@ -335,15 +338,16 @@ model ChoreAssignment {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  chore      Chore            @relation("ChoreAssignments", fields: [choreId], references: [id], onDelete: Cascade)
-  cycle      ChoreCycle       @relation(fields: [cycleId], references: [id], onDelete: Cascade)
-  user       User             @relation("ChoreAssignee", fields: [userId], references: [id], onDelete: Restrict)
-  closedBy   User?            @relation("ChoreAssignmentCloser", fields: [closedById], references: [id], onDelete: Restrict)
-  replacedBy ChoreAssignment? @relation("Takeover", fields: [replacedById], references: [id], onDelete: Restrict)
-  replaces   ChoreAssignment? @relation("Takeover")
-  currentOf  Chore?           @relation("CurrentAssignment")
-  reviews    ChoreReview[]
-  fine       ChoreFine?
+  chore       Chore            @relation("ChoreAssignments", fields: [choreId], references: [id], onDelete: Cascade)
+  cycle       ChoreCycle       @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  user        User             @relation("ChoreAssignee", fields: [userId], references: [id], onDelete: Restrict)
+  closedBy    User?            @relation("ChoreAssignmentCloser", fields: [closedById], references: [id], onDelete: Restrict)
+  submittedBy User?            @relation("ChoreAssignmentSubmitter", fields: [submittedById], references: [id], onDelete: Restrict)
+  replacedBy  ChoreAssignment? @relation("Takeover", fields: [replacedById], references: [id], onDelete: Restrict)
+  replaces    ChoreAssignment? @relation("Takeover")
+  currentOf   Chore?           @relation("CurrentAssignment")
+  reviews     ChoreReview[]
+  fine        ChoreFine?
 
   @@index([choreId, startsAt])
   @@index([cycleId])

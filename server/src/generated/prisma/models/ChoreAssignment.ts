@@ -36,6 +36,7 @@ export type ChoreAssignmentMinAggregateOutputType = {
   firstSubmittedAt: Date | null
   submittedAt: Date | null
   submissionNote: string | null
+  submittedById: string | null
   autoSubmitted: boolean | null
   skipRequestedAt: Date | null
   skipRequestReason: string | null
@@ -60,6 +61,7 @@ export type ChoreAssignmentMaxAggregateOutputType = {
   firstSubmittedAt: Date | null
   submittedAt: Date | null
   submissionNote: string | null
+  submittedById: string | null
   autoSubmitted: boolean | null
   skipRequestedAt: Date | null
   skipRequestReason: string | null
@@ -84,6 +86,7 @@ export type ChoreAssignmentCountAggregateOutputType = {
   firstSubmittedAt: number
   submittedAt: number
   submissionNote: number
+  submittedById: number
   autoSubmitted: number
   skipRequestedAt: number
   skipRequestReason: number
@@ -110,6 +113,7 @@ export type ChoreAssignmentMinAggregateInputType = {
   firstSubmittedAt?: true
   submittedAt?: true
   submissionNote?: true
+  submittedById?: true
   autoSubmitted?: true
   skipRequestedAt?: true
   skipRequestReason?: true
@@ -134,6 +138,7 @@ export type ChoreAssignmentMaxAggregateInputType = {
   firstSubmittedAt?: true
   submittedAt?: true
   submissionNote?: true
+  submittedById?: true
   autoSubmitted?: true
   skipRequestedAt?: true
   skipRequestReason?: true
@@ -158,6 +163,7 @@ export type ChoreAssignmentCountAggregateInputType = {
   firstSubmittedAt?: true
   submittedAt?: true
   submissionNote?: true
+  submittedById?: true
   autoSubmitted?: true
   skipRequestedAt?: true
   skipRequestReason?: true
@@ -255,6 +261,7 @@ export type ChoreAssignmentGroupByOutputType = {
   firstSubmittedAt: Date | null
   submittedAt: Date | null
   submissionNote: string | null
+  submittedById: string | null
   autoSubmitted: boolean
   skipRequestedAt: Date | null
   skipRequestReason: string | null
@@ -300,6 +307,7 @@ export type ChoreAssignmentWhereInput = {
   firstSubmittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submissionNote?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
+  submittedById?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
   autoSubmitted?: Prisma.BoolFilter<"ChoreAssignment"> | boolean
   skipRequestedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   skipRequestReason?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
@@ -314,6 +322,7 @@ export type ChoreAssignmentWhereInput = {
   cycle?: Prisma.XOR<Prisma.ChoreCycleScalarRelationFilter, Prisma.ChoreCycleWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   closedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  submittedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   replacedBy?: Prisma.XOR<Prisma.ChoreAssignmentNullableScalarRelationFilter, Prisma.ChoreAssignmentWhereInput> | null
   replaces?: Prisma.XOR<Prisma.ChoreAssignmentNullableScalarRelationFilter, Prisma.ChoreAssignmentWhereInput> | null
   currentOf?: Prisma.XOR<Prisma.ChoreNullableScalarRelationFilter, Prisma.ChoreWhereInput> | null
@@ -333,6 +342,7 @@ export type ChoreAssignmentOrderByWithRelationInput = {
   firstSubmittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submissionNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedById?: Prisma.SortOrderInput | Prisma.SortOrder
   autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -347,6 +357,7 @@ export type ChoreAssignmentOrderByWithRelationInput = {
   cycle?: Prisma.ChoreCycleOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   closedBy?: Prisma.UserOrderByWithRelationInput
+  submittedBy?: Prisma.UserOrderByWithRelationInput
   replacedBy?: Prisma.ChoreAssignmentOrderByWithRelationInput
   replaces?: Prisma.ChoreAssignmentOrderByWithRelationInput
   currentOf?: Prisma.ChoreOrderByWithRelationInput
@@ -370,6 +381,7 @@ export type ChoreAssignmentWhereUniqueInput = Prisma.AtLeast<{
   firstSubmittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submissionNote?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
+  submittedById?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
   autoSubmitted?: Prisma.BoolFilter<"ChoreAssignment"> | boolean
   skipRequestedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   skipRequestReason?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
@@ -383,6 +395,7 @@ export type ChoreAssignmentWhereUniqueInput = Prisma.AtLeast<{
   cycle?: Prisma.XOR<Prisma.ChoreCycleScalarRelationFilter, Prisma.ChoreCycleWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   closedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  submittedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   replacedBy?: Prisma.XOR<Prisma.ChoreAssignmentNullableScalarRelationFilter, Prisma.ChoreAssignmentWhereInput> | null
   replaces?: Prisma.XOR<Prisma.ChoreAssignmentNullableScalarRelationFilter, Prisma.ChoreAssignmentWhereInput> | null
   currentOf?: Prisma.XOR<Prisma.ChoreNullableScalarRelationFilter, Prisma.ChoreWhereInput> | null
@@ -402,6 +415,7 @@ export type ChoreAssignmentOrderByWithAggregationInput = {
   firstSubmittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submissionNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedById?: Prisma.SortOrderInput | Prisma.SortOrder
   autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -432,6 +446,7 @@ export type ChoreAssignmentScalarWhereWithAggregatesInput = {
   firstSubmittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChoreAssignment"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChoreAssignment"> | Date | string | null
   submissionNote?: Prisma.StringNullableWithAggregatesFilter<"ChoreAssignment"> | string | null
+  submittedById?: Prisma.StringNullableWithAggregatesFilter<"ChoreAssignment"> | string | null
   autoSubmitted?: Prisma.BoolWithAggregatesFilter<"ChoreAssignment"> | boolean
   skipRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChoreAssignment"> | Date | string | null
   skipRequestReason?: Prisma.StringNullableWithAggregatesFilter<"ChoreAssignment"> | string | null
@@ -465,6 +480,7 @@ export type ChoreAssignmentCreateInput = {
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
@@ -484,6 +500,7 @@ export type ChoreAssignmentUncheckedCreateInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -521,6 +538,7 @@ export type ChoreAssignmentUpdateInput = {
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
@@ -540,6 +558,7 @@ export type ChoreAssignmentUncheckedUpdateInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -568,6 +587,7 @@ export type ChoreAssignmentCreateManyInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -611,6 +631,7 @@ export type ChoreAssignmentUncheckedUpdateManyInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -650,6 +671,7 @@ export type ChoreAssignmentCountOrderByAggregateInput = {
   firstSubmittedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionNote?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
   autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrder
@@ -674,6 +696,7 @@ export type ChoreAssignmentMaxOrderByAggregateInput = {
   firstSubmittedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionNote?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
   autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrder
@@ -698,6 +721,7 @@ export type ChoreAssignmentMinOrderByAggregateInput = {
   firstSubmittedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionNote?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
   autoSubmitted?: Prisma.SortOrder
   skipRequestedAt?: Prisma.SortOrder
   skipRequestReason?: Prisma.SortOrder
@@ -729,6 +753,13 @@ export type ChoreAssignmentCreateNestedManyWithoutClosedByInput = {
   connect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
 }
 
+export type ChoreAssignmentCreateNestedManyWithoutSubmittedByInput = {
+  create?: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutSubmittedByInput, Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput> | Prisma.ChoreAssignmentCreateWithoutSubmittedByInput[] | Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput[]
+  connectOrCreate?: Prisma.ChoreAssignmentCreateOrConnectWithoutSubmittedByInput | Prisma.ChoreAssignmentCreateOrConnectWithoutSubmittedByInput[]
+  createMany?: Prisma.ChoreAssignmentCreateManySubmittedByInputEnvelope
+  connect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+}
+
 export type ChoreAssignmentUncheckedCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutUserInput, Prisma.ChoreAssignmentUncheckedCreateWithoutUserInput> | Prisma.ChoreAssignmentCreateWithoutUserInput[] | Prisma.ChoreAssignmentUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.ChoreAssignmentCreateOrConnectWithoutUserInput | Prisma.ChoreAssignmentCreateOrConnectWithoutUserInput[]
@@ -740,6 +771,13 @@ export type ChoreAssignmentUncheckedCreateNestedManyWithoutClosedByInput = {
   create?: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutClosedByInput, Prisma.ChoreAssignmentUncheckedCreateWithoutClosedByInput> | Prisma.ChoreAssignmentCreateWithoutClosedByInput[] | Prisma.ChoreAssignmentUncheckedCreateWithoutClosedByInput[]
   connectOrCreate?: Prisma.ChoreAssignmentCreateOrConnectWithoutClosedByInput | Prisma.ChoreAssignmentCreateOrConnectWithoutClosedByInput[]
   createMany?: Prisma.ChoreAssignmentCreateManyClosedByInputEnvelope
+  connect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+}
+
+export type ChoreAssignmentUncheckedCreateNestedManyWithoutSubmittedByInput = {
+  create?: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutSubmittedByInput, Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput> | Prisma.ChoreAssignmentCreateWithoutSubmittedByInput[] | Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput[]
+  connectOrCreate?: Prisma.ChoreAssignmentCreateOrConnectWithoutSubmittedByInput | Prisma.ChoreAssignmentCreateOrConnectWithoutSubmittedByInput[]
+  createMany?: Prisma.ChoreAssignmentCreateManySubmittedByInputEnvelope
   connect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
 }
 
@@ -771,6 +809,20 @@ export type ChoreAssignmentUpdateManyWithoutClosedByNestedInput = {
   deleteMany?: Prisma.ChoreAssignmentScalarWhereInput | Prisma.ChoreAssignmentScalarWhereInput[]
 }
 
+export type ChoreAssignmentUpdateManyWithoutSubmittedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutSubmittedByInput, Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput> | Prisma.ChoreAssignmentCreateWithoutSubmittedByInput[] | Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput[]
+  connectOrCreate?: Prisma.ChoreAssignmentCreateOrConnectWithoutSubmittedByInput | Prisma.ChoreAssignmentCreateOrConnectWithoutSubmittedByInput[]
+  upsert?: Prisma.ChoreAssignmentUpsertWithWhereUniqueWithoutSubmittedByInput | Prisma.ChoreAssignmentUpsertWithWhereUniqueWithoutSubmittedByInput[]
+  createMany?: Prisma.ChoreAssignmentCreateManySubmittedByInputEnvelope
+  set?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+  disconnect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+  delete?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+  connect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+  update?: Prisma.ChoreAssignmentUpdateWithWhereUniqueWithoutSubmittedByInput | Prisma.ChoreAssignmentUpdateWithWhereUniqueWithoutSubmittedByInput[]
+  updateMany?: Prisma.ChoreAssignmentUpdateManyWithWhereWithoutSubmittedByInput | Prisma.ChoreAssignmentUpdateManyWithWhereWithoutSubmittedByInput[]
+  deleteMany?: Prisma.ChoreAssignmentScalarWhereInput | Prisma.ChoreAssignmentScalarWhereInput[]
+}
+
 export type ChoreAssignmentUncheckedUpdateManyWithoutUserNestedInput = {
   create?: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutUserInput, Prisma.ChoreAssignmentUncheckedCreateWithoutUserInput> | Prisma.ChoreAssignmentCreateWithoutUserInput[] | Prisma.ChoreAssignmentUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.ChoreAssignmentCreateOrConnectWithoutUserInput | Prisma.ChoreAssignmentCreateOrConnectWithoutUserInput[]
@@ -796,6 +848,20 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutClosedByNestedInput = {
   connect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
   update?: Prisma.ChoreAssignmentUpdateWithWhereUniqueWithoutClosedByInput | Prisma.ChoreAssignmentUpdateWithWhereUniqueWithoutClosedByInput[]
   updateMany?: Prisma.ChoreAssignmentUpdateManyWithWhereWithoutClosedByInput | Prisma.ChoreAssignmentUpdateManyWithWhereWithoutClosedByInput[]
+  deleteMany?: Prisma.ChoreAssignmentScalarWhereInput | Prisma.ChoreAssignmentScalarWhereInput[]
+}
+
+export type ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutSubmittedByInput, Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput> | Prisma.ChoreAssignmentCreateWithoutSubmittedByInput[] | Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput[]
+  connectOrCreate?: Prisma.ChoreAssignmentCreateOrConnectWithoutSubmittedByInput | Prisma.ChoreAssignmentCreateOrConnectWithoutSubmittedByInput[]
+  upsert?: Prisma.ChoreAssignmentUpsertWithWhereUniqueWithoutSubmittedByInput | Prisma.ChoreAssignmentUpsertWithWhereUniqueWithoutSubmittedByInput[]
+  createMany?: Prisma.ChoreAssignmentCreateManySubmittedByInputEnvelope
+  set?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+  disconnect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+  delete?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+  connect?: Prisma.ChoreAssignmentWhereUniqueInput | Prisma.ChoreAssignmentWhereUniqueInput[]
+  update?: Prisma.ChoreAssignmentUpdateWithWhereUniqueWithoutSubmittedByInput | Prisma.ChoreAssignmentUpdateWithWhereUniqueWithoutSubmittedByInput[]
+  updateMany?: Prisma.ChoreAssignmentUpdateManyWithWhereWithoutSubmittedByInput | Prisma.ChoreAssignmentUpdateManyWithWhereWithoutSubmittedByInput[]
   deleteMany?: Prisma.ChoreAssignmentScalarWhereInput | Prisma.ChoreAssignmentScalarWhereInput[]
 }
 
@@ -1003,6 +1069,7 @@ export type ChoreAssignmentCreateWithoutUserInput = {
   chore: Prisma.ChoreCreateNestedOneWithoutAssignmentsInput
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
@@ -1021,6 +1088,7 @@ export type ChoreAssignmentUncheckedCreateWithoutUserInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1067,6 +1135,7 @@ export type ChoreAssignmentCreateWithoutClosedByInput = {
   chore: Prisma.ChoreCreateNestedOneWithoutAssignmentsInput
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
@@ -1086,6 +1155,7 @@ export type ChoreAssignmentUncheckedCreateWithoutClosedByInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1108,6 +1178,72 @@ export type ChoreAssignmentCreateOrConnectWithoutClosedByInput = {
 
 export type ChoreAssignmentCreateManyClosedByInputEnvelope = {
   data: Prisma.ChoreAssignmentCreateManyClosedByInput | Prisma.ChoreAssignmentCreateManyClosedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ChoreAssignmentCreateWithoutSubmittedByInput = {
+  id?: string
+  startsAt: Date | string
+  endsAt: Date | string
+  deadlineAt: Date | string
+  status?: $Enums.ChoreAssignmentStatus
+  firstSubmittedAt?: Date | string | null
+  submittedAt?: Date | string | null
+  submissionNote?: string | null
+  autoSubmitted?: boolean
+  skipRequestedAt?: Date | string | null
+  skipRequestReason?: string | null
+  skipMode?: $Enums.ChoreSkipMode | null
+  closedAt?: Date | string | null
+  closeReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chore: Prisma.ChoreCreateNestedOneWithoutAssignmentsInput
+  cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
+  user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
+  closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
+  replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
+  currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
+  reviews?: Prisma.ChoreReviewCreateNestedManyWithoutAssignmentInput
+  fine?: Prisma.ChoreFineCreateNestedOneWithoutAssignmentInput
+}
+
+export type ChoreAssignmentUncheckedCreateWithoutSubmittedByInput = {
+  id?: string
+  choreId: string
+  cycleId: string
+  userId: string
+  startsAt: Date | string
+  endsAt: Date | string
+  deadlineAt: Date | string
+  status?: $Enums.ChoreAssignmentStatus
+  firstSubmittedAt?: Date | string | null
+  submittedAt?: Date | string | null
+  submissionNote?: string | null
+  autoSubmitted?: boolean
+  skipRequestedAt?: Date | string | null
+  skipRequestReason?: string | null
+  skipMode?: $Enums.ChoreSkipMode | null
+  closedById?: string | null
+  closedAt?: Date | string | null
+  closeReason?: string | null
+  replacedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replaces?: Prisma.ChoreAssignmentUncheckedCreateNestedOneWithoutReplacedByInput
+  currentOf?: Prisma.ChoreUncheckedCreateNestedOneWithoutCurrentAssignmentInput
+  reviews?: Prisma.ChoreReviewUncheckedCreateNestedManyWithoutAssignmentInput
+  fine?: Prisma.ChoreFineUncheckedCreateNestedOneWithoutAssignmentInput
+}
+
+export type ChoreAssignmentCreateOrConnectWithoutSubmittedByInput = {
+  where: Prisma.ChoreAssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutSubmittedByInput, Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput>
+}
+
+export type ChoreAssignmentCreateManySubmittedByInputEnvelope = {
+  data: Prisma.ChoreAssignmentCreateManySubmittedByInput | Prisma.ChoreAssignmentCreateManySubmittedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -1142,6 +1278,7 @@ export type ChoreAssignmentScalarWhereInput = {
   firstSubmittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   submissionNote?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
+  submittedById?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
   autoSubmitted?: Prisma.BoolFilter<"ChoreAssignment"> | boolean
   skipRequestedAt?: Prisma.DateTimeNullableFilter<"ChoreAssignment"> | Date | string | null
   skipRequestReason?: Prisma.StringNullableFilter<"ChoreAssignment"> | string | null
@@ -1170,6 +1307,22 @@ export type ChoreAssignmentUpdateManyWithWhereWithoutClosedByInput = {
   data: Prisma.XOR<Prisma.ChoreAssignmentUpdateManyMutationInput, Prisma.ChoreAssignmentUncheckedUpdateManyWithoutClosedByInput>
 }
 
+export type ChoreAssignmentUpsertWithWhereUniqueWithoutSubmittedByInput = {
+  where: Prisma.ChoreAssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.ChoreAssignmentUpdateWithoutSubmittedByInput, Prisma.ChoreAssignmentUncheckedUpdateWithoutSubmittedByInput>
+  create: Prisma.XOR<Prisma.ChoreAssignmentCreateWithoutSubmittedByInput, Prisma.ChoreAssignmentUncheckedCreateWithoutSubmittedByInput>
+}
+
+export type ChoreAssignmentUpdateWithWhereUniqueWithoutSubmittedByInput = {
+  where: Prisma.ChoreAssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.ChoreAssignmentUpdateWithoutSubmittedByInput, Prisma.ChoreAssignmentUncheckedUpdateWithoutSubmittedByInput>
+}
+
+export type ChoreAssignmentUpdateManyWithWhereWithoutSubmittedByInput = {
+  where: Prisma.ChoreAssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.ChoreAssignmentUpdateManyMutationInput, Prisma.ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByInput>
+}
+
 export type ChoreAssignmentCreateWithoutCurrentOfInput = {
   id?: string
   startsAt: Date | string
@@ -1191,6 +1344,7 @@ export type ChoreAssignmentCreateWithoutCurrentOfInput = {
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   reviews?: Prisma.ChoreReviewCreateNestedManyWithoutAssignmentInput
@@ -1209,6 +1363,7 @@ export type ChoreAssignmentUncheckedCreateWithoutCurrentOfInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1249,6 +1404,7 @@ export type ChoreAssignmentCreateWithoutChoreInput = {
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
@@ -1267,6 +1423,7 @@ export type ChoreAssignmentUncheckedCreateWithoutChoreInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1325,6 +1482,7 @@ export type ChoreAssignmentUpdateWithoutCurrentOfInput = {
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   reviews?: Prisma.ChoreReviewUpdateManyWithoutAssignmentNestedInput
@@ -1343,6 +1501,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutCurrentOfInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1394,6 +1553,7 @@ export type ChoreAssignmentCreateWithoutCycleInput = {
   chore: Prisma.ChoreCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
@@ -1412,6 +1572,7 @@ export type ChoreAssignmentUncheckedCreateWithoutCycleInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1475,6 +1636,7 @@ export type ChoreAssignmentCreateWithoutReplacesInput = {
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
   reviews?: Prisma.ChoreReviewCreateNestedManyWithoutAssignmentInput
@@ -1493,6 +1655,7 @@ export type ChoreAssignmentUncheckedCreateWithoutReplacesInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1534,6 +1697,7 @@ export type ChoreAssignmentCreateWithoutReplacedByInput = {
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
   reviews?: Prisma.ChoreReviewCreateNestedManyWithoutAssignmentInput
@@ -1552,6 +1716,7 @@ export type ChoreAssignmentUncheckedCreateWithoutReplacedByInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1604,6 +1769,7 @@ export type ChoreAssignmentUpdateWithoutReplacesInput = {
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
   reviews?: Prisma.ChoreReviewUpdateManyWithoutAssignmentNestedInput
@@ -1622,6 +1788,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutReplacesInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1669,6 +1836,7 @@ export type ChoreAssignmentUpdateWithoutReplacedByInput = {
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
   reviews?: Prisma.ChoreReviewUpdateManyWithoutAssignmentNestedInput
@@ -1687,6 +1855,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutReplacedByInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1723,6 +1892,7 @@ export type ChoreAssignmentCreateWithoutReviewsInput = {
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
@@ -1741,6 +1911,7 @@ export type ChoreAssignmentUncheckedCreateWithoutReviewsInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1793,6 +1964,7 @@ export type ChoreAssignmentUpdateWithoutReviewsInput = {
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
@@ -1811,6 +1983,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutReviewsInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1847,6 +2020,7 @@ export type ChoreAssignmentCreateWithoutFineInput = {
   cycle: Prisma.ChoreCycleCreateNestedOneWithoutAssignmentsInput
   user: Prisma.UserCreateNestedOneWithoutChoreAssignmentsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsClosedInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutChoreAssignmentsSubmittedInput
   replacedBy?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacesInput
   replaces?: Prisma.ChoreAssignmentCreateNestedOneWithoutReplacedByInput
   currentOf?: Prisma.ChoreCreateNestedOneWithoutCurrentAssignmentInput
@@ -1865,6 +2039,7 @@ export type ChoreAssignmentUncheckedCreateWithoutFineInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1917,6 +2092,7 @@ export type ChoreAssignmentUpdateWithoutFineInput = {
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
@@ -1935,6 +2111,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutFineInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1961,6 +2138,7 @@ export type ChoreAssignmentCreateManyUserInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -1985,10 +2163,35 @@ export type ChoreAssignmentCreateManyClosedByInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
   skipMode?: $Enums.ChoreSkipMode | null
+  closedAt?: Date | string | null
+  closeReason?: string | null
+  replacedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ChoreAssignmentCreateManySubmittedByInput = {
+  id?: string
+  choreId: string
+  cycleId: string
+  userId: string
+  startsAt: Date | string
+  endsAt: Date | string
+  deadlineAt: Date | string
+  status?: $Enums.ChoreAssignmentStatus
+  firstSubmittedAt?: Date | string | null
+  submittedAt?: Date | string | null
+  submissionNote?: string | null
+  autoSubmitted?: boolean
+  skipRequestedAt?: Date | string | null
+  skipRequestReason?: string | null
+  skipMode?: $Enums.ChoreSkipMode | null
+  closedById?: string | null
   closedAt?: Date | string | null
   closeReason?: string | null
   replacedById?: string | null
@@ -2016,6 +2219,7 @@ export type ChoreAssignmentUpdateWithoutUserInput = {
   chore?: Prisma.ChoreUpdateOneRequiredWithoutAssignmentsNestedInput
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
@@ -2034,6 +2238,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutUserInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2061,6 +2266,7 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutUserInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2093,6 +2299,7 @@ export type ChoreAssignmentUpdateWithoutClosedByInput = {
   chore?: Prisma.ChoreUpdateOneRequiredWithoutAssignmentsNestedInput
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
@@ -2112,6 +2319,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutClosedByInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2139,10 +2347,91 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutClosedByInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ChoreAssignmentUpdateWithoutSubmittedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadlineAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumChoreAssignmentStatusFieldUpdateOperationsInput | $Enums.ChoreAssignmentStatus
+  firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chore?: Prisma.ChoreUpdateOneRequiredWithoutAssignmentsNestedInput
+  cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
+  closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
+  replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
+  currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
+  reviews?: Prisma.ChoreReviewUpdateManyWithoutAssignmentNestedInput
+  fine?: Prisma.ChoreFineUpdateOneWithoutAssignmentNestedInput
+}
+
+export type ChoreAssignmentUncheckedUpdateWithoutSubmittedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  choreId?: Prisma.StringFieldUpdateOperationsInput | string
+  cycleId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadlineAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumChoreAssignmentStatusFieldUpdateOperationsInput | $Enums.ChoreAssignmentStatus
+  firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
+  closedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replaces?: Prisma.ChoreAssignmentUncheckedUpdateOneWithoutReplacedByNestedInput
+  currentOf?: Prisma.ChoreUncheckedUpdateOneWithoutCurrentAssignmentNestedInput
+  reviews?: Prisma.ChoreReviewUncheckedUpdateManyWithoutAssignmentNestedInput
+  fine?: Prisma.ChoreFineUncheckedUpdateOneWithoutAssignmentNestedInput
+}
+
+export type ChoreAssignmentUncheckedUpdateManyWithoutSubmittedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  choreId?: Prisma.StringFieldUpdateOperationsInput | string
+  cycleId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deadlineAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumChoreAssignmentStatusFieldUpdateOperationsInput | $Enums.ChoreAssignmentStatus
+  firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skipMode?: Prisma.NullableEnumChoreSkipModeFieldUpdateOperationsInput | $Enums.ChoreSkipMode | null
+  closedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   replacedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2161,6 +2450,7 @@ export type ChoreAssignmentCreateManyChoreInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -2193,6 +2483,7 @@ export type ChoreAssignmentUpdateWithoutChoreInput = {
   cycle?: Prisma.ChoreCycleUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
@@ -2211,6 +2502,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutChoreInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2238,6 +2530,7 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutChoreInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2261,6 +2554,7 @@ export type ChoreAssignmentCreateManyCycleInput = {
   firstSubmittedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionNote?: string | null
+  submittedById?: string | null
   autoSubmitted?: boolean
   skipRequestedAt?: Date | string | null
   skipRequestReason?: string | null
@@ -2293,6 +2587,7 @@ export type ChoreAssignmentUpdateWithoutCycleInput = {
   chore?: Prisma.ChoreUpdateOneRequiredWithoutAssignmentsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutChoreAssignmentsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsClosedNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutChoreAssignmentsSubmittedNestedInput
   replacedBy?: Prisma.ChoreAssignmentUpdateOneWithoutReplacesNestedInput
   replaces?: Prisma.ChoreAssignmentUpdateOneWithoutReplacedByNestedInput
   currentOf?: Prisma.ChoreUpdateOneWithoutCurrentAssignmentNestedInput
@@ -2311,6 +2606,7 @@ export type ChoreAssignmentUncheckedUpdateWithoutCycleInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2338,6 +2634,7 @@ export type ChoreAssignmentUncheckedUpdateManyWithoutCycleInput = {
   firstSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoSubmitted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   skipRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   skipRequestReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2393,6 +2690,7 @@ export type ChoreAssignmentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   firstSubmittedAt?: boolean
   submittedAt?: boolean
   submissionNote?: boolean
+  submittedById?: boolean
   autoSubmitted?: boolean
   skipRequestedAt?: boolean
   skipRequestReason?: boolean
@@ -2407,6 +2705,7 @@ export type ChoreAssignmentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   cycle?: boolean | Prisma.ChoreCycleDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   closedBy?: boolean | Prisma.ChoreAssignment$closedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.ChoreAssignment$submittedByArgs<ExtArgs>
   replacedBy?: boolean | Prisma.ChoreAssignment$replacedByArgs<ExtArgs>
   replaces?: boolean | Prisma.ChoreAssignment$replacesArgs<ExtArgs>
   currentOf?: boolean | Prisma.ChoreAssignment$currentOfArgs<ExtArgs>
@@ -2427,6 +2726,7 @@ export type ChoreAssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   firstSubmittedAt?: boolean
   submittedAt?: boolean
   submissionNote?: boolean
+  submittedById?: boolean
   autoSubmitted?: boolean
   skipRequestedAt?: boolean
   skipRequestReason?: boolean
@@ -2441,6 +2741,7 @@ export type ChoreAssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   cycle?: boolean | Prisma.ChoreCycleDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   closedBy?: boolean | Prisma.ChoreAssignment$closedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.ChoreAssignment$submittedByArgs<ExtArgs>
   replacedBy?: boolean | Prisma.ChoreAssignment$replacedByArgs<ExtArgs>
 }, ExtArgs["result"]["choreAssignment"]>
 
@@ -2456,6 +2757,7 @@ export type ChoreAssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   firstSubmittedAt?: boolean
   submittedAt?: boolean
   submissionNote?: boolean
+  submittedById?: boolean
   autoSubmitted?: boolean
   skipRequestedAt?: boolean
   skipRequestReason?: boolean
@@ -2470,6 +2772,7 @@ export type ChoreAssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   cycle?: boolean | Prisma.ChoreCycleDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   closedBy?: boolean | Prisma.ChoreAssignment$closedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.ChoreAssignment$submittedByArgs<ExtArgs>
   replacedBy?: boolean | Prisma.ChoreAssignment$replacedByArgs<ExtArgs>
 }, ExtArgs["result"]["choreAssignment"]>
 
@@ -2485,6 +2788,7 @@ export type ChoreAssignmentSelectScalar = {
   firstSubmittedAt?: boolean
   submittedAt?: boolean
   submissionNote?: boolean
+  submittedById?: boolean
   autoSubmitted?: boolean
   skipRequestedAt?: boolean
   skipRequestReason?: boolean
@@ -2497,12 +2801,13 @@ export type ChoreAssignmentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChoreAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "choreId" | "cycleId" | "userId" | "startsAt" | "endsAt" | "deadlineAt" | "status" | "firstSubmittedAt" | "submittedAt" | "submissionNote" | "autoSubmitted" | "skipRequestedAt" | "skipRequestReason" | "skipMode" | "closedById" | "closedAt" | "closeReason" | "replacedById" | "createdAt" | "updatedAt", ExtArgs["result"]["choreAssignment"]>
+export type ChoreAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "choreId" | "cycleId" | "userId" | "startsAt" | "endsAt" | "deadlineAt" | "status" | "firstSubmittedAt" | "submittedAt" | "submissionNote" | "submittedById" | "autoSubmitted" | "skipRequestedAt" | "skipRequestReason" | "skipMode" | "closedById" | "closedAt" | "closeReason" | "replacedById" | "createdAt" | "updatedAt", ExtArgs["result"]["choreAssignment"]>
 export type ChoreAssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chore?: boolean | Prisma.ChoreDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.ChoreCycleDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   closedBy?: boolean | Prisma.ChoreAssignment$closedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.ChoreAssignment$submittedByArgs<ExtArgs>
   replacedBy?: boolean | Prisma.ChoreAssignment$replacedByArgs<ExtArgs>
   replaces?: boolean | Prisma.ChoreAssignment$replacesArgs<ExtArgs>
   currentOf?: boolean | Prisma.ChoreAssignment$currentOfArgs<ExtArgs>
@@ -2515,6 +2820,7 @@ export type ChoreAssignmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Ty
   cycle?: boolean | Prisma.ChoreCycleDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   closedBy?: boolean | Prisma.ChoreAssignment$closedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.ChoreAssignment$submittedByArgs<ExtArgs>
   replacedBy?: boolean | Prisma.ChoreAssignment$replacedByArgs<ExtArgs>
 }
 export type ChoreAssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2522,6 +2828,7 @@ export type ChoreAssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Ty
   cycle?: boolean | Prisma.ChoreCycleDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   closedBy?: boolean | Prisma.ChoreAssignment$closedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.ChoreAssignment$submittedByArgs<ExtArgs>
   replacedBy?: boolean | Prisma.ChoreAssignment$replacedByArgs<ExtArgs>
 }
 
@@ -2532,6 +2839,7 @@ export type $ChoreAssignmentPayload<ExtArgs extends runtime.Types.Extensions.Int
     cycle: Prisma.$ChoreCyclePayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs>
     closedBy: Prisma.$UserPayload<ExtArgs> | null
+    submittedBy: Prisma.$UserPayload<ExtArgs> | null
     replacedBy: Prisma.$ChoreAssignmentPayload<ExtArgs> | null
     replaces: Prisma.$ChoreAssignmentPayload<ExtArgs> | null
     currentOf: Prisma.$ChorePayload<ExtArgs> | null
@@ -2550,6 +2858,7 @@ export type $ChoreAssignmentPayload<ExtArgs extends runtime.Types.Extensions.Int
     firstSubmittedAt: Date | null
     submittedAt: Date | null
     submissionNote: string | null
+    submittedById: string | null
     autoSubmitted: boolean
     skipRequestedAt: Date | null
     skipRequestReason: string | null
@@ -2958,6 +3267,7 @@ export interface Prisma__ChoreAssignmentClient<T, Null = never, ExtArgs extends 
   cycle<T extends Prisma.ChoreCycleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChoreCycleDefaultArgs<ExtArgs>>): Prisma.Prisma__ChoreCycleClient<runtime.Types.Result.GetResult<Prisma.$ChoreCyclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   closedBy<T extends Prisma.ChoreAssignment$closedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChoreAssignment$closedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  submittedBy<T extends Prisma.ChoreAssignment$submittedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChoreAssignment$submittedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   replacedBy<T extends Prisma.ChoreAssignment$replacedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChoreAssignment$replacedByArgs<ExtArgs>>): Prisma.Prisma__ChoreAssignmentClient<runtime.Types.Result.GetResult<Prisma.$ChoreAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   replaces<T extends Prisma.ChoreAssignment$replacesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChoreAssignment$replacesArgs<ExtArgs>>): Prisma.Prisma__ChoreAssignmentClient<runtime.Types.Result.GetResult<Prisma.$ChoreAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   currentOf<T extends Prisma.ChoreAssignment$currentOfArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChoreAssignment$currentOfArgs<ExtArgs>>): Prisma.Prisma__ChoreClient<runtime.Types.Result.GetResult<Prisma.$ChorePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3003,6 +3313,7 @@ export interface ChoreAssignmentFieldRefs {
   readonly firstSubmittedAt: Prisma.FieldRef<"ChoreAssignment", 'DateTime'>
   readonly submittedAt: Prisma.FieldRef<"ChoreAssignment", 'DateTime'>
   readonly submissionNote: Prisma.FieldRef<"ChoreAssignment", 'String'>
+  readonly submittedById: Prisma.FieldRef<"ChoreAssignment", 'String'>
   readonly autoSubmitted: Prisma.FieldRef<"ChoreAssignment", 'Boolean'>
   readonly skipRequestedAt: Prisma.FieldRef<"ChoreAssignment", 'DateTime'>
   readonly skipRequestReason: Prisma.FieldRef<"ChoreAssignment", 'String'>
@@ -3417,6 +3728,25 @@ export type ChoreAssignmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
  * ChoreAssignment.closedBy
  */
 export type ChoreAssignment$closedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * ChoreAssignment.submittedBy
+ */
+export type ChoreAssignment$submittedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the User
    */

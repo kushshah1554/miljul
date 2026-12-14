@@ -73,7 +73,8 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
   const owner = isOwner(group.role);
 
   const can = a && {
-    submit: writable && isMine && a.status === "PENDING",
+    // the owner may mark anyone's turn done; it then goes to review as usual
+    submit: writable && (isMine || owner) && a.status === "PENDING",
     skipRequest: writable && isMine && isCurrent && a.status === "PENDING" && !a.skipRequestedAt,
     skip: writable && owner && isCurrent && a.status === "PENDING" && !chore?.isFrozen,
     waive: writable && owner && isCurrent && (a.status === "PENDING" || a.status === "SUBMITTED"),
@@ -118,7 +119,16 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
                   <span className="text-muted-foreground"> ({fromNow(a.deadlineAt)})</span>
                 )}
               </Detail>
-              {a.submittedAt && <Detail term="Submitted">{formatDateTime(a.submittedAt, tz)}</Detail>}
+              {a.submittedAt && (
+                <Detail term="Submitted">
+                  {formatDateTime(a.submittedAt, tz)}
+                  <span className="text-muted-foreground">
+                    {" "}
+                    by {a.submittedBy?.name ?? "the system"}
+                    {a.submittedBy && a.submittedBy.id !== a.userId && ` for ${a.user.name}`}
+                  </span>
+                </Detail>
+              )}
               {a.submissionNote && <Detail term="Note">{a.submissionNote}</Detail>}
               {a.skipRequestedAt && (
                 <Detail term="Skip requested">{a.skipRequestReason ?? "—"}</Detail>
@@ -149,7 +159,7 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
               <div className="flex flex-wrap gap-2">
                 {can.submit && (
                   <Button size="sm" onClick={() => setAction("submit")}>
-                    <Send /> Mark as done
+                    <Send /> {isMine ? "Mark as done" : `Mark as done for ${a.user.name}`}
                   </Button>
                 )}
                 {can.skipRequest && (
