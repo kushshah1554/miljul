@@ -108,8 +108,10 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
             <div className="flex flex-wrap items-center gap-2">
               <AssignmentStatusBadge assignment={a} />
               {isCurrent && <Pill tone="info">Current turn</Pill>}
-              {/* the status badge already says "Submitted late" while awaiting review */}
-              {a.wasLate && a.firstSubmittedAt && a.status !== "SUBMITTED" && <Pill tone="danger">Submitted late</Pill>}
+              {/* the status badge says "Submitted late" itself while awaiting review, approved or rejected */}
+              {a.wasLate && a.firstSubmittedAt && !["SUBMITTED", "APPROVED", "REJECTED"].includes(a.status) && (
+                <Pill tone="danger">Submitted late</Pill>
+              )}
               {a.autoSubmitted && <Pill title="The assignee did not submit by the deadline">Auto-submitted</Pill>}
             </div>
 

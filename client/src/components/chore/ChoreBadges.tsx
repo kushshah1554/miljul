@@ -42,18 +42,28 @@ const ASSIGNMENT_LABELS: Record<ChoreAssignment["status"], [string, keyof typeof
   WAIVED: ["Waived", "neutral"],
 };
 
-/** Overdue is derived, not a status, so it takes precedence over "To do". Late work awaiting review shows as "Submitted late". */
+/**
+ * Overdue is derived, not a status, so it takes precedence over "To do".
+ * Late work shows "Submitted late": alone while awaiting review, then beside "Done" or "Rejected".
+ */
 export function AssignmentStatusBadge({ assignment }: { assignment: ChoreAssignment }) {
   if (assignment.isOverdue) return <Pill tone="danger">Overdue</Pill>;
-  if (assignment.status === "SUBMITTED" && assignment.wasLate) {
-    return (
-      <Pill tone="danger" title={assignment.autoSubmitted ? "Submitted automatically at the deadline" : undefined}>
-        Submitted late
-      </Pill>
-    );
-  }
-  const [label, tone] = ASSIGNMENT_LABELS[assignment.status];
-  return <Pill tone={tone}>{label}</Pill>;
+  const { status, wasLate } = assignment;
+  const late = wasLate && (
+    <Pill tone="danger" title={assignment.autoSubmitted ? "Submitted automatically at the deadline" : undefined}>
+      Submitted late
+    </Pill>
+  );
+  if (status === "SUBMITTED" && late) return late;
+  const [label, tone] = ASSIGNMENT_LABELS[status];
+  const pill = <Pill tone={tone}>{label}</Pill>;
+  if (!late || (status !== "APPROVED" && status !== "REJECTED")) return pill;
+  return (
+    <span className="inline-flex flex-wrap items-center justify-end gap-1">
+      {late}
+      {pill}
+    </span>
+  );
 }
 
 export function ChoreStatusBadge({ chore }: { chore: ChoreSummary }) {
