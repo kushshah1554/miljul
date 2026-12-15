@@ -3,7 +3,8 @@ import { prisma } from "./prisma";
 import { AppError } from "./AppError";
 
 const SERIALIZATION_RETRY_ATTEMPTS = 3;
-const TRANSACTION_TIMEOUT_MS = 5_000;
+// Override locally when the DB is far away (e.g. a laptop on the production DB: ~300 ms a query).
+const TRANSACTION_TIMEOUT_MS = Number(process.env.TRANSACTION_TIMEOUT_MS) || 5_000;
 
 function isSerializationFailure(error: unknown): boolean {
   // Standard Prisma shape: P2034 = write conflict or deadlock.
