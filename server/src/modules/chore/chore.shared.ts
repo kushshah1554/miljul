@@ -100,6 +100,7 @@ export const choreSummarySelect = {
   name: true,
   description: true,
   intervalDays: true,
+  rotationWeekdays: true,
   deadlineMinutes: true,
   finePerMember: true,
   status: true,
@@ -115,6 +116,7 @@ export const choreStateSelect = {
   frozenAt: true,
   currentAssignmentId: true,
   intervalDays: true,
+  rotationWeekdays: true,
   deadlineMinutes: true,
   finePerMember: true,
 } as const satisfies Prisma.ChoreSelect;
@@ -238,6 +240,7 @@ export async function getUpcoming(
     select: {
       status: true,
       intervalDays: true,
+      rotationWeekdays: true,
       currentAssignment: { select: { endsAt: true } },
     },
   });
@@ -248,7 +251,7 @@ export async function getUpcoming(
   const { originalQueue, availability } = await loadParticipants(tx, choreId);
   return projectUpcoming({
     from: chore.currentAssignment.endsAt,
-    intervalDays: chore.intervalDays,
+    rule: chore,
     timezone,
     cycleNumber: cycle.number,
     pending: splitOrder(cycle.order, cycle.locked).pending,

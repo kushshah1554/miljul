@@ -37,7 +37,7 @@ import {
 } from "@/features/chore/useChores";
 import { useMembers } from "@/features/member/useMembers";
 import { isOwner } from "@/lib/roles";
-import { formatDateTime, formatDay, fromNow, minutesToTime } from "@/lib/time";
+import { formatDateTime, formatDay, fromNow, minutesToTime, rotationLabel } from "@/lib/time";
 import type { ChoreAssignmentStatus, ChoreDetail, Group, MemberUser } from "@/lib/types";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
@@ -108,9 +108,8 @@ function ChoreView({ group, chore }: { group: Group; chore: ChoreDetail }) {
             </div>
             {chore.description && <p className="text-muted-foreground">{chore.description}</p>}
             <p className="flex items-center gap-1 text-sm text-muted-foreground">
-              <CalendarClock className="size-4" /> Every {chore.intervalDays} day
-              {chore.intervalDays === 1 ? "" : "s"} · due {minutesToTime(chore.deadlineMinutes)} the
-              next day · fine {chore.finePerMember} per member
+              <CalendarClock className="size-4" /> {rotationLabel(chore)} · due{" "}
+              {minutesToTime(chore.deadlineMinutes)} the next day · fine {chore.finePerMember} per member
             </p>
           </div>
           {manage && !archived && ownerAction === null && (

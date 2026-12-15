@@ -236,21 +236,24 @@ enum ChoreFineStatus {
 }
 
 model Chore {
-  id              String      @id @default(cuid())
-  groupId         String
-  name            String
-  description     String?
-  intervalDays    Int
+  id               String      @id @default(cuid())
+  groupId          String
+  name             String
+  description      String?
+  intervalDays     Int
+  // Local weekdays (0 = Sunday … 6 = Saturday) on which the turn passes on at
+  // midnight. Empty = every intervalDays days instead.
+  rotationWeekdays Int[]       @default([])
   // Local time of day for deadlines, in minutes after midnight: 690 = 11:30.
-  deadlineMinutes Int         @default(690)
-  finePerMember   Decimal     @default(20) @db.Decimal(12, 2)
-  status          ChoreStatus @default(ACTIVE)
+  deadlineMinutes  Int         @default(690)
+  finePerMember    Decimal     @default(20) @db.Decimal(12, 2)
+  status           ChoreStatus @default(ACTIVE)
   // When the chore's clock stopped (individual OR group pause); on resume
   // deadlines and the current slot end shift by (now - frozenAt).
-  frozenAt        DateTime?
-  createdById     String
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
+  frozenAt         DateTime?
+  createdById      String
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
 
   // The turn in progress. Its endsAt is the next rotation time and its
   // cycleId is the current cycle, so neither is stored separately.

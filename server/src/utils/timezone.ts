@@ -91,6 +91,12 @@ export function addLocalDays(instant: Date, days: number, timeZone: string): Dat
   return new Date(base.getTime() + (instant.getTime() % MINUTE_MS + MINUTE_MS) % MINUTE_MS);
 }
 
+/** Local day of the week of `instant`: 0 = Sunday … 6 = Saturday. */
+export function localWeekday(instant: Date, timeZone: string): number {
+  const p = localParts(instant, timeZone);
+  return new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
+}
+
 /** First local `minutesOfDay` on or after `instant` (11:30 after a Tuesday-midnight end = Tuesday 11:30). */
 export function nextLocalTime(instant: Date, minutesOfDay: number, timeZone: string): Date {
   const p = localParts(instant, timeZone);

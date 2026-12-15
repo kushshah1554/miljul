@@ -2,6 +2,8 @@ import {
   Controller,
   useFieldArray,
   useForm,
+  useWatch,
+  type Control,
   type FieldErrors,
   type UseFormRegister,
 } from "react-hook-form";
@@ -31,7 +33,8 @@ import {
 } from "@/features/chore/chore.schema";
 import { useCreateChore, useUpdateChore } from "@/features/chore/useChores";
 import { useMembers } from "@/features/member/useMembers";
-import { minutesToTime } from "@/lib/time";
+import { cn } from "@/lib/utils";
+import { minutesToTime, WEEK_ORDER, WEEKDAYS } from "@/lib/time";
 import type { ChoreDetail, GroupMemberRecord } from "@/lib/types";
 
 /** Create a chore, or edit `chore`'s settings when given (OWNER). */
@@ -84,11 +87,14 @@ export function ChoreFormSheet({
 /** Name, description, interval, deadline and fine: shared by both forms. */
 function SettingsFields({
   register,
+  control,
   errors,
 }: {
   register: UseFormRegister<ChoreFormValues>;
+  control: Control<ChoreFormValues>;
   errors: FieldErrors<ChoreFormValues>;
 }) {
+  const byWeekday = useWatch({ control, name: "rotationWeekdays" }).length > 0;
   return (
     <>
       <div className="space-y-2">
@@ -105,12 +111,46 @@ function SettingsFields({
         )}
       </div>
 
+      <div className="space-y-2">
+        <Label id="chore-weekdays">Next turn on (optional)</Label>
+        <Controller
+          control={control}
+          name="rotationWeekdays"
+          render={({ field }) => (
+            <div role="group" aria-labelledby="chore-weekdays" className="flex flex-wrap gap-1.5">
+              {WEEK_ORDER.map((d) => {
+                const on = field.value.includes(d);
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => field.onChange(on ? field.value.filter((x) => x !== d) : [...field.value, d])}
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                      on ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted",
+                    )}
+                  >
+                    {WEEKDAYS[d]}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        />
+        <p className="text-xs text-muted-foreground">
+          Pick days to pass the turn on at midnight of each one (e.g. Mon + Thu). Leave empty to use the
+          turn length in days.
+        </p>
+      </div>
+
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
           <Label htmlFor="chore-interval">Turn length (days)</Label>
           <Input
             id="chore-interval"
             inputMode="numeric"
+            disabled={byWeekday}
             aria-invalid={!!errors.intervalDays}
             {...register("intervalDays")}
           />
@@ -167,6 +207,7 @@ function EditChoreForm({
   const update = useUpdateChore(groupId, chore.id);
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isDirty },
   } = useForm<ChoreFormValues>({
@@ -175,6 +216,7 @@ function EditChoreForm({
       name: chore.name,
       description: chore.description ?? "",
       intervalDays: String(chore.intervalDays),
+      rotationWeekdays: chore.rotationWeekdays,
       deadlineTime: minutesToTime(chore.deadlineMinutes),
       finePerMember: chore.finePerMember,
       startDate: "",
@@ -189,6 +231,7 @@ function EditChoreForm({
         name: v.name,
         description: v.description || null,
         intervalDays: Number(v.intervalDays),
+        rotationWeekdays: v.rotationWeekdays,
         deadlineTime: v.deadlineTime,
         finePerMember: v.finePerMember,
       },
@@ -197,7 +240,7 @@ function EditChoreForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 px-4 pb-4" noValidate>
-      <SettingsFields register={register} errors={errors} />
+      <SettingsFields register={register} control={control} errors={errors} />
       <Button type="submit" className="w-full" disabled={update.isPending || !isDirty}>
         {update.isPending ? "Saving…" : "Save changes"}
       </Button>
@@ -228,6 +271,7 @@ function CreateChoreForm({
       name: "",
       description: "",
       intervalDays: "1",
+      rotationWeekdays: [],
       deadlineTime: "11:30",
       finePerMember: "20.00",
       startDate: "",
@@ -243,6 +287,7 @@ function CreateChoreForm({
         name: v.name,
         description: v.description || undefined,
         intervalDays: Number(v.intervalDays),
+        rotationWeekdays: v.rotationWeekdays,
         deadlineTime: v.deadlineTime,
         finePerMember: v.finePerMember,
         startDate: v.startDate || undefined,
@@ -259,7 +304,7 @@ function CreateChoreForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 px-4 pb-4" noValidate>
-      <SettingsFields register={register} errors={errors} />
+      <SettingsFields register={register} control={control} errors={errors} />
 
       <div className="space-y-2">
         <Label htmlFor="chore-start">

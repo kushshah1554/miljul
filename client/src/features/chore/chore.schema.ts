@@ -28,6 +28,8 @@ const choreSettingsSchema = z.object({
     .string()
     .trim()
     .refine((v) => /^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 365, "Enter 1–365 days"),
+  // 0 = Sunday … 6 = Saturday; when any are picked they replace intervalDays
+  rotationWeekdays: z.array(z.number()),
   deadlineTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Pick a time"),
   finePerMember: z
     .string()

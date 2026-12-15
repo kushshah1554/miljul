@@ -35,6 +35,19 @@ export function fromNow(iso: string) {
 }
 
 /** 690 → "11:30" */
+/** Monday first; index = JS weekday (0 = Sunday) */
+export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+/** "Changes every Mon, Thu" or "Every 3 days" */
+export function rotationLabel(chore: { intervalDays: number; rotationWeekdays: number[] }) {
+  if (chore.rotationWeekdays.length > 0) {
+    const days = WEEK_ORDER.filter((d) => chore.rotationWeekdays.includes(d)).map((d) => WEEKDAYS[d]);
+    return `Changes every ${days.join(", ")}`;
+  }
+  return `Every ${chore.intervalDays} day${chore.intervalDays === 1 ? "" : "s"}`;
+}
+
 export function minutesToTime(minutes: number) {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;

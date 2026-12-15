@@ -267,6 +267,8 @@ export type ChoreSummary = {
   name: string;
   description: string | null;
   intervalDays: number;
+  /** 0 = Sunday … 6 = Saturday: the turn passes on at midnight of these days. Empty = every intervalDays days */
+  rotationWeekdays: number[];
   /** Minutes after local midnight, 690 = 11:30 */
   deadlineMinutes: number;
   /** Decimal string */

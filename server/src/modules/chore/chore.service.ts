@@ -131,6 +131,7 @@ export function createChore(userId: string, groupId: string, input: CreateChoreI
         name: input.name,
         description: input.description,
         intervalDays: input.intervalDays,
+        rotationWeekdays: input.rotationWeekdays,
         deadlineMinutes: input.deadlineTime,
         finePerMember: input.finePerMember,
         createdById: userId,
@@ -147,6 +148,7 @@ export function createChore(userId: string, groupId: string, input: CreateChoreI
         status: true,
         currentAssignmentId: true,
         intervalDays: true,
+        rotationWeekdays: true,
         deadlineMinutes: true,
       },
     });
@@ -192,6 +194,7 @@ export function updateChore(
         name: input.name,
         description: input.description,
         intervalDays: input.intervalDays,
+        rotationWeekdays: input.rotationWeekdays,
         deadlineMinutes: input.deadlineTime,
         finePerMember: input.finePerMember,
       },

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ChoreAssignmentStatus, ChoreSkipMode } from "../../generated/prisma/client";
 import { addLocalDays, localMidnight, nextLocalTime } from "../../utils/timezone";
-import { lockedUsers, projectUpcoming, promote } from "./chore.schedule";
+import { lockedUsers, projectUpcoming, promote, turnEnd } from "./chore.schedule";
 
 const TZ = "Asia/Kathmandu"; // UTC+5:45
 
@@ -46,7 +46,7 @@ describe("rotation rules", () => {
     const from = localMidnight("2026-10-27", TZ);
     const turns = projectUpcoming({
       from,
-      intervalDays: 1,
+      rule: { intervalDays: 1, rotationWeekdays: [] },
       timezone: TZ,
       cycleNumber: 1,
       pending: ["kush", "lav"],
@@ -72,7 +72,7 @@ describe("rotation rules", () => {
     expect(
       projectUpcoming({
         from,
-        intervalDays: 1,
+        rule: { intervalDays: 1, rotationWeekdays: [] },
         timezone: TZ,
         cycleNumber: 1,
         pending: [],
@@ -81,5 +81,30 @@ describe("rotation rules", () => {
         count: 5,
       }),
     ).toEqual([]);
+  });
+});
+
+describe("turnEnd", () => {
+  const tz = "Asia/Kathmandu";
+  const at = (local: string) => new Date(`${local}+05:45`);
+  // 2026-12-15 is a Tuesday.
+  const tuesday = at("2026-12-15T00:00:00");
+
+  it("adds intervalDays when no weekdays are set", () => {
+    expect(turnEnd(tuesday, { intervalDays: 3, rotationWeekdays: [] }, tz)).toEqual(at("2026-12-18T00:00:00"));
+  });
+
+  it("ends at midnight of the next chosen weekday (Mon + Thu from a Tuesday → Thursday)", () => {
+    expect(turnEnd(tuesday, { intervalDays: 1, rotationWeekdays: [1, 4] }, tz)).toEqual(at("2026-12-17T00:00:00"));
+    // From Thursday the next one is Monday.
+    expect(turnEnd(at("2026-12-17T00:00:00"), { intervalDays: 1, rotationWeekdays: [1, 4] }, tz)).toEqual(
+      at("2026-12-21T00:00:00"),
+    );
+  });
+
+  it("a weekly chore started on its own weekday runs a full week; a mid-day start snaps to midnight", () => {
+    const saturday = at("2026-12-19T00:00:00");
+    expect(turnEnd(saturday, { intervalDays: 1, rotationWeekdays: [6] }, tz)).toEqual(at("2026-12-26T00:00:00"));
+    expect(turnEnd(at("2026-12-15T14:20:00"), { intervalDays: 1, rotationWeekdays: [6] }, tz)).toEqual(saturday);
   });
 });

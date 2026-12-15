@@ -1,7 +1,24 @@
 import { ChoreAssignmentStatus, ChoreSkipMode } from "../../generated/prisma/client";
-import { addLocalDays } from "../../utils/timezone";
+import { addLocalDays, localWeekday, startOfLocalDay } from "../../utils/timezone";
 
 // Pure rotation rules, kept free of Prisma calls so they can be unit-tested.
+
+export type RotationRule = { intervalDays: number; rotationWeekdays: number[] };
+
+/**
+ * When a turn starting at `start` ends: `intervalDays` later, or with weekdays
+ * set, local midnight of the next chosen weekday (a Tuesday start with
+ * Monday + Thursday ends Thursday 00:00).
+ */
+export function turnEnd(start: Date, rule: RotationRule, timezone: string): Date {
+  if (rule.rotationWeekdays.length === 0) return addLocalDays(start, rule.intervalDays, timezone);
+  const day = startOfLocalDay(start, timezone);
+  for (let d = 1; d < 7; d += 1) {
+    const end = addLocalDays(day, d, timezone);
+    if (rule.rotationWeekdays.includes(localWeekday(end, timezone))) return end;
+  }
+  return addLocalDays(day, 7, timezone); // only the start's own weekday was chosen
+}
 
 type TurnRow = {
   userId: string;
@@ -63,7 +80,7 @@ export type UpcomingTurn = {
  */
 export function projectUpcoming(input: {
   from: Date;
-  intervalDays: number;
+  rule: RotationRule;
   timezone: string;
   cycleNumber: number;
   pending: string[];
@@ -79,7 +96,7 @@ export function projectUpcoming(input: {
   while (result.length < input.count) {
     const next = pending.find((u) => isAvailable(input.availability, u, at));
     if (next) {
-      const endsAt = addLocalDays(at, input.intervalDays, input.timezone);
+      const endsAt = turnEnd(at, input.rule, input.timezone);
       result.push({ userId: next, startsAt: at, endsAt, cycleNumber });
       pending = pending.filter((u) => u !== next);
       at = endsAt;

@@ -46,6 +46,11 @@ const intervalDaysSchema = z
   .min(1, "intervalDays must be at least 1")
   .max(365, "intervalDays must be at most 365");
 
+// 0 = Sunday … 6 = Saturday; [] = rotate every intervalDays instead.
+const rotationWeekdaysSchema = z
+  .array(z.number().int().min(0, "Weekday must be 0–6").max(6, "Weekday must be 0–6"))
+  .refine((days) => new Set(days).size === days.length, "Duplicate weekday");
+
 // "HH:MM" → minutes after local midnight.
 const deadlineTimeSchema = z
   .string()
@@ -90,6 +95,7 @@ export const createChoreSchema = z.strictObject({
   name: nameSchema,
   description: descriptionSchema.optional(),
   intervalDays: intervalDaysSchema,
+  rotationWeekdays: rotationWeekdaysSchema.optional(),
   deadlineTime: deadlineTimeSchema.optional(),
   finePerMember: fineAmountSchema.optional(),
   startDate: z.iso.date("startDate must be YYYY-MM-DD").optional(),
@@ -105,6 +111,7 @@ export const updateChoreSchema = z
     name: nameSchema.optional(),
     description: descriptionSchema.nullable().optional(),
     intervalDays: intervalDaysSchema.optional(),
+    rotationWeekdays: rotationWeekdaysSchema.optional(),
     deadlineTime: deadlineTimeSchema.optional(),
     finePerMember: fineAmountSchema.optional(),
   })

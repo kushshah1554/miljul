@@ -37,6 +37,7 @@ const choreRow = (status: ChoreStatus) => ({
   frozenAt: null,
   currentAssignmentId: null,
   intervalDays: 7,
+  rotationWeekdays: [],
   deadlineMinutes: 690,
   finePerMember: new Prisma.Decimal(20),
 });

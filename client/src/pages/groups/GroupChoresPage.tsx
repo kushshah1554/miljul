@@ -15,7 +15,7 @@ import { useMyAssignments } from "@/features/chore-assignment/useChoreAssignment
 import { useChores } from "@/features/chore/useChores";
 import { useAuthStore } from "@/features/auth/authStore";
 import { isOwner } from "@/lib/roles";
-import { formatDateTime, fromNow } from "@/lib/time";
+import { formatDateTime, fromNow, rotationLabel } from "@/lib/time";
 import type { ChoreSummary } from "@/lib/types";
 import { useCurrentGroup } from "@/pages/groups/GroupLayout";
 
@@ -127,7 +127,7 @@ function ChoreRow({ chore, timeZone }: { chore: ChoreSummary; timeZone: string }
               ? `${current.userId === myUserId ? "Your turn" : current.user.name} · due ${formatDateTime(current.deadlineAt, timeZone)}`
               : chore.status === "NEEDS_ATTENTION"
                 ? "Nobody is available for the next turn"
-                : `Every ${chore.intervalDays} day${chore.intervalDays === 1 ? "" : "s"}`}
+                : rotationLabel(chore)}
             {chore.nextRotationAt && ` · rotates ${fromNow(chore.nextRotationAt)}`}
           </p>
         </div>

@@ -28,12 +28,14 @@ export type AggregateChore = {
 
 export type ChoreAvgAggregateOutputType = {
   intervalDays: number | null
+  rotationWeekdays: number | null
   deadlineMinutes: number | null
   finePerMember: runtime.Decimal | null
 }
 
 export type ChoreSumAggregateOutputType = {
   intervalDays: number | null
+  rotationWeekdays: number[]
   deadlineMinutes: number | null
   finePerMember: runtime.Decimal | null
 }
@@ -76,6 +78,7 @@ export type ChoreCountAggregateOutputType = {
   name: number
   description: number
   intervalDays: number
+  rotationWeekdays: number
   deadlineMinutes: number
   finePerMember: number
   status: number
@@ -90,12 +93,14 @@ export type ChoreCountAggregateOutputType = {
 
 export type ChoreAvgAggregateInputType = {
   intervalDays?: true
+  rotationWeekdays?: true
   deadlineMinutes?: true
   finePerMember?: true
 }
 
 export type ChoreSumAggregateInputType = {
   intervalDays?: true
+  rotationWeekdays?: true
   deadlineMinutes?: true
   finePerMember?: true
 }
@@ -138,6 +143,7 @@ export type ChoreCountAggregateInputType = {
   name?: true
   description?: true
   intervalDays?: true
+  rotationWeekdays?: true
   deadlineMinutes?: true
   finePerMember?: true
   status?: true
@@ -241,6 +247,7 @@ export type ChoreGroupByOutputType = {
   name: string
   description: string | null
   intervalDays: number
+  rotationWeekdays: number[]
   deadlineMinutes: number
   finePerMember: runtime.Decimal
   status: $Enums.ChoreStatus
@@ -280,6 +287,7 @@ export type ChoreWhereInput = {
   name?: Prisma.StringFilter<"Chore"> | string
   description?: Prisma.StringNullableFilter<"Chore"> | string | null
   intervalDays?: Prisma.IntFilter<"Chore"> | number
+  rotationWeekdays?: Prisma.IntNullableListFilter<"Chore">
   deadlineMinutes?: Prisma.IntFilter<"Chore"> | number
   finePerMember?: Prisma.DecimalFilter<"Chore"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFilter<"Chore"> | $Enums.ChoreStatus
@@ -304,6 +312,7 @@ export type ChoreOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   intervalDays?: Prisma.SortOrder
+  rotationWeekdays?: Prisma.SortOrder
   deadlineMinutes?: Prisma.SortOrder
   finePerMember?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -332,6 +341,7 @@ export type ChoreWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Chore"> | string
   description?: Prisma.StringNullableFilter<"Chore"> | string | null
   intervalDays?: Prisma.IntFilter<"Chore"> | number
+  rotationWeekdays?: Prisma.IntNullableListFilter<"Chore">
   deadlineMinutes?: Prisma.IntFilter<"Chore"> | number
   finePerMember?: Prisma.DecimalFilter<"Chore"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFilter<"Chore"> | $Enums.ChoreStatus
@@ -355,6 +365,7 @@ export type ChoreOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   intervalDays?: Prisma.SortOrder
+  rotationWeekdays?: Prisma.SortOrder
   deadlineMinutes?: Prisma.SortOrder
   finePerMember?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -379,6 +390,7 @@ export type ChoreScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Chore"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Chore"> | string | null
   intervalDays?: Prisma.IntWithAggregatesFilter<"Chore"> | number
+  rotationWeekdays?: Prisma.IntNullableListFilter<"Chore">
   deadlineMinutes?: Prisma.IntWithAggregatesFilter<"Chore"> | number
   finePerMember?: Prisma.DecimalWithAggregatesFilter<"Chore"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusWithAggregatesFilter<"Chore"> | $Enums.ChoreStatus
@@ -394,6 +406,7 @@ export type ChoreCreateInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -416,6 +429,7 @@ export type ChoreUncheckedCreateInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -436,6 +450,7 @@ export type ChoreUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -458,6 +473,7 @@ export type ChoreUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -479,6 +495,7 @@ export type ChoreCreateManyInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -494,6 +511,7 @@ export type ChoreUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -508,6 +526,7 @@ export type ChoreUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -528,12 +547,21 @@ export type ChoreOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type IntNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type ChoreCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   intervalDays?: Prisma.SortOrder
+  rotationWeekdays?: Prisma.SortOrder
   deadlineMinutes?: Prisma.SortOrder
   finePerMember?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -546,6 +574,7 @@ export type ChoreCountOrderByAggregateInput = {
 
 export type ChoreAvgOrderByAggregateInput = {
   intervalDays?: Prisma.SortOrder
+  rotationWeekdays?: Prisma.SortOrder
   deadlineMinutes?: Prisma.SortOrder
   finePerMember?: Prisma.SortOrder
 }
@@ -584,6 +613,7 @@ export type ChoreMinOrderByAggregateInput = {
 
 export type ChoreSumOrderByAggregateInput = {
   intervalDays?: Prisma.SortOrder
+  rotationWeekdays?: Prisma.SortOrder
   deadlineMinutes?: Prisma.SortOrder
   finePerMember?: Prisma.SortOrder
 }
@@ -682,12 +712,21 @@ export type ChoreUncheckedUpdateManyWithoutGroupNestedInput = {
   deleteMany?: Prisma.ChoreScalarWhereInput | Prisma.ChoreScalarWhereInput[]
 }
 
+export type ChoreCreaterotationWeekdaysInput = {
+  set: number[]
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type ChoreUpdaterotationWeekdaysInput = {
+  set?: number[]
+  push?: number | number[]
 }
 
 export type EnumChoreStatusFieldUpdateOperationsInput = {
@@ -803,6 +842,7 @@ export type ChoreCreateWithoutCreatedByInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -824,6 +864,7 @@ export type ChoreUncheckedCreateWithoutCreatedByInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -873,6 +914,7 @@ export type ChoreScalarWhereInput = {
   name?: Prisma.StringFilter<"Chore"> | string
   description?: Prisma.StringNullableFilter<"Chore"> | string | null
   intervalDays?: Prisma.IntFilter<"Chore"> | number
+  rotationWeekdays?: Prisma.IntNullableListFilter<"Chore">
   deadlineMinutes?: Prisma.IntFilter<"Chore"> | number
   finePerMember?: Prisma.DecimalFilter<"Chore"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFilter<"Chore"> | $Enums.ChoreStatus
@@ -888,6 +930,7 @@ export type ChoreCreateWithoutGroupInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -908,6 +951,7 @@ export type ChoreUncheckedCreateWithoutGroupInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -954,6 +998,7 @@ export type ChoreCreateWithoutParticipantsInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -975,6 +1020,7 @@ export type ChoreUncheckedCreateWithoutParticipantsInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1010,6 +1056,7 @@ export type ChoreUpdateWithoutParticipantsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1031,6 +1078,7 @@ export type ChoreUncheckedUpdateWithoutParticipantsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1050,6 +1098,7 @@ export type ChoreCreateWithoutCyclesInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1071,6 +1120,7 @@ export type ChoreUncheckedCreateWithoutCyclesInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1106,6 +1156,7 @@ export type ChoreUpdateWithoutCyclesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1127,6 +1178,7 @@ export type ChoreUncheckedUpdateWithoutCyclesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1146,6 +1198,7 @@ export type ChoreCreateWithoutAssignmentsInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1167,6 +1220,7 @@ export type ChoreUncheckedCreateWithoutAssignmentsInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1191,6 +1245,7 @@ export type ChoreCreateWithoutCurrentAssignmentInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1212,6 +1267,7 @@ export type ChoreUncheckedCreateWithoutCurrentAssignmentInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1247,6 +1303,7 @@ export type ChoreUpdateWithoutAssignmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1268,6 +1325,7 @@ export type ChoreUncheckedUpdateWithoutAssignmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1298,6 +1356,7 @@ export type ChoreUpdateWithoutCurrentAssignmentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1319,6 +1378,7 @@ export type ChoreUncheckedUpdateWithoutCurrentAssignmentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1338,6 +1398,7 @@ export type ChoreCreateWithoutChecklistInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1359,6 +1420,7 @@ export type ChoreUncheckedCreateWithoutChecklistInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1394,6 +1456,7 @@ export type ChoreUpdateWithoutChecklistInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1415,6 +1478,7 @@ export type ChoreUncheckedUpdateWithoutChecklistInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1434,6 +1498,7 @@ export type ChoreCreateWithoutPausesInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1455,6 +1520,7 @@ export type ChoreUncheckedCreateWithoutPausesInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1490,6 +1556,7 @@ export type ChoreUpdateWithoutPausesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1511,6 +1578,7 @@ export type ChoreUncheckedUpdateWithoutPausesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1531,6 +1599,7 @@ export type ChoreCreateManyCreatedByInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1545,6 +1614,7 @@ export type ChoreUpdateWithoutCreatedByInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1566,6 +1636,7 @@ export type ChoreUncheckedUpdateWithoutCreatedByInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1586,6 +1657,7 @@ export type ChoreUncheckedUpdateManyWithoutCreatedByInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1600,6 +1672,7 @@ export type ChoreCreateManyGroupInput = {
   name: string
   description?: string | null
   intervalDays: number
+  rotationWeekdays?: Prisma.ChoreCreaterotationWeekdaysInput | number[]
   deadlineMinutes?: number
   finePerMember?: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ChoreStatus
@@ -1615,6 +1688,7 @@ export type ChoreUpdateWithoutGroupInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1635,6 +1709,7 @@ export type ChoreUncheckedUpdateWithoutGroupInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1655,6 +1730,7 @@ export type ChoreUncheckedUpdateManyWithoutGroupInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intervalDays?: Prisma.IntFieldUpdateOperationsInput | number
+  rotationWeekdays?: Prisma.ChoreUpdaterotationWeekdaysInput | number[]
   deadlineMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   finePerMember?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumChoreStatusFieldUpdateOperationsInput | $Enums.ChoreStatus
@@ -1738,6 +1814,7 @@ export type ChoreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   name?: boolean
   description?: boolean
   intervalDays?: boolean
+  rotationWeekdays?: boolean
   deadlineMinutes?: boolean
   finePerMember?: boolean
   status?: boolean
@@ -1763,6 +1840,7 @@ export type ChoreSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   description?: boolean
   intervalDays?: boolean
+  rotationWeekdays?: boolean
   deadlineMinutes?: boolean
   finePerMember?: boolean
   status?: boolean
@@ -1782,6 +1860,7 @@ export type ChoreSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   description?: boolean
   intervalDays?: boolean
+  rotationWeekdays?: boolean
   deadlineMinutes?: boolean
   finePerMember?: boolean
   status?: boolean
@@ -1801,6 +1880,7 @@ export type ChoreSelectScalar = {
   name?: boolean
   description?: boolean
   intervalDays?: boolean
+  rotationWeekdays?: boolean
   deadlineMinutes?: boolean
   finePerMember?: boolean
   status?: boolean
@@ -1811,7 +1891,7 @@ export type ChoreSelectScalar = {
   currentAssignmentId?: boolean
 }
 
-export type ChoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "groupId" | "name" | "description" | "intervalDays" | "deadlineMinutes" | "finePerMember" | "status" | "frozenAt" | "createdById" | "createdAt" | "updatedAt" | "currentAssignmentId", ExtArgs["result"]["chore"]>
+export type ChoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "groupId" | "name" | "description" | "intervalDays" | "rotationWeekdays" | "deadlineMinutes" | "finePerMember" | "status" | "frozenAt" | "createdById" | "createdAt" | "updatedAt" | "currentAssignmentId", ExtArgs["result"]["chore"]>
 export type ChoreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   currentAssignment?: boolean | Prisma.Chore$currentAssignmentArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
@@ -1852,6 +1932,7 @@ export type $ChorePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     name: string
     description: string | null
     intervalDays: number
+    rotationWeekdays: number[]
     deadlineMinutes: number
     finePerMember: runtime.Decimal
     status: $Enums.ChoreStatus
@@ -2296,6 +2377,7 @@ export interface ChoreFieldRefs {
   readonly name: Prisma.FieldRef<"Chore", 'String'>
   readonly description: Prisma.FieldRef<"Chore", 'String'>
   readonly intervalDays: Prisma.FieldRef<"Chore", 'Int'>
+  readonly rotationWeekdays: Prisma.FieldRef<"Chore", 'Int[]'>
   readonly deadlineMinutes: Prisma.FieldRef<"Chore", 'Int'>
   readonly finePerMember: Prisma.FieldRef<"Chore", 'Decimal'>
   readonly status: Prisma.FieldRef<"Chore", 'ChoreStatus'>

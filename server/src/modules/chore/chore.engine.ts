@@ -7,8 +7,8 @@ import {
 } from "../../generated/prisma/client";
 import { prisma } from "../../utils/prisma";
 import { runSerializable } from "../../utils/transaction";
-import { addLocalDays, nextLocalTime, startOfLocalDay } from "../../utils/timezone";
-import { isAvailable, promote, splitOrder } from "./chore.schedule";
+import { nextLocalTime, startOfLocalDay } from "../../utils/timezone";
+import { isAvailable, promote, splitOrder, turnEnd, type RotationRule } from "./chore.schedule";
 import { choreStateSelect, fineSelect, loadParticipants, openCycle } from "./chore.shared";
 
 type Tx = Prisma.TransactionClient;
@@ -20,10 +20,10 @@ const MAX_CATCH_UP_TURNS = 1000;
 
 export function slotFrom(
   startsAt: Date,
-  chore: { intervalDays: number; deadlineMinutes: number },
+  chore: RotationRule & { deadlineMinutes: number },
   timezone: string,
 ): Slot {
-  const endsAt = addLocalDays(startsAt, chore.intervalDays, timezone);
+  const endsAt = turnEnd(startsAt, chore, timezone);
   return { startsAt, endsAt, deadlineAt: nextLocalTime(endsAt, chore.deadlineMinutes, timezone) };
 }
 
@@ -121,7 +121,7 @@ export async function catchUpChore(tx: Tx, choreId: string, timezone: string, no
 
   if (!current) {
     // Restart now; the turn still ends on a local-midnight boundary.
-    const endsAt = addLocalDays(startOfLocalDay(now, timezone), chore.intervalDays, timezone);
+    const endsAt = turnEnd(startOfLocalDay(now, timezone), chore, timezone);
     const slot = { startsAt: now, endsAt, deadlineAt: nextLocalTime(endsAt, chore.deadlineMinutes, timezone) };
     const id = await startNextTurn(tx, chore, slot);
     if (!id) return;

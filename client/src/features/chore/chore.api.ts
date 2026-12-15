@@ -34,6 +34,7 @@ export interface CreateChoreBody {
   name: string;
   description?: string;
   intervalDays: number;
+  rotationWeekdays?: number[]; // 0 = Sunday … 6 = Saturday; overrides intervalDays when non-empty
   deadlineTime?: string; // "HH:MM" local, default "11:30"
   finePerMember?: string; // decimal string, default "20.00"
   startDate?: string; // "YYYY-MM-DD" in group timezone, default today
@@ -45,6 +46,7 @@ export interface UpdateChoreBody {
   name?: string;
   description?: string | null;
   intervalDays?: number;
+  rotationWeekdays?: number[];
   deadlineTime?: string;
   finePerMember?: string;
 }
