@@ -124,7 +124,7 @@ function ChoreRow({ chore, timeZone }: { chore: ChoreSummary; timeZone: string }
           <p className="truncate text-sm font-semibold">{chore.name}</p>
           <p className="truncate text-xs text-muted-foreground">
             {current
-              ? `${current.userId === myUserId ? "Your turn" : current.user.name} · due ${formatDateTime(current.deadlineAt, timeZone)}`
+              ? `${current.userId === myUserId ? "Your turn" : current.user.name} · ${current.deadlineAt ? `due ${formatDateTime(current.deadlineAt, timeZone)}` : "until approved"}`
               : chore.status === "NEEDS_ATTENTION"
                 ? "Nobody is available for the next turn"
                 : rotationLabel(chore)}

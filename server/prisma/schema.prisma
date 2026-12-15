@@ -244,6 +244,9 @@ model Chore {
   // Local weekdays (0 = Sunday … 6 = Saturday) on which the turn passes on at
   // midnight. Empty = every intervalDays days instead.
   rotationWeekdays Int[]       @default([])
+  // Turns never end by time (no deadline): the turn passes on only when the
+  // current one is approved. Set at creation; intervalDays/weekdays are ignored.
+  rotateOnApproval Boolean     @default(false)
   // Local time of day for deadlines, in minutes after midnight: 690 = 11:30.
   deadlineMinutes  Int         @default(690)
   finePerMember    Decimal     @default(20) @db.Decimal(12, 2)

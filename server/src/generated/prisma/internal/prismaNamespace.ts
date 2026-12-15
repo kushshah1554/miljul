@@ -1979,6 +1979,7 @@ export const ChoreScalarFieldEnum = {
   description: 'description',
   intervalDays: 'intervalDays',
   rotationWeekdays: 'rotationWeekdays',
+  rotateOnApproval: 'rotateOnApproval',
   deadlineMinutes: 'deadlineMinutes',
   finePerMember: 'finePerMember',
   status: 'status',

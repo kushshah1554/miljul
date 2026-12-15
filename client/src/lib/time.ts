@@ -39,8 +39,9 @@ export function fromNow(iso: string) {
 export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
-/** "Changes every Mon, Thu" or "Every 3 days" */
-export function rotationLabel(chore: { intervalDays: number; rotationWeekdays: number[] }) {
+/** "Passes on when approved", "Changes every Mon, Thu" or "Every 3 days" */
+export function rotationLabel(chore: { intervalDays: number; rotationWeekdays: number[]; rotateOnApproval: boolean }) {
+  if (chore.rotateOnApproval) return "Passes on when approved";
   if (chore.rotationWeekdays.length > 0) {
     const days = WEEK_ORDER.filter((d) => chore.rotationWeekdays.includes(d)).map((d) => WEEKDAYS[d]);
     return `Changes every ${days.join(", ")}`;

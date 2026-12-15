@@ -188,8 +188,9 @@ export type ChoreCycle = {
 
 export type UpcomingTurn = {
   userId: string;
-  startsAt: string;
-  endsAt: string;
+  /** null in a chore that passes on only after approval: the order is known, the dates are not */
+  startsAt: string | null;
+  endsAt: string | null;
   cycleNumber: number;
 };
 
@@ -200,8 +201,9 @@ export type ChoreAssignment = {
   userId: string;
   user: MemberUser;
   startsAt: string;
-  endsAt: string;
-  deadlineAt: string;
+  /** null while an approval-only turn is open (it has no end or deadline) */
+  endsAt: string | null;
+  deadlineAt: string | null;
   status: ChoreAssignmentStatus;
   isOverdue: boolean;
   wasLate: boolean;
@@ -269,6 +271,8 @@ export type ChoreSummary = {
   intervalDays: number;
   /** 0 = Sunday … 6 = Saturday: the turn passes on at midnight of these days. Empty = every intervalDays days */
   rotationWeekdays: number[];
+  /** The turn passes on only when approved: no end time, no deadline */
+  rotateOnApproval: boolean;
   /** Minutes after local midnight, 690 = 11:30 */
   deadlineMinutes: number;
   /** Decimal string */

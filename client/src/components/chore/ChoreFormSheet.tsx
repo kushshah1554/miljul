@@ -89,12 +89,16 @@ function SettingsFields({
   register,
   control,
   errors,
+  creating = false,
 }: {
   register: UseFormRegister<ChoreFormValues>;
   control: Control<ChoreFormValues>;
   errors: FieldErrors<ChoreFormValues>;
+  /** The approval-only choice exists only when creating: it cannot be switched later */
+  creating?: boolean;
 }) {
   const byWeekday = useWatch({ control, name: "rotationWeekdays" }).length > 0;
+  const onApproval = useWatch({ control, name: "rotateOnApproval" });
   return (
     <>
       <div className="space-y-2">
@@ -111,69 +115,101 @@ function SettingsFields({
         )}
       </div>
 
-      <div className="space-y-2">
-        <Label id="chore-weekdays">Next turn on (optional)</Label>
+      {creating && (
         <Controller
           control={control}
-          name="rotationWeekdays"
+          name="rotateOnApproval"
           render={({ field }) => (
-            <div role="group" aria-labelledby="chore-weekdays" className="flex flex-wrap gap-1.5">
-              {WEEK_ORDER.map((d) => {
-                const on = field.value.includes(d);
-                return (
-                  <button
-                    key={d}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => field.onChange(on ? field.value.filter((x) => x !== d) : [...field.value, d])}
-                    className={cn(
-                      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-                      on ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted",
-                    )}
-                  >
-                    {WEEKDAYS[d]}
-                  </button>
-                );
-              })}
+            <div className="flex items-start gap-2">
+              <Checkbox
+                id="chore-on-approval"
+                checked={field.value}
+                onCheckedChange={(c) => field.onChange(c === true)}
+              />
+              <div className="space-y-0.5">
+                <Label htmlFor="chore-on-approval">Pass the turn on only when the work is approved</Label>
+                <p className="text-xs text-muted-foreground">
+                  No turn length or deadline: the turn stays with the member until their work is approved.
+                  This cannot be changed later.
+                </p>
+              </div>
             </div>
           )}
         />
-        <p className="text-xs text-muted-foreground">
-          Pick days to pass the turn on at midnight of each one (e.g. Mon + Thu). Leave empty to use the
-          turn length in days.
+      )}
+      {!creating && onApproval && (
+        <p className="text-sm text-muted-foreground">
+          The turn passes on only when the work is approved: there is no turn length or deadline.
         </p>
-      </div>
+      )}
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-2">
-          <Label htmlFor="chore-interval">Turn length (days)</Label>
-          <Input
-            id="chore-interval"
-            inputMode="numeric"
-            disabled={byWeekday}
-            aria-invalid={!!errors.intervalDays}
-            {...register("intervalDays")}
-          />
-          {errors.intervalDays && (
-            <p className="text-sm text-destructive">{errors.intervalDays.message}</p>
-          )}
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="chore-deadline">Due at</Label>
-          <Input
-            id="chore-deadline"
-            type="time"
-            aria-invalid={!!errors.deadlineTime}
-            {...register("deadlineTime")}
-          />
-          {errors.deadlineTime && (
-            <p className="text-sm text-destructive">{errors.deadlineTime.message}</p>
-          )}
-        </div>
-      </div>
-      <p className="-mt-2 text-xs text-muted-foreground">
-        A turn is due at this time on the day after it ends.
-      </p>
+      {!onApproval && (
+        <>
+          <div className="space-y-2">
+            <Label id="chore-weekdays">Next turn on (optional)</Label>
+            <Controller
+              control={control}
+              name="rotationWeekdays"
+              render={({ field }) => (
+                <div role="group" aria-labelledby="chore-weekdays" className="flex flex-wrap gap-1.5">
+                  {WEEK_ORDER.map((d) => {
+                    const on = field.value.includes(d);
+                    return (
+                      <button
+                        key={d}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => field.onChange(on ? field.value.filter((x) => x !== d) : [...field.value, d])}
+                        className={cn(
+                          "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                          on ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted",
+                        )}
+                      >
+                        {WEEKDAYS[d]}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            />
+            <p className="text-xs text-muted-foreground">
+              Pick days to pass the turn on at midnight of each one (e.g. Mon + Thu). Leave empty to use the
+              turn length in days.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="chore-interval">Turn length (days)</Label>
+              <Input
+                id="chore-interval"
+                inputMode="numeric"
+                disabled={byWeekday}
+                aria-invalid={!!errors.intervalDays}
+                {...register("intervalDays")}
+              />
+              {errors.intervalDays && (
+                <p className="text-sm text-destructive">{errors.intervalDays.message}</p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="chore-deadline">Due at</Label>
+              <Input
+                id="chore-deadline"
+                type="time"
+                aria-invalid={!!errors.deadlineTime}
+                {...register("deadlineTime")}
+              />
+              {errors.deadlineTime && (
+                <p className="text-sm text-destructive">{errors.deadlineTime.message}</p>
+              )}
+            </div>
+          </div>
+          <p className="-mt-2 text-xs text-muted-foreground">
+            A turn is due at this time on the day after it ends.
+          </p>
+        </>
+      )}
 
       <div className="space-y-2">
         <Label htmlFor="chore-fine">Fine per member</Label>
@@ -217,6 +253,7 @@ function EditChoreForm({
       description: chore.description ?? "",
       intervalDays: String(chore.intervalDays),
       rotationWeekdays: chore.rotationWeekdays,
+      rotateOnApproval: chore.rotateOnApproval,
       deadlineTime: minutesToTime(chore.deadlineMinutes),
       finePerMember: chore.finePerMember,
       startDate: "",
@@ -272,6 +309,7 @@ function CreateChoreForm({
       description: "",
       intervalDays: "1",
       rotationWeekdays: [],
+      rotateOnApproval: false,
       deadlineTime: "11:30",
       finePerMember: "20.00",
       startDate: "",
@@ -288,6 +326,7 @@ function CreateChoreForm({
         description: v.description || undefined,
         intervalDays: Number(v.intervalDays),
         rotationWeekdays: v.rotationWeekdays,
+        rotateOnApproval: v.rotateOnApproval,
         deadlineTime: v.deadlineTime,
         finePerMember: v.finePerMember,
         startDate: v.startDate || undefined,
@@ -304,7 +343,7 @@ function CreateChoreForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 px-4 pb-4" noValidate>
-      <SettingsFields register={register} control={control} errors={errors} />
+      <SettingsFields register={register} control={control} errors={errors} creating />
 
       <div className="space-y-2">
         <Label htmlFor="chore-start">

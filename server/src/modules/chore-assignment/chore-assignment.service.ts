@@ -10,7 +10,7 @@ import { AppError } from "../../utils/AppError";
 import { requireFound } from "../../utils/helpers";
 import { withChores } from "../chore/chore.access";
 import type { ChoreContext } from "../chore/chore.access";
-import { createFine, skipTurn } from "../chore/chore.engine";
+import { catchUpChore, createFine, skipTurn } from "../chore/chore.engine";
 import {
   assignmentSelect,
   checklistSelect,
@@ -203,11 +203,16 @@ export function submitAssignment(
   input: SubmitInput,
 ) {
   return withChores(userId, groupId, { write: true }, async (ctx) => {
-    const { assignment } = await findAssignment(ctx, choreId, assignmentId);
+    const { chore, assignment } = await findAssignment(ctx, choreId, assignmentId);
     if (assignment.userId !== userId && ctx.role !== GroupRole.OWNER) {
       throw new AppError(403, "Only the assignee or the group owner can submit this turn");
     }
-    assertStatus(assignment, [ChoreAssignmentStatus.PENDING]);
+    // An approval-only chore keeps a rejected turn with the member until it is redone.
+    const redo = chore.rotateOnApproval && chore.currentAssignmentId === assignmentId;
+    assertStatus(assignment, [
+      ChoreAssignmentStatus.PENDING,
+      ...(redo ? [ChoreAssignmentStatus.REJECTED] : []),
+    ]);
 
     const first = await ctx.tx.choreAssignment.findUniqueOrThrow({
       where: { id: assignmentId },
@@ -317,9 +322,14 @@ export function reviewAssignment(
       },
       select: reviewSelect,
     });
+    const passOn =
+      input.decision === ChoreReviewDecision.APPROVED &&
+      chore.rotateOnApproval &&
+      chore.currentAssignmentId === assignmentId;
     await tx.choreAssignment.update({
       where: { id: assignmentId },
-      data: { status: input.decision },
+      // Ending the turn now lets catchUpChore start the next one (after a resume if paused).
+      data: { status: input.decision, ...(passOn ? { endsAt: ctx.now } : {}) },
     });
 
     const fine = await tx.choreFine.findUnique({
@@ -335,7 +345,12 @@ export function reviewAssignment(
           data: { reasons: [...fine.reasons, ChoreFineReason.QUALITY] },
         });
       }
-    } else if (fine?.reasons.includes(ChoreFineReason.QUALITY)) {
+    } else if (
+      // Only a change of mind (REJECTED → APPROVED) lifts the quality fine; approving
+      // work re-submitted after a rejection keeps it.
+      assignment.status === ChoreAssignmentStatus.REJECTED &&
+      fine?.reasons.includes(ChoreFineReason.QUALITY)
+    ) {
       const reasons = fine.reasons.filter((r) => r !== ChoreFineReason.QUALITY);
       await tx.choreFine.update({
         where: { id: fine.id },
@@ -347,6 +362,8 @@ export function reviewAssignment(
         },
       });
     }
+
+    if (passOn) await catchUpChore(tx, choreId, ctx.timezone, ctx.now);
 
     return {
       assignment: await loadAssignment(ctx, assignmentId),
@@ -443,8 +460,11 @@ export function waiveAssignment(
         closeReason: input.coveredByAssignmentId
           ? `${input.reason} (covered by assignment ${input.coveredByAssignmentId})`
           : input.reason,
+        // An approval-only turn has no end of its own: waiving it passes it on.
+        ...(chore.rotateOnApproval ? { endsAt: now } : {}),
       },
     });
+    if (chore.rotateOnApproval) await catchUpChore(tx, choreId, ctx.timezone, now);
     return { assignment: await loadAssignment(ctx, assignmentId) };
   });
 }

@@ -37,8 +37,8 @@ export function AssignmentRow({
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{title ?? assignment.user.name}</p>
           <p className="truncate text-xs text-muted-foreground">
-            {formatDay(assignment.startsAt, timeZone)} · due{" "}
-            {formatDateTime(assignment.deadlineAt, timeZone)}
+            {formatDay(assignment.startsAt, timeZone)} ·{" "}
+            {assignment.deadlineAt ? `due ${formatDateTime(assignment.deadlineAt, timeZone)}` : "until approved"}
             {assignment.submittedBy && assignment.submittedBy.id !== assignment.userId &&
               ` · submitted by ${assignment.submittedBy.name}`}
           </p>

@@ -3,7 +3,7 @@ import { ChoreStatus, GroupRole, Prisma } from "../../generated/prisma/client";
 import { AppError } from "../../utils/AppError";
 import { reviewAssignment, submitAssignment, waiveAssignment } from "./chore-assignment.service";
 
-const { tx } = vi.hoisted(() => ({
+const { tx, catchUpChore } = vi.hoisted(() => ({
   tx: {
     groupMember: { findUnique: vi.fn() },
     chore: { findFirst: vi.fn(), findMany: vi.fn() },
@@ -13,7 +13,16 @@ const { tx } = vi.hoisted(() => ({
       findUniqueOrThrow: vi.fn(),
       update: vi.fn(),
     },
+    choreChecklistItem: { findMany: vi.fn() },
+    choreReview: { create: vi.fn() },
+    choreFine: { findUnique: vi.fn(), create: vi.fn(), update: vi.fn() },
   },
+  catchUpChore: vi.fn(),
+}));
+
+vi.mock("../chore/chore.engine", async (importActual) => ({
+  ...(await importActual<typeof import("../chore/chore.engine")>()),
+  catchUpChore,
 }));
 
 vi.mock("../../utils/prisma", () => ({ prisma: {} }));
@@ -40,6 +49,8 @@ beforeEach(() => {
     frozenAt: null,
     currentAssignmentId: CURRENT,
     intervalDays: 7,
+    rotationWeekdays: [],
+    rotateOnApproval: false,
     deadlineMinutes: 690,
     finePerMember: new Prisma.Decimal(20),
   });
@@ -117,5 +128,71 @@ describe("reviewAssignment", () => {
     expect((err as AppError).statusCode).toBe(409);
     expect((err as AppError).message).toBe("An approved turn cannot be reviewed again");
     expect(tx.choreAssignment.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("approval-only chores", () => {
+  const approvalChore = (rotateOnApproval: boolean) => ({
+    id: "chore",
+    name: "Dishes",
+    status: ChoreStatus.ACTIVE,
+    frozenAt: null,
+    currentAssignmentId: CURRENT,
+    intervalDays: 7,
+    rotationWeekdays: [],
+    rotateOnApproval,
+    deadlineMinutes: 690,
+    finePerMember: new Prisma.Decimal(20),
+  });
+  const turn = (status: string) => ({ ...openTurn(CURRENT), status });
+
+  it("lets the member redo a rejected current turn", async () => {
+    tx.chore.findFirst.mockResolvedValue(approvalChore(true));
+    tx.choreAssignment.findFirst.mockResolvedValue(turn("REJECTED"));
+
+    await submitAssignment("cuser1", "cgroup", "chore", CURRENT, {});
+
+    expect(tx.choreAssignment.update.mock.calls[0]![0].data).toMatchObject({ status: "SUBMITTED" });
+  });
+
+  it("keeps a rejected turn closed in a time-based chore (409)", async () => {
+    tx.chore.findFirst.mockResolvedValue(approvalChore(false));
+    tx.choreAssignment.findFirst.mockResolvedValue(turn("REJECTED"));
+
+    const err = await submitAssignment("cuser1", "cgroup", "chore", CURRENT, {}).catch((e) => e);
+
+    expect((err as AppError).statusCode).toBe(409);
+  });
+
+  it("approving the current turn ends it now and passes it on; the quality fine stays", async () => {
+    tx.chore.findFirst.mockResolvedValue(approvalChore(true));
+    tx.choreAssignment.findFirst.mockResolvedValue(turn("SUBMITTED"));
+    tx.choreChecklistItem.findMany.mockResolvedValue([]);
+    tx.choreFine.findUnique.mockResolvedValueOnce({ id: "fine", reasons: ["QUALITY"], status: "ACTIVE" });
+
+    await reviewAssignment("cowner", "cgroup", "chore", CURRENT, { decision: "APPROVED", results: [] });
+
+    const data = tx.choreAssignment.update.mock.calls[0]![0].data;
+    expect(data.status).toBe("APPROVED");
+    expect(data.endsAt).toBeInstanceOf(Date);
+    expect(catchUpChore).toHaveBeenCalledWith(tx, "chore", "UTC", expect.any(Date));
+    expect(tx.choreFine.update).not.toHaveBeenCalled();
+  });
+
+  it("rejecting does not pass the turn on", async () => {
+    tx.chore.findFirst.mockResolvedValue(approvalChore(true));
+    tx.choreAssignment.findFirst.mockResolvedValue(turn("SUBMITTED"));
+    tx.choreChecklistItem.findMany.mockResolvedValue([]);
+    tx.choreFine.findUnique.mockResolvedValueOnce({ id: "fine", reasons: ["QUALITY"], status: "ACTIVE" });
+
+    await reviewAssignment("cowner", "cgroup", "chore", CURRENT, {
+      decision: "REJECTED",
+      results: [],
+      feedback: "Still dirty",
+    });
+
+    expect(tx.choreAssignment.update.mock.calls[0]![0].data).toEqual({ status: "REJECTED" });
+    expect(catchUpChore).not.toHaveBeenCalled();
+    expect(tx.choreFine.create).not.toHaveBeenCalled(); // one quality fine per turn
   });
 });

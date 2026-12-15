@@ -8,7 +8,9 @@ import {
 import { prisma } from "../../utils/prisma";
 import { runSerializable } from "../../utils/transaction";
 import { nextLocalTime, startOfLocalDay } from "../../utils/timezone";
-import { isAvailable, promote, splitOrder, turnEnd, type RotationRule } from "./chore.schedule";
+import { isAvailable, OPEN_END, promote, splitOrder, turnEnd, type RotationRule } from "./chore.schedule";
+
+export { OPEN_END };
 import { choreStateSelect, fineSelect, loadParticipants, openCycle } from "./chore.shared";
 
 type Tx = Prisma.TransactionClient;
@@ -20,9 +22,10 @@ const MAX_CATCH_UP_TURNS = 1000;
 
 export function slotFrom(
   startsAt: Date,
-  chore: RotationRule & { deadlineMinutes: number },
+  chore: RotationRule & { deadlineMinutes: number; rotateOnApproval: boolean },
   timezone: string,
 ): Slot {
+  if (chore.rotateOnApproval) return { startsAt, endsAt: OPEN_END, deadlineAt: OPEN_END };
   const endsAt = turnEnd(startsAt, chore, timezone);
   return { startsAt, endsAt, deadlineAt: nextLocalTime(endsAt, chore.deadlineMinutes, timezone) };
 }
@@ -121,11 +124,10 @@ export async function catchUpChore(tx: Tx, choreId: string, timezone: string, no
 
   if (!current) {
     // Restart now; the turn still ends on a local-midnight boundary.
-    const endsAt = turnEnd(startOfLocalDay(now, timezone), chore, timezone);
-    const slot = { startsAt: now, endsAt, deadlineAt: nextLocalTime(endsAt, chore.deadlineMinutes, timezone) };
+    const slot = { ...slotFrom(startOfLocalDay(now, timezone), chore, timezone), startsAt: now };
     const id = await startNextTurn(tx, chore, slot);
     if (!id) return;
-    current = { id, endsAt };
+    current = { id, endsAt: slot.endsAt };
   }
 
   for (let i = 0; i < MAX_CATCH_UP_TURNS && current.endsAt <= now; i += 1) {
@@ -343,6 +345,9 @@ export async function unfreeze(
     select: { id: true, endsAt: true, deadlineAt: true },
   });
   for (const row of rows) {
+    // Approval-only turns have no clock; an approval during the pause (endsAt set
+    // to then) must still pass the turn on right after the resume.
+    if (row.deadlineAt >= OPEN_END) continue;
     await tx.choreAssignment.update({
       where: { id: row.id },
       data: {

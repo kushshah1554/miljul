@@ -5,7 +5,7 @@ import {
 } from "../../generated/prisma/client";
 import { requireFound } from "../../utils/helpers";
 import { AppError } from "../../utils/AppError";
-import { lockedUsers, splitOrder, projectUpcoming } from "./chore.schedule";
+import { lockedUsers, openOrDate, splitOrder, projectUpcoming } from "./chore.schedule";
 import type { Availability } from "./chore.schedule";
 
 type Tx = Prisma.TransactionClient;
@@ -101,6 +101,7 @@ export const choreSummarySelect = {
   description: true,
   intervalDays: true,
   rotationWeekdays: true,
+  rotateOnApproval: true,
   deadlineMinutes: true,
   finePerMember: true,
   status: true,
@@ -117,6 +118,7 @@ export const choreStateSelect = {
   currentAssignmentId: true,
   intervalDays: true,
   rotationWeekdays: true,
+  rotateOnApproval: true,
   deadlineMinutes: true,
   finePerMember: true,
 } as const satisfies Prisma.ChoreSelect;
@@ -135,7 +137,14 @@ export function toAssignment(row: AssignmentRow, now: Date) {
   const wasLate = row.firstSubmittedAt
     ? row.firstSubmittedAt > row.deadlineAt
     : isOverdue;
-  return { ...rest, replacedBy: replacedBy?.user ?? null, isOverdue, wasLate };
+  return {
+    ...rest,
+    endsAt: openOrDate(row.endsAt),
+    deadlineAt: openOrDate(row.deadlineAt),
+    replacedBy: replacedBy?.user ?? null,
+    isOverdue,
+    wasLate,
+  };
 }
 
 export function toFine(row: FineRow) {
@@ -158,7 +167,7 @@ export function toChoreSummary(row: SummaryRow, now: Date) {
     finePerMember: finePerMember.toFixed(2),
     isFrozen: frozenAt !== null,
     currentAssignment: currentAssignment ? toAssignment(currentAssignment, now) : null,
-    nextRotationAt: running && currentAssignment ? currentAssignment.endsAt : null,
+    nextRotationAt: running && currentAssignment ? openOrDate(currentAssignment.endsAt) : null,
   };
 }
 
@@ -249,7 +258,7 @@ export async function getUpcoming(
     return [];
   }
   const { originalQueue, availability } = await loadParticipants(tx, choreId);
-  return projectUpcoming({
+  const turns = projectUpcoming({
     from: chore.currentAssignment.endsAt,
     rule: chore,
     timezone,
@@ -259,6 +268,8 @@ export async function getUpcoming(
     availability,
     count,
   });
+  // Approval-only chores: the order is known, the dates are not.
+  return turns.map((t) => ({ ...t, startsAt: openOrDate(t.startsAt), endsAt: openOrDate(t.endsAt) }));
 }
 
 export async function getChoreDetail(

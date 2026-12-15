@@ -108,8 +108,9 @@ function ChoreView({ group, chore }: { group: Group; chore: ChoreDetail }) {
             </div>
             {chore.description && <p className="text-muted-foreground">{chore.description}</p>}
             <p className="flex items-center gap-1 text-sm text-muted-foreground">
-              <CalendarClock className="size-4" /> {rotationLabel(chore)} · due{" "}
-              {minutesToTime(chore.deadlineMinutes)} the next day · fine {chore.finePerMember} per member
+              <CalendarClock className="size-4" /> {rotationLabel(chore)}
+              {!chore.rotateOnApproval && ` · due ${minutesToTime(chore.deadlineMinutes)} the next day`} · fine{" "}
+              {chore.finePerMember} per member
             </p>
           </div>
           {manage && !archived && ownerAction === null && (
@@ -218,7 +219,9 @@ function ChoreView({ group, chore }: { group: Group; chore: ChoreDetail }) {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-lg font-semibold">{nameOf(current.userId)}</p>
                   <p className="truncate text-sm text-muted-foreground">
-                    Due {formatDateTime(current.deadlineAt, tz)} ({fromNow(current.deadlineAt)})
+                    {current.deadlineAt
+                      ? `Due ${formatDateTime(current.deadlineAt, tz)} (${fromNow(current.deadlineAt)})`
+                      : "Until approved"}
                     {current.skipRequestedAt && " · asked to skip"}
                   </p>
                 </div>
@@ -252,12 +255,14 @@ function ChoreView({ group, chore }: { group: Group; chore: ChoreDetail }) {
                 </p>
               )}
               <ol className="divide-y divide-border">
-                {chore.upcoming.map((turn) => (
+                {chore.upcoming.map((turn, i) => (
                   <li
-                    key={`${turn.userId}-${turn.startsAt}`}
+                    key={`${turn.userId}-${turn.startsAt ?? i}`}
                     className="flex items-center gap-3 rounded-2xl px-3 py-2 text-sm hover:bg-background/60"
                   >
-                    <span className="w-24 shrink-0 text-muted-foreground">{formatDay(turn.startsAt, tz)}</span>
+                    <span className="w-24 shrink-0 text-muted-foreground">
+                      {turn.startsAt ? formatDay(turn.startsAt, tz) : `${i + 1}${i === 0 ? " · next" : ""}`}
+                    </span>
                     <UserAvatar user={users.get(turn.userId)} className="size-8" />
                     <span className="min-w-0 flex-1 truncate font-medium">{nameOf(turn.userId)}</span>
                     <span className="shrink-0 text-xs text-muted-foreground">cycle {turn.cycleNumber}</span>

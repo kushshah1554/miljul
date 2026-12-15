@@ -3,6 +3,15 @@ import { addLocalDays, localWeekday, startOfLocalDay } from "../../utils/timezon
 
 // Pure rotation rules, kept free of Prisma calls so they can be unit-tested.
 
+/**
+ * endsAt/deadlineAt of a turn that only ends on approval: far enough away that
+ * the time-based engine never rotates, fines or auto-submits it. The API sends null.
+ */
+export const OPEN_END = new Date("9000-01-01T00:00:00Z");
+
+/** null for the "no end" placeholder, so clients never see year 9000. */
+export const openOrDate = (d: Date) => (d >= OPEN_END ? null : d);
+
 export type RotationRule = { intervalDays: number; rotationWeekdays: number[] };
 
 /**

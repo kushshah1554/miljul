@@ -96,6 +96,8 @@ export const createChoreSchema = z.strictObject({
   description: descriptionSchema.optional(),
   intervalDays: intervalDaysSchema,
   rotationWeekdays: rotationWeekdaysSchema.optional(),
+  // Create-only: switching modes later would strand a turn with no end.
+  rotateOnApproval: z.boolean().optional(),
   deadlineTime: deadlineTimeSchema.optional(),
   finePerMember: fineAmountSchema.optional(),
   startDate: z.iso.date("startDate must be YYYY-MM-DD").optional(),

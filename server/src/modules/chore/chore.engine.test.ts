@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { Prisma } from "../../generated/prisma/client";
-import { AUTO_SUBMIT_NOTE, catchUpGroup } from "./chore.engine";
+import { AUTO_SUBMIT_NOTE, catchUpGroup, OPEN_END, slotFrom } from "./chore.engine";
 
 const GROUP = "cgroup0000000000000001";
 const NOW = new Date("2026-12-14T12:00:00Z");
@@ -67,5 +67,13 @@ describe("overdue turns (catchUpGroup)", () => {
 
     expect(tx.choreFine.create).not.toHaveBeenCalled();
     expect(tx.choreAssignment.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("slotFrom", () => {
+  it("gives an approval-only chore a turn with no end or deadline", () => {
+    const start = new Date("2026-12-15T00:00:00Z");
+    const chore = { intervalDays: 1, rotationWeekdays: [], deadlineMinutes: 690, rotateOnApproval: true };
+    expect(slotFrom(start, chore, "UTC")).toEqual({ startsAt: start, endsAt: OPEN_END, deadlineAt: OPEN_END });
   });
 });

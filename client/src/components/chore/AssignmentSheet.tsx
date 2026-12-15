@@ -74,7 +74,11 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
 
   const can = a && {
     // the owner may mark anyone's turn done; it then goes to review as usual
-    submit: writable && (isMine || owner) && a.status === "PENDING",
+    // an approval-only chore's rejected current turn stays with the member to redo
+    submit:
+      writable &&
+      (isMine || owner) &&
+      (a.status === "PENDING" || (a.status === "REJECTED" && isCurrent && !!chore?.rotateOnApproval)),
     skipRequest: writable && isMine && isCurrent && a.status === "PENDING" && !a.skipRequestedAt,
     skip: writable && owner && isCurrent && a.status === "PENDING" && !chore?.isFrozen,
     waive: writable && owner && isCurrent && (a.status === "PENDING" || a.status === "SUBMITTED"),
@@ -94,7 +98,7 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
         </SheetTitle>
         <SheetDescription>
           {a
-            ? `${formatDateTime(a.startsAt, tz)} → ${formatDateTime(a.endsAt, tz)}`
+            ? `${formatDateTime(a.startsAt, tz)} → ${a.endsAt ? formatDateTime(a.endsAt, tz) : "until approved"}`
             : "Loading…"}
         </SheetDescription>
       </SheetHeader>
@@ -117,9 +121,15 @@ function AssignmentBody({ group, target }: { group: Group; target: AssignmentRef
 
             <dl className="space-y-1 rounded-2xl bg-card p-1.5 text-sm">
               <Detail term="Due">
-                {formatDateTime(a.deadlineAt, tz)}
-                {a.status === "PENDING" && (
-                  <span className="text-muted-foreground"> ({fromNow(a.deadlineAt)})</span>
+                {a.deadlineAt ? (
+                  <>
+                    {formatDateTime(a.deadlineAt, tz)}
+                    {a.status === "PENDING" && (
+                      <span className="text-muted-foreground"> ({fromNow(a.deadlineAt)})</span>
+                    )}
+                  </>
+                ) : (
+                  "No deadline · passes on when approved"
                 )}
               </Detail>
               {a.submittedAt && (
