@@ -108,3 +108,15 @@ describe("turnEnd", () => {
     expect(turnEnd(at("2026-12-15T14:20:00"), { intervalDays: 1, rotationWeekdays: [6] }, tz)).toEqual(saturday);
   });
 });
+
+describe("turnEnd realigns an off-midnight start (interval chores)", () => {
+  const tz = "Asia/Kathmandu";
+  const at = (local: string) => new Date(`${local}+05:45`);
+
+  it("Lav starting Fri 20:00 on a 3-day chore ends Mon 00:00; Sudeep then gets Mon → Thu", () => {
+    const rule = { intervalDays: 3, rotationWeekdays: [] };
+    const lavEnd = turnEnd(at("2026-12-18T20:00:00"), rule, tz);
+    expect(lavEnd).toEqual(at("2026-12-21T00:00:00"));
+    expect(turnEnd(lavEnd, rule, tz)).toEqual(at("2026-12-24T00:00:00"));
+  });
+});

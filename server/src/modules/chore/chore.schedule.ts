@@ -15,12 +15,16 @@ export const openOrDate = (d: Date) => (d >= OPEN_END ? null : d);
 export type RotationRule = { intervalDays: number; rotationWeekdays: number[] };
 
 /**
- * When a turn starting at `start` ends: `intervalDays` later, or with weekdays
- * set, local midnight of the next chosen weekday (a Tuesday start with
- * Monday + Thursday ends Thursday 00:00).
+ * When a turn starting at `start` ends: local midnight of the day `intervalDays`
+ * later, or with weekdays set, local midnight of the next chosen weekday (a
+ * Tuesday start with Monday + Thursday ends Thursday 00:00). A turn starting
+ * off midnight (right after a resumed turn) is cut short so the schedule
+ * realigns: Fri 20:00 + 3 days ends Mon 00:00, not Mon 20:00.
  */
 export function turnEnd(start: Date, rule: RotationRule, timezone: string): Date {
-  if (rule.rotationWeekdays.length === 0) return addLocalDays(start, rule.intervalDays, timezone);
+  if (rule.rotationWeekdays.length === 0) {
+    return startOfLocalDay(addLocalDays(start, rule.intervalDays, timezone), timezone);
+  }
   const day = startOfLocalDay(start, timezone);
   for (let d = 1; d < 7; d += 1) {
     const end = addLocalDays(day, d, timezone);

@@ -577,7 +577,7 @@ export function resumeChore(
       data: { resumedAt: now, resumedById: userId, resumeReason: input.reason },
     });
     await tx.chore.update({ where: { id: choreId }, data: { status: ChoreStatus.ACTIVE } });
-    await unfreeze(tx, chore, now);
+    await unfreeze(tx, chore, ctx.timezone, now);
     await catchUpChore(tx, choreId, ctx.timezone, now);
     return summary(ctx, choreId);
   });

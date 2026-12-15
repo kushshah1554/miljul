@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { Prisma } from "../../generated/prisma/client";
-import { AUTO_SUBMIT_NOTE, catchUpGroup, OPEN_END, slotFrom } from "./chore.engine";
+import { AUTO_SUBMIT_NOTE, catchUpGroup, OPEN_END, slotFrom, unfreeze } from "./chore.engine";
 
 const GROUP = "cgroup0000000000000001";
 const NOW = new Date("2026-12-14T12:00:00Z");
@@ -75,5 +75,51 @@ describe("slotFrom", () => {
     const start = new Date("2026-12-15T00:00:00Z");
     const chore = { intervalDays: 1, rotationWeekdays: [], deadlineMinutes: 690, rotateOnApproval: true };
     expect(slotFrom(start, chore, "UTC")).toEqual({ startsAt: start, endsAt: OPEN_END, deadlineAt: OPEN_END });
+  });
+});
+
+describe("unfreeze (resume)", () => {
+  const tz = "Asia/Kathmandu";
+  const at = (local: string) => new Date(`${local}+05:45`);
+  const chore = (frozenAt: Date) => ({
+    id: "chore",
+    frozenAt,
+    currentAssignmentId: "kush",
+    intervalDays: 3,
+    rotationWeekdays: [],
+    rotateOnApproval: false,
+  });
+  const txWithTurn = (endsAt: Date, deadlineAt: Date) => ({
+    choreAssignment: {
+      findMany: vi.fn().mockResolvedValue([{ id: "kush", endsAt, deadlineAt }]),
+      update: vi.fn(),
+    },
+    chore: { update: vi.fn() },
+  });
+
+  it("gives back only the time left when paused, however long the pause", async () => {
+    // Kush: Mon 00:00 → Thu 00:00. Paused Tue 00:00 (2 days left), resumed 10 days later.
+    const tx = txWithTurn(at("2026-12-17T00:00:00"), at("2026-12-17T11:30:00"));
+    const resumed = at("2026-12-25T00:00:00");
+
+    await unfreeze(tx as never, chore(at("2026-12-15T00:00:00")), tz, resumed);
+
+    expect(tx.choreAssignment.update.mock.calls[0]![0].data).toEqual({
+      endsAt: at("2026-12-27T00:00:00"),
+      deadlineAt: at("2026-12-27T11:30:00"),
+    });
+  });
+
+  it("never leaves more than one interval to go", async () => {
+    // A turn with 5 days still ahead when paused (e.g. a future start) gets 3 at most.
+    const tx = txWithTurn(at("2026-12-20T00:00:00"), at("2026-12-20T11:30:00"));
+    const resumed = at("2026-12-16T08:00:00");
+
+    await unfreeze(tx as never, chore(at("2026-12-15T00:00:00")), tz, resumed);
+
+    expect(tx.choreAssignment.update.mock.calls[0]![0].data).toEqual({
+      endsAt: at("2026-12-19T08:00:00"),
+      deadlineAt: at("2026-12-19T19:30:00"),
+    });
   });
 });

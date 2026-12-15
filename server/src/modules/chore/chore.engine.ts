@@ -7,7 +7,7 @@ import {
 } from "../../generated/prisma/client";
 import { prisma } from "../../utils/prisma";
 import { runSerializable } from "../../utils/transaction";
-import { nextLocalTime, startOfLocalDay } from "../../utils/timezone";
+import { addLocalDays, nextLocalTime, startOfLocalDay } from "../../utils/timezone";
 import { isAvailable, OPEN_END, promote, splitOrder, turnEnd, type RotationRule } from "./chore.schedule";
 
 export { OPEN_END };
@@ -324,16 +324,32 @@ export async function skipTurn(
 }
 
 /**
- * Restarts a frozen chore's clock: the current turn's end and every
- * deadline not yet passed when it froze move forward by the frozen time.
+ * Restarts a frozen chore's clock: every deadline not yet passed when it froze
+ * moves forward by the frozen time, and so does the current turn's end, so its
+ * member gets back exactly the time they had left. In an interval chore that
+ * time is capped at one interval; the next turn then realigns to midnight
+ * (see turnEnd).
  */
 export async function unfreeze(
   tx: Tx,
-  chore: { id: string; frozenAt: Date | null; currentAssignmentId: string | null },
+  chore: RotationRule & {
+    id: string;
+    frozenAt: Date | null;
+    currentAssignmentId: string | null;
+    rotateOnApproval: boolean;
+  },
+  timezone: string,
   now: Date,
 ) {
   if (!chore.frozenAt) return;
   const shift = now.getTime() - chore.frozenAt.getTime();
+  const interval = chore.rotationWeekdays.length === 0 && !chore.rotateOnApproval;
+  const currentEnd = (endsAt: Date) => {
+    const shifted = new Date(endsAt.getTime() + shift);
+    if (!interval) return shifted;
+    const cap = addLocalDays(now, chore.intervalDays, timezone);
+    return shifted > cap ? cap : shifted;
+  };
   const rows = await tx.choreAssignment.findMany({
     where: {
       choreId: chore.id,
@@ -348,15 +364,17 @@ export async function unfreeze(
     // Approval-only turns have no clock; an approval during the pause (endsAt set
     // to then) must still pass the turn on right after the resume.
     if (row.deadlineAt >= OPEN_END) continue;
+    const isCurrent = row.id === chore.currentAssignmentId;
+    const endsAt = isCurrent ? currentEnd(row.endsAt) : row.endsAt;
+    // The current turn's deadline keeps its distance from the (possibly capped) end.
+    const moved = isCurrent ? endsAt.getTime() - row.endsAt.getTime() : shift;
     await tx.choreAssignment.update({
       where: { id: row.id },
       data: {
         ...(row.deadlineAt >= chore.frozenAt
-          ? { deadlineAt: new Date(row.deadlineAt.getTime() + shift) }
+          ? { deadlineAt: new Date(row.deadlineAt.getTime() + moved) }
           : {}),
-        ...(row.id === chore.currentAssignmentId
-          ? { endsAt: new Date(row.endsAt.getTime() + shift) }
-          : {}),
+        ...(isCurrent ? { endsAt } : {}),
       },
     });
   }
