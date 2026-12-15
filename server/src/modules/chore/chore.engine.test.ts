@@ -123,3 +123,36 @@ describe("unfreeze (resume)", () => {
     });
   });
 });
+
+describe("unfreeze (resume) on a weekday chore", () => {
+  const tz = "Asia/Kathmandu";
+  const at = (local: string) => new Date(`${local}+05:45`);
+
+  it("ends the turn at the next chosen weekday after the resume, restoring no time", async () => {
+    // Mon + Thu. Kush: Mon 00:00 → Thu 00:00, due Thu 11:30. Paused Tue 00:00, resumed Sat 10:00.
+    const tx = {
+      choreAssignment: {
+        findMany: vi.fn().mockResolvedValue([
+          { id: "kush", endsAt: at("2026-12-17T00:00:00"), deadlineAt: at("2026-12-17T11:30:00") },
+        ]),
+        update: vi.fn(),
+      },
+      chore: { update: vi.fn() },
+    };
+    const chore = {
+      id: "chore",
+      frozenAt: at("2026-12-15T00:00:00"),
+      currentAssignmentId: "kush",
+      intervalDays: 1,
+      rotationWeekdays: [1, 4],
+      rotateOnApproval: false,
+    };
+
+    await unfreeze(tx as never, chore, tz, at("2026-12-19T10:00:00"));
+
+    expect(tx.choreAssignment.update.mock.calls[0]![0].data).toEqual({
+      endsAt: at("2026-12-21T00:00:00"), // Monday 00:00
+      deadlineAt: at("2026-12-21T11:30:00"),
+    });
+  });
+});

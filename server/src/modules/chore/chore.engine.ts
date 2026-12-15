@@ -328,7 +328,8 @@ export async function skipTurn(
  * moves forward by the frozen time, and so does the current turn's end, so its
  * member gets back exactly the time they had left. In an interval chore that
  * time is capped at one interval; the next turn then realigns to midnight
- * (see turnEnd).
+ * (see turnEnd). A weekday chore's turn instead ends at the next chosen
+ * weekday midnight after the resume.
  */
 export async function unfreeze(
   tx: Tx,
@@ -345,6 +346,9 @@ export async function unfreeze(
   const shift = now.getTime() - chore.frozenAt.getTime();
   const interval = chore.rotationWeekdays.length === 0 && !chore.rotateOnApproval;
   const currentEnd = (endsAt: Date) => {
+    // Weekday chore: no time is restored; the turn runs from the resume to the
+    // next chosen weekday's midnight, so turns only ever change on those.
+    if (chore.rotationWeekdays.length > 0) return turnEnd(now, chore, timezone);
     const shifted = new Date(endsAt.getTime() + shift);
     if (!interval) return shifted;
     const cap = addLocalDays(now, chore.intervalDays, timezone);
