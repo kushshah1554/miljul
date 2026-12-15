@@ -120,3 +120,17 @@ describe("turnEnd realigns an off-midnight start (interval chores)", () => {
     expect(turnEnd(lavEnd, rule, tz)).toEqual(at("2026-12-24T00:00:00"));
   });
 });
+
+describe("turnEnd on a 1-day chore after a resume", () => {
+  const tz = "Asia/Kathmandu";
+  const at = (local: string) => new Date(`${local}+05:45`);
+  const rule = { intervalDays: 1, rotationWeekdays: [] };
+
+  it("gives the next member a full 24 h plus the time to midnight, then midnight-to-midnight", () => {
+    const lavEnd = turnEnd(at("2026-12-18T20:00:00"), rule, tz); // Lav starts Fri 20:00
+    expect(lavEnd).toEqual(at("2026-12-20T00:00:00")); // Sun 00:00 (28 h)
+    const sudeepEnd = turnEnd(lavEnd, rule, tz);
+    expect(sudeepEnd).toEqual(at("2026-12-21T00:00:00")); // Mon 00:00
+    expect(turnEnd(sudeepEnd, rule, tz)).toEqual(at("2026-12-22T00:00:00")); // Tue 00:00
+  });
+});
